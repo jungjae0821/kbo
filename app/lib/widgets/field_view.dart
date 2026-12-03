@@ -46,12 +46,15 @@ class FieldView extends StatelessWidget {
       excludeSemantics: true,
       child: LayoutBuilder(builder: (context, box) {
         final w = box.maxWidth, h = box.maxHeight;
+        const bag = 20.0;
         // 다이아몬드: 홈을 아래 가운데에 두고 정사각형을 45도 돌린 모양.
-        final half = math.min(w * 0.30, (h - 46) / 2);
+        // 홈 아래 타자 이름·기록 두 줄이 그라운드 칸 안에 들어가도록 아래쪽 여유를 남긴다.
+        final scaler = MediaQuery.textScalerOf(context);
+        final batterBlock = scaler.scale(text.titleMedium!.fontSize!) * 1.4 + scaler.scale(12) * 1.4 + 6;
+        final half = math.max(36.0, math.min(w * 0.30, (h - 10 - bag / 2 - 2 - batterBlock) / 2));
         final cx = w / 2, cy = 10 + half;
         final home = Offset(cx, cy + half), first = Offset(cx + half, cy), second = Offset(cx, cy - half), third = Offset(cx - half, cy);
         final bases = [first, second, third];
-        const bag = 20.0;
 
         Widget label(String s, {required TextStyle style, TextAlign align = TextAlign.center}) =>
             Text(s, style: style, textAlign: align, maxLines: 1, overflow: TextOverflow.ellipsis);
