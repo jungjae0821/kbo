@@ -25,6 +25,12 @@ class GameSetup {
   final Map<String, String> starters = {};
   final Map<String, List<String>> orders = {};
 
+  /// 사용자가 바꾼 수비 위치 (팀 ID → 선수 ID → 위치 코드). 화면 표시용이라 엔진에는 넘기지 않는다.
+  final Map<String, Map<String, String>> positions = {};
+
+  /// 라인업을 한 번이라도 손댄 팀. 되돌리기 전까지는 같은 순서로 돌아와도 자동 라인업으로 보지 않는다.
+  final Set<String> _editedOrders = {};
+
   /// 사용자가 바꾼 불펜 운용. 없는 팀은 [suggestedBullpen].
   final Map<String, BullpenPlan> bullpens = {};
   String? _predictedWinnerId;
@@ -56,6 +62,8 @@ class GameSetup {
       if (old != null && old != away && old != home) {
         starters.remove(old);
         orders.remove(old);
+        positions.remove(old);
+        _editedOrders.remove(old);
         bullpens.remove(old);
       }
     }
@@ -70,6 +78,7 @@ class GameSetup {
       orders[teamId] ?? autoOrder(data, teamId);
 
   bool isAutoOrder(AppData data, String teamId) {
+    if (_editedOrders.contains(teamId)) return false;
     final order = orderOf(data, teamId);
     final auto = autoOrder(data, teamId);
     for (var i = 0; i < 9; i++) {
@@ -83,6 +92,8 @@ class GameSetup {
 
   /// 자동 라인업의 수비 위치. 바꿔 넣은 타자는 빠진 타자의 자리를 맡는다.
   String positionOf(AppData data, String teamId, String playerId) {
+    final custom = positions[teamId]?[playerId];
+    if (custom != null) return custom;
     final slots = data.season.lineups[teamId]!.battingOrder;
     for (final s in slots) {
       if (s.playerId == playerId) return s.position;
@@ -116,23 +127,46 @@ class GameSetup {
     ]..sort((a, b) => (data.player(b).plateAppearances ?? 0).compareTo(data.player(a).plateAppearances ?? 0));
   }
 
-  /// [a]번과 [b]번 타순을 맞바꾼다 (1~9).
-  void swapOrder(AppData data, String teamId, int a, int b) {
+  /// 지금 타순의 수비 위치를 모두 고정해 둔다. 타자를 바꾼 뒤에도 각자 위치가 흔들리지 않게 한다.
+  Map<String, String> _pinPositions(AppData data, String teamId) => positions[teamId] ??= {
+        for (final id in orderOf(data, teamId)) id: positionOf(data, teamId, id),
+      };
+
+  /// 드래그로 [from]번 타자를 [to]번 자리로 옮긴다 (0부터). 사이 타자들은 한 칸씩 밀린다.
+  void moveOrder(AppData data, String teamId, int from, int to) {
+    if (from == to) return;
+    _pinPositions(data, teamId);
     final order = List.of(orderOf(data, teamId));
-    final t = order[a - 1];
-    order[a - 1] = order[b - 1];
-    order[b - 1] = t;
+    order.insert(to, order.removeAt(from));
     orders[teamId] = order;
+    _editedOrders.add(teamId);
   }
 
-  /// [slot]번 타자를 [playerId]로 바꾼다.
+  /// [slot]번 타자를 [playerId]로 바꾼다. 들어온 타자는 빠진 타자의 수비 위치를 맡는다.
   void replaceBatter(AppData data, String teamId, int slot, String playerId) {
+    final pins = _pinPositions(data, teamId);
     final order = List.of(orderOf(data, teamId));
+    final out = order[slot - 1];
+    pins[playerId] = pins.remove(out) ?? '';
     order[slot - 1] = playerId;
     orders[teamId] = order;
+    _editedOrders.add(teamId);
   }
 
-  void resetOrder(String teamId) => orders.remove(teamId);
+  /// 두 타자의 수비 위치를 맞바꾼다. 타순은 그대로.
+  void swapPositions(AppData data, String teamId, String a, String b) {
+    final pins = _pinPositions(data, teamId);
+    final pa = pins[a] ?? '', pb = pins[b] ?? '';
+    pins[a] = pb;
+    pins[b] = pa;
+    _editedOrders.add(teamId);
+  }
+
+  void resetOrder(String teamId) {
+    orders.remove(teamId);
+    positions.remove(teamId);
+    _editedOrders.remove(teamId);
+  }
 
   /// 선발을 바꿨는데 그 투수가 타순에 있으면(투타 겸업) 타순을 자동으로 되돌린다.
   void setStarter(AppData data, String teamId, String playerId) {
@@ -141,7 +175,7 @@ class GameSetup {
     } else {
       starters[teamId] = playerId;
     }
-    if (orderOf(data, teamId).contains(playerId)) orders.remove(teamId);
+    if (orderOf(data, teamId).contains(playerId)) resetOrder(teamId);
     // 새 선발이 불펜 운용에 있으면 그 칸을 비운다.
     final plan = bullpens[teamId];
     if (plan != null) bullpens[teamId] = plan.without(playerId);
