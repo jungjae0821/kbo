@@ -5,7 +5,7 @@
   "dart_version": "3.13.7 (stable) (Thu Oct 22 14:28:57 2026 -0700) on \"windows_x64\"",
   "dataset_path": "../kbo_data/kbo_2026_138278/app/season_dataset.json",
   "command": "dart run bin/batch_simulate.dart --seeds 200 --fixed-seeds 2000 --output ../outputs/week5_simulation_report.json",
-  "seconds": 1.628,
+  "seconds": 1.96,
   "setup": {
     "lineups": "automatic lineup and starter of each team, no substitutions",
     "seeds": "distinct seeds per game from spreadSeeds; master seed 20261125 for the fixed matchup and 20261126 for the league run",

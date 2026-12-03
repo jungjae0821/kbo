@@ -1,0 +1,18 @@
+from pathlib import Path
+from zipfile import ZipFile
+import xml.etree.ElementTree as ET
+from docx import Document
+
+files = list(Path(__file__).parent.glob('KBO_*주차_활동보고서.docx'))
+assert {file.name for file in files} == {f'KBO_{week}주차_활동보고서.docx' for week in (1, 2, 3)}
+for file in files:
+    doc = Document(file)
+    assert len(doc.paragraphs) > 20
+    with ZipFile(file) as archive:
+        assert archive.testzip() is None
+        for name in archive.namelist():
+            if name.endswith('.xml'):
+                ET.fromstring(archive.read(name))
+    text = '\n'.join(p.text for p in doc.paragraphs)
+    assert '활동 목표와 결과' in text and '다음 계획' in text
+    print(file.name, file.stat().st_size, 'bytes', len(doc.paragraphs), 'paragraphs OK')

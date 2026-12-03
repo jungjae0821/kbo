@@ -11,7 +11,7 @@
   body { background: #D9DBE6; color: var(--ink); }
   .phone { background: var(--bg); }
 
-  header { background: var(--band); color: #fff; padding: 22px 18px 40px; }
+  header { background: var(--band); color: #fff; padding: 12px 14px 14px; }
   h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
   .me { margin-top: 8px; min-height: 44px; padding: 0; background: none; display: flex; gap: 18px; align-items: baseline; color: var(--bandSub); font-family: '경기천년바탕', sans-serif; font-size: 13px; width: 100%; text-align: left; }
   .me strong { color: #fff; font-family: '경기천년제목', sans-serif; font-size: 18px; margin-right: 3px; }
@@ -42,6 +42,9 @@
   .start:hover { background: #9C134C; }
   .start:active { background: #82103F; }
   button:focus-visible { outline: 3px solid #E9A400; outline-offset: 2px; }
+.phone { height: 640px; max-height: 100dvh; border-radius: 10px; }
+.me { min-height: 48px; gap: 12px; }
+@media(max-height:650px){body{padding:0}.phone{border-radius:0}}
 </style>
 </head>
 <body>
@@ -49,18 +52,15 @@
   <main>
     <header>
       <h1>KBO 가상야구</h1>
-      <button class="me" type="button" aria-label="내 기록 보기: 0경기, 적중률 없음, 0점"><span><strong>0</strong>경기</span><span>적중률 <strong>-</strong></span><span><strong>0</strong>점</span><span class="more">내 기록</span></button>
+      <a href="../../outputs/KBO_데이터명세_화면구성안_현재.html#records-mock" style="text-decoration:none" class="me" aria-label="내 기록 보기: 0경기, 적중률 없음, 0점"><span><strong>0</strong>경기</span><span>적중률 <strong>-</strong></span><span><strong>0</strong>점</span><span class="more">내 기록</span></a>
     </header>
-    <div class="resume">
-      <p>KT 대 삼성, 5회초에서 멈춘 경기</p>
-      <button type="button">이어하기</button>
-    </div>
+
     <section aria-labelledby="st">
       <h2 id="st">2026 정규시즌 순위</h2>
       <div class="tbl" id="tbl"></div>
     </section>
   </main>
-  <div class="dock"><button class="start" type="button">시뮬레이션 시작</button></div>
+  <div class="dock"><a class="start" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="../../outputs/KBO_데이터명세_화면구성안_현재.html#teams-mock">시뮬레이션 시작</a></div>
 </div>
 <script src="data.js"></script>
 <script>renderTable(document.getElementById('tbl'));</script>

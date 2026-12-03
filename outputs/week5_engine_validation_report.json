@@ -3,7 +3,7 @@
   "data_version": "2026-ea23f11532d3428a3d281f9fdbb692781b439ff33b7864d4269c300458985a5b",
   "dart_version": "3.13.7 (stable) (Thu Oct 22 14:28:57 2026 -0700) on \"windows_x64\"",
   "dataset_path": "../kbo_data/kbo_2026_138278/app/season_dataset.json",
-  "passed": 48,
+  "passed": 50,
   "failed": 0,
   "checks": [
     {
@@ -164,6 +164,14 @@
     },
     {
       "name": "reject ineligible starting pitchers",
+      "passed": true
+    },
+    {
+      "name": "custom batting orders bat in that order and survive a checkpoint",
+      "passed": true
+    },
+    {
+      "name": "reject invalid batting orders",
       "passed": true
     },
     {
