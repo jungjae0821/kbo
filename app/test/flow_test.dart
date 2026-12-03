@@ -83,19 +83,22 @@ void main() {
     await tester.tap(find.text('불펜 정하기'));
     await tester.pumpAndSettle();
 
-    // ③ 불펜: 기본 운용(계투 5명 + 마무리)을 보여 주고, 한 자리를 바꾸면 바꾼 운용이 된다.
+    // ③ 불펜: 기본 운용(필승조 3 + 추격조 3 + 마무리)을 보여 주고, 한 자리를 바꾸면 바꾼 운용이 된다.
     expect(find.text('기본 불펜 운용'), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp(r'^2번째 투수 ')), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp(r'^마무리 투수 ')), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel(RegExp(r'^2번째 투수 ')));
+    expect(find.bySemanticsLabel(RegExp(r'^필승조 1 투수 ')), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(RegExp(r'^필승조 1 투수 ')));
     await tester.pumpAndSettle();
-    expect(_plain('KT 2번째 투수 고르기'), findsOneWidget);
+    expect(_plain('KT 필승조 1 고르기'), findsOneWidget);
     await tester.tap(find.descendant(of: find.byType(BottomSheet), matching: find.byType(InkWell)).first);
     await tester.pumpAndSettle();
     expect(find.text('바꾼 불펜 운용'), findsOneWidget);
     await tester.tap(find.text('기본으로 되돌리기'));
     await tester.pumpAndSettle();
     expect(find.text('기본 불펜 운용'), findsOneWidget);
+    // 필승조·추격조 아래 마지막 칸이 마무리다.
+    await tester.scrollUntilVisible(find.bySemanticsLabel(RegExp(r'^마무리 투수 ')), 120, scrollable: find.byType(Scrollable).last);
+    expect(find.bySemanticsLabel(RegExp(r'^추격조 1 투수 ')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'^마무리 투수 ')), findsOneWidget);
     await tester.tap(find.text('라인업 확인'));
     await tester.pumpAndSettle();
 
