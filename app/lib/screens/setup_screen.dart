@@ -575,15 +575,20 @@ class _LineupStep extends StatelessWidget {
           SectionTitle(
             auto ? '자동 라인업' : '바꾼 라인업',
             padding: const EdgeInsets.fromLTRB(4, 8, 0, 0),
-            trailing: auto
-                ? null
-                : TextButton(
-                    onPressed: () {
-                      setup.resetOrder(teamId);
-                      onChanged();
-                    },
-                    child: const Text('자동으로 되돌리기'),
-                  ),
+            // 버튼이 없을 때도 자리를 남겨 두어, 수정 순간 제목 줄 높이가 바뀌며 목록이 밀리지 않게 한다.
+            trailing: Visibility(
+              visible: !auto,
+              maintainSize: true,
+              maintainAnimation: true,
+              maintainState: true,
+              child: TextButton(
+                onPressed: () {
+                  setup.resetOrder(teamId);
+                  onChanged();
+                },
+                child: const Text('자동으로 되돌리기'),
+              ),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
@@ -920,15 +925,20 @@ class _BullpenStep extends StatelessWidget {
           SectionTitle(
             auto ? '기본 불펜 운용' : '바꾼 불펜 운용',
             padding: const EdgeInsets.fromLTRB(4, 8, 0, 0),
-            trailing: auto
-                ? null
-                : TextButton(
-                    onPressed: () {
-                      setup.resetBullpen(teamId);
-                      onChanged();
-                    },
-                    child: const Text('기본으로 되돌리기'),
-                  ),
+            // 버튼이 없을 때도 자리를 남겨 두어, 수정 순간 제목 줄 높이가 바뀌며 목록이 밀리지 않게 한다.
+            trailing: Visibility(
+              visible: !auto,
+              maintainSize: true,
+              maintainAnimation: true,
+              maintainState: true,
+              child: TextButton(
+                onPressed: () {
+                  setup.resetBullpen(teamId);
+                  onChanged();
+                },
+                child: const Text('기본으로 되돌리기'),
+              ),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
