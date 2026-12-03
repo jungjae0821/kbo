@@ -10,6 +10,7 @@ import '../theme/kbo_theme.dart';
 import '../widgets/frame.dart';
 import '../widgets/saved_game_actions.dart';
 import '../widgets/standings_table.dart';
+import 'guide_screen.dart';
 import 'records_screen.dart';
 
 /// 메인: 내 기록 한 줄 → (멈춘 경기) 이어하기 → 2026 정규시즌 순위표 → 시뮬레이션 시작.
@@ -56,7 +57,15 @@ class HomeScreen extends StatelessWidget {
           band: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const BandTitle(title: 'KBO 가상야구'),
+              BandTitle(
+                title: 'KBO 가상야구',
+                trailing: IconButton(
+                  tooltip: '사용 안내',
+                  color: context.kbo.onBand,
+                  icon: const Icon(Icons.help_outline),
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GuideScreen())),
+                ),
+              ),
               _MyRecordLine(
                 records: records,
                 onTap: ready ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RecordsScreen())) : null,

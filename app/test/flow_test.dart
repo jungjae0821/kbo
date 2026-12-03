@@ -238,6 +238,35 @@ void main() {
     expect(find.text('1'), findsWidgets);
   });
 
+  testWidgets('홈의 사용 안내에 게임 방법·채점·기록 저장·데이터 출처가 있고, 개인 기록에는 앱 삭제 안내가 있다', (tester) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final data = DataController(bundle: _FileBundle(), remoteUrl: '');
+    await tester.runAsync(data.load);
+    await tester.pumpWidget(KboApp(data: data, records: RecordBook()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('사용 안내'));
+    await tester.pumpAndSettle();
+    expect(find.text('사용 안내'), findsOneWidget);
+    for (final title in ['게임 방법', '채점', '경기 규칙', '기록 저장', '데이터 출처']) {
+      await tester.scrollUntilVisible(find.text(title), 200, scrollable: find.byType(Scrollable).first);
+      expect(find.text(title), findsOneWidget);
+    }
+    expect(_contains('KBO 공식 기록'), findsOneWidget);
+    expect(_contains('Sportradar'), findsOneWidget);
+    expect(_contains('앱을 삭제하거나 앱 데이터를 지우면'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byTooltip('뒤로'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('내 기록'));
+    await tester.pumpAndSettle();
+    expect(find.text('개인 기록'), findsOneWidget);
+    expect(_contains('기록은 이 기기에만 저장됩니다'), findsOneWidget);
+  });
+
   testWidgets('결과 화면 처음으로는 메인으로 간다', (tester) async {
     tester.view.physicalSize = const Size(1080, 1920);
     tester.view.devicePixelRatio = 3;

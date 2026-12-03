@@ -64,6 +64,8 @@ class RecordsScreen extends StatelessWidget {
                 NoticePanel(message: '끝낸 경기가 없습니다.')
               else
                 for (final (i, g) in r.recent.indexed) _GameRow(game: g, striped: i.isEven, data: data),
+              const SizedBox(height: 12),
+              NoticePanel(message: '기록은 이 기기에만 저장됩니다. 앱을 삭제하거나 앱 데이터를 지우면 기록도 사라지며 되살릴 수 없습니다.'),
             ],
           ),
           dock: FilledButton(
