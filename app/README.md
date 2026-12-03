@@ -1,6 +1,6 @@
-# KBO 가상야구 Flutter 앱 (3주 차)
+# KBO 가상야구 Flutter 앱
 
-`dart_engine/`을 path 의존성으로 연결한 Flutter Android 앱입니다. 화면 6개(홈, 팀 선택, 전력 비교·예측, 경기 진행, 경기 결과, 개인 기록)와 흐름을 구현했습니다. 디자인 기준은 저장소 루트의 `DESIGN.md`입니다.
+`dart_engine/`을 path 의존성으로 연결한 Flutter Android 앱입니다. 화면 6개(홈, 팀 선택, 전력 비교·예측, 경기 진행, 경기 결과, 개인 기록)와 전체 흐름을 구현했습니다. 준비 단계에서 선발·불펜·라인업을 정하고, 예측 없이 경기를 돌려볼 수도 있습니다. 디자인 기준은 저장소 루트의 `DESIGN.md`입니다.
 
 ## 실행
 
@@ -10,6 +10,12 @@ flutter pub get
 flutter run            # 연결된 Android 기기 또는 에뮬레이터
 flutter run -d chrome  # 화면 확인용
 flutter test
+```
+
+저장소 경로에 한글이 있으면 Android Gradle 빌드가 실패할 수 있습니다. Android 디버그 APK는 영문 드라이브 연결 뒤 다음처럼 빌드합니다.
+
+```powershell
+flutter build apk --debug --android-project-arg=kotlin.incremental=false
 ```
 
 `flutter analyze`는 경로에 한글이 있으면 분석 서버가 비정상 종료됩니다(Flutter 3.47.9, Windows에서 확인). 영문 경로의 연결 폴더에서 실행하세요.
@@ -38,6 +44,8 @@ cd C:\dev\kbo\app; flutter analyze
 - 중단 경기는 엔진 체크포인트(seed·선발·교체·타석 수·난수 상태)를 저장하고, 이어할 때 같은 seed로 다시 진행해 되살립니다. 엔진·시즌 데이터 버전이 다르면 이어하지 않고 버리기만 제공합니다. 손상된 기록 파일은 `records.corrupt`로 보관하고 빈 기록으로 시작합니다.
 - 경기 seed는 예측 확정 시 무작위로 정하고, 결과 화면에 "경기 번호"로 표시합니다.
 
+2026-12-01 기준 Android 에뮬레이터 `Medium_Phone_API_37.0`에서 디버그 APK 설치·실행과 `kbo_save/` 폴더 생성을 확인했습니다. Android 저장소 오류를 일으키던 `jni` 의존성은 1.2.1로 고쳤습니다. 경기 전체 흐름·저장 복원·중단 경기 이어하기의 Android 확인, 실기기 확인, 릴리스 APK 서명은 6주 차 남은 작업입니다.
+
 ## 원격 데이터 설정
 
 기본 주소는 OCI Object Storage의 공개 읽기 전용 시즌 파일입니다. `flutter run`만으로 실제 HTTPS 다운로드를 시도하고, 실패하면 검증된 기기 캐시·포함된 데이터로 이어갑니다. 기본 주소는 `lib/data/remote_config.dart`에 있습니다. OCI 키·토큰이나 별도 로그인은 필요하지 않습니다.
@@ -56,7 +64,12 @@ flutter run --dart-define=KBO_DATA_URL=
 
 OCI에는 gzip 파일 하나(114,333바이트)만 저장했습니다. `Content-Encoding: gzip`으로 자동 압축 해제되며 디코딩 후 950,762바이트입니다. 전용 `kbo-season-data` 버킷은 객체 다운로드만 공개하고 목록 조회·쓰기에는 인증을 요구합니다. 버전 저장·복제·자동 계층화를 켜지 않았고 새 VM·DB·상시 실행 서버를 추가하지 않았습니다. 최초 배치 절차는 `tools/deploy_oci_dataset.py`이며 기존 버킷의 공개 범위를 바꾸지 않도록 이미 존재하는 버킷에서는 중단합니다. 원본을 바꿀 때는 앱 번들과 원격 객체를 같은 검증된 데이터로 갱신해야 합니다.
 
-## 5주 차 검증 (2026-11-25)
+## 현재 검증 (2026-12-03)
+
+- `flutter test --no-pub`: 45개 테스트 중 44개 통과, OCI 실서버 검사 1개 건너뜀. 실서버 검사는 `flutter test --dart-define=VERIFY_OCI_REMOTE=true`로 명시해야 실행합니다.
+- 엔진 회귀 검사와 사용자 지정 타순 검사를 포함한 최신 결과는 루트 [README](../README.md)와 `../outputs/week5_engine_validation_report.json`에서 확인할 수 있습니다.
+
+## 5주 차 검증 기록 (2026-11-25)
 
 - 엔진 v2.1.0을 사용합니다. 0·1아웃 기타 아웃에서 1·2루 주자가 빈 베이스로 진루할 수 있고, 문자중계에는 '진루타'로 표시합니다(`lib/state/labels.dart`).
 - `flutter test`: 33개 통과, 실서버 검사 1개 건너뜀. 새 `test/labels_test.dart`가 실제 엔진 경기에서 병살타·희생플라이·진루타 문구를 확인합니다.
