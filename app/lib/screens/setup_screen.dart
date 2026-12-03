@@ -485,7 +485,9 @@ class _StartersStep extends StatelessWidget {
   }
 }
 
-/// ③ 라인업: 원정·홈을 바꿔 보며 타순 9명을 확인하고, 줄을 눌러 타순을 바꾸거나 다른 타자를 넣는다.
+/// ④ 라인업: 원정·홈을 바꿔 보며 타순 9명을 확인한다. 손잡이를 끌어 타순을 옮기고,
+/// 줄을 누르면 벤치 타자로 교체, 수비 위치를 누르면 두 타자의 위치를 맞바꾼다.
+/// 한 번이라도 손대면 되돌리기 전까지 "자동 라인업" 표시를 내린다.
 class _LineupStep extends StatelessWidget {
   const _LineupStep({
     required this.setup,
@@ -509,32 +511,41 @@ class _LineupStep extends StatelessWidget {
     final order = setup.orderOf(data, teamId);
     final auto = setup.isAutoOrder(data, teamId);
 
-    Future<void> edit(int slot) async {
-      final action = await showModalBottomSheet<(String, Object)>(
+    String posOf(String id) => positionShortLabel(setup.positionOf(data, teamId, id));
+
+    // 줄을 누르면 바로 벤치 타자 목록.
+    Future<void> replace(int slot) async {
+      final chosen = await pickPlayer(
+        context,
+        title: '$slot번 ${data.player(order[slot - 1]).name} 대신 칠 타자',
+        note: '들어온 타자는 빠진 타자의 수비 위치(${posOf(order[slot - 1])})를 맡습니다.',
+        candidateIds: setup.benchBatters(data, teamId),
+        data: data,
+        pitcher: false,
+      );
+      if (chosen == null) return;
+      setup.replaceBatter(data, teamId, slot, chosen);
+      onChanged();
+    }
+
+    // 수비 위치를 누르면 위치를 맞바꿀 타자 목록.
+    Future<void> swapPosition(int slot) async {
+      final id = order[slot - 1];
+      final other = await showModalBottomSheet<String>(
         context: context,
         showDragHandle: true,
-        builder: (context) => _SlotActions(
-          slot: slot,
-          name: data.player(order[slot - 1]).name,
-          order: [for (final id in order) data.player(id).name],
+        isScrollControlled: true,
+        builder: (context) => _PositionSwapSheet(
+          title: '${data.player(id).name}(${posOf(id)})와 수비 위치 바꾸기',
+          options: [
+            for (var i = 0; i < 9; i++)
+              if (i != slot - 1) (order[i], '${i + 1}번 ${data.player(order[i]).name}', posOf(order[i])),
+          ],
         ),
       );
-      if (action == null || !context.mounted) return;
-      if (action.$1 == 'swap') {
-        setup.swapOrder(data, teamId, slot, action.$2 as int);
-        onChanged();
-      } else {
-        final chosen = await pickPlayer(
-          context,
-          title: '$slot번 ${data.player(order[slot - 1]).name} 대신 칠 타자',
-          candidateIds: setup.benchBatters(data, teamId),
-          data: data,
-          pitcher: false,
-        );
-        if (chosen == null) return;
-        setup.replaceBatter(data, teamId, slot, chosen);
-        onChanged();
-      }
+      if (other == null) return;
+      setup.swapPositions(data, teamId, id, other);
+      onChanged();
     }
 
     Widget side(String label, bool isHome) {
@@ -574,20 +585,32 @@ class _LineupStep extends StatelessWidget {
                     child: const Text('자동으로 되돌리기'),
                   ),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
+            child: Text('손잡이 끌기: 타순 · 이름: 교체 · 위치: 맞바꾸기',
+                style: text.bodySmall!.copyWith(color: k.inkSub)),
+          ),
           Expanded(
             child: LayoutBuilder(builder: (context, box) {
-              final h = (box.maxHeight / 9).clamp(36.0, 48.0);
-              return ListView(
+              final h = (box.maxHeight / 9).clamp(36.0, 52.0);
+              return ReorderableListView(
+                buildDefaultDragHandles: false,
                 physics: const ClampingScrollPhysics(),
+                onReorderItem: (from, to) {
+                  setup.moveOrder(data, teamId, from, to);
+                  onChanged();
+                },
                 children: [
                   for (var i = 0; i < 9; i++)
                     _BatterRow(
-                      slot: i + 1,
+                      key: ValueKey(order[i]),
+                      index: i,
                       player: data.player(order[i]),
-                      position: positionShortLabel(setup.positionOf(data, teamId, order[i])),
+                      position: posOf(order[i]),
                       height: h,
                       striped: i.isEven,
-                      onTap: () => edit(i + 1),
+                      onTap: () => replace(i + 1),
+                      onPosition: () => swapPosition(i + 1),
                     ),
                 ],
               );
@@ -604,61 +627,97 @@ String positionShortLabel(String code) => code.isEmpty ? '' : positionLabel(code
 
 class _BatterRow extends StatelessWidget {
   const _BatterRow({
-    required this.slot,
+    super.key,
+    required this.index,
     required this.player,
     required this.position,
     required this.height,
     required this.striped,
     required this.onTap,
+    required this.onPosition,
   });
 
-  final int slot;
+  final int index;
   final PlayerCard player;
   final String position;
   final double height;
   final bool striped;
   final VoidCallback onTap;
+  final VoidCallback onPosition;
 
   @override
   Widget build(BuildContext context) {
     final k = context.kbo;
     final text = Theme.of(context).textTheme;
-    return Semantics(
-      button: true,
-      label: '$slot번 ${player.name}, $position, 타율 ${avg(player.battingAverage)}. 눌러서 바꾸기',
-      excludeSemantics: true,
-      child: Material(
-        color: striped ? k.stripe : Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox(
-            height: height,
-            child: Row(
-              children: [
-                SizedBox(width: 34, child: Center(child: Text('$slot', style: text.titleSmall!.copyWith(color: k.inkSub)))),
-                Expanded(child: Text(player.name, style: text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis)),
-                SizedBox(width: 56, child: Text(position, style: text.bodySmall!.copyWith(color: k.inkSub))),
-                SizedBox(
-                  width: 92,
-                  child: Text('타율 ${avg(player.battingAverage)}',
-                      style: text.bodySmall!.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+    final slot = index + 1;
+    return Material(
+      color: striped ? k.stripe : k.bg,
+      child: SizedBox(
+        height: height,
+        child: Row(
+          children: [
+            SizedBox(width: 34, child: Center(child: Text('$slot', style: text.titleSmall!.copyWith(color: k.inkSub)))),
+            Expanded(
+              child: Semantics(
+                button: true,
+                label: '$slot번 ${player.name}, 타율 ${avg(player.battingAverage)}. 눌러서 다른 타자로 교체',
+                excludeSemantics: true,
+                child: InkWell(
+                  onTap: onTap,
+                  child: SizedBox.expand(
+                    child: Row(
+                      children: [
+                        Expanded(child: Text(player.name, style: text.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                        Text('타율 ${avg(player.battingAverage)}',
+                            style: text.bodySmall!.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                        const SizedBox(width: 8),
+                      ],
+                    ),
+                  ),
                 ),
-              ],
+              ),
             ),
-          ),
+            Semantics(
+              button: true,
+              label: '$slot번 ${player.name} 수비 위치 ${position.isEmpty ? '없음' : position}. 눌러서 다른 타자와 위치 바꾸기',
+              excludeSemantics: true,
+              child: InkWell(
+                onTap: onPosition,
+                borderRadius: BorderRadius.circular(cardRadius),
+                child: Container(
+                  width: 72,
+                  height: height - 8,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: k.baseOff.withValues(alpha: 0.5)),
+                    borderRadius: BorderRadius.circular(cardRadius),
+                  ),
+                  child: Text(position.isEmpty ? '-' : position, style: text.bodySmall!.copyWith(color: k.ink)),
+                ),
+              ),
+            ),
+            ReorderableDragStartListener(
+              index: index,
+              child: Semantics(
+                label: '$slot번 타순 옮기기 손잡이',
+                child: SizedBox(width: 44, height: height, child: Icon(Icons.drag_handle, color: k.inkSub)),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// 타순 한 줄을 눌렀을 때: 다른 타순과 맞바꾸기, 또는 벤치 타자로 바꾸기.
-class _SlotActions extends StatelessWidget {
-  const _SlotActions({required this.slot, required this.name, required this.order});
+/// 수비 위치를 맞바꿀 타자 고르기.
+class _PositionSwapSheet extends StatelessWidget {
+  const _PositionSwapSheet({required this.title, required this.options});
 
-  final int slot;
-  final String name;
-  final List<String> order;
+  final String title;
+
+  /// (선수 ID, "n번 이름", 수비 위치)
+  final List<(String, String, String)> options;
 
   @override
   Widget build(BuildContext context) {
@@ -666,53 +725,38 @@ class _SlotActions extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('$slot번 $name', style: text.titleLarge),
-            const SizedBox(height: 4),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (var i = 1; i <= 9; i++)
-                  if (i != slot)
-                    Semantics(
-                      button: true,
-                      label: '$i번 ${order[i - 1]}와 맞바꾸기',
-                      excludeSemantics: true,
-                      child: Material(
-                        color: k.stripe,
-                        borderRadius: BorderRadius.circular(cardRadius),
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(cardRadius),
-                          onTap: () => Navigator.pop(context, ('swap', i)),
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text('$i번', style: text.titleSmall),
-                                  Text(order[i - 1], style: text.bodySmall!.copyWith(color: k.inkSub)),
-                                ],
-                              ),
+            Text(keepAll(title), style: text.titleLarge),
+            const SizedBox(height: 8),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final (i, (id, name, pos)) in options.indexed)
+                    Material(
+                      color: i.isEven ? k.stripe : Colors.transparent,
+                      child: InkWell(
+                        onTap: () => Navigator.pop(context, id),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            child: Row(
+                              children: [
+                                Expanded(child: Text(name, style: text.titleSmall)),
+                                Text(pos.isEmpty ? '-' : pos, style: text.bodyMedium!.copyWith(color: k.inkSub)),
+                              ],
                             ),
                           ),
                         ),
                       ),
                     ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            FilledButton(
-              style: bandButtonStyle(context),
-              onPressed: () => Navigator.pop(context, ('replace', slot)),
-              child: const Text('다른 타자로 바꾸기'),
+                ],
+              ),
             ),
           ],
         ),

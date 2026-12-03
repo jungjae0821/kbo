@@ -102,17 +102,39 @@ void main() {
     await tester.tap(find.text('라인업 확인'));
     await tester.pumpAndSettle();
 
-    // ③ 라인업: 원정 KT 9명이 보이고, 1번과 2번을 맞바꿀 수 있다.
+    // ③ 라인업: 원정 KT 9명이 보이고, 손잡이를 끌어 1번을 2번 자리로 옮길 수 있다.
     expect(find.text('자동 라인업'), findsOneWidget);
-    final first = find.bySemanticsLabel(RegExp(r'^1번 '));
+    final first = find.bySemanticsLabel(RegExp(r'^1번 .*교체$'));
     final firstName = tester.getSemantics(first).label.split(',').first.substring(3);
-    await tester.tap(first);
+    final rowHeight = tester.getSize(first).height;
+    final drag = await tester.startGesture(tester.getCenter(find.byIcon(Icons.drag_handle).first));
+    await tester.pump(const Duration(milliseconds: 50));
+    for (var i = 0; i < 10; i++) {
+      await drag.moveBy(Offset(0, rowHeight * 0.1));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    await drag.up();
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel(RegExp(r'^2번 .*맞바꾸기')));
-    await tester.pumpAndSettle();
+    expect(find.text('자동 라인업'), findsNothing);
     expect(find.text('바꾼 라인업'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('^2번 $firstName,')), findsOneWidget);
-    expect(_onScreen(tester, find.bySemanticsLabel(RegExp(r'^9번 '))), isTrue, reason: '9번 타자가 화면 밖');
+
+    // 이름을 누르면 바로 교체할 타자 목록.
+    await tester.tap(find.bySemanticsLabel(RegExp(r'^1번 .*교체$')));
+    await tester.pumpAndSettle();
+    expect(_contains('대신 칠 타자'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    // 수비 위치를 누르면 다른 타자와 위치를 맞바꾼다.
+    final posLabel = RegExp(r'^1번 .* 수비 위치 (\S+)\.');
+    final before = posLabel.firstMatch(tester.getSemantics(find.bySemanticsLabel(posLabel)).label)!.group(1);
+    await tester.tap(find.bySemanticsLabel(posLabel));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('2번 $firstName'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(RegExp('^2번 $firstName 수비 위치 $before[.]')), findsOneWidget);
+    expect(_onScreen(tester, find.bySemanticsLabel(RegExp(r'^9번 .*교체$'))), isTrue, reason: '9번 타자가 화면 밖');
     await tester.tap(find.text('승리 팀 예측'));
     await tester.pumpAndSettle();
 
@@ -285,10 +307,19 @@ void main() {
     expect(find.text('1회초'), findsOneWidget);
     expect(find.text('투수 교체'), findsNothing);
     expect(find.text('대타 내기'), findsNothing);
+    // 다음 이닝까지·끝까지는 한 타석씩 차례로 보여 준다.
     await tester.tap(find.text('다음 이닝까지'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    expect(find.text('멈추기'), findsOneWidget);
+    expect(find.text('1회초'), findsOneWidget);
+    for (var i = 0; i < 60 && find.text('멈추기').evaluate().isNotEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 700));
+    }
     expect(find.text('2회초'), findsOneWidget);
     await tester.tap(find.text('경기 끝까지 진행'));
+    for (var i = 0; i < 400 && find.text('경기 결과 보기').evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 700));
+    }
     await tester.pumpAndSettle();
     await tester.tap(find.text('경기 결과 보기'));
     await tester.pumpAndSettle();

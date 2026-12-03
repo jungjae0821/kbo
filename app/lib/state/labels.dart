@@ -93,3 +93,16 @@ String positionShort(String code) => switch (code) {
       'DH' => '지',
       _ => code,
     };
+
+/// 엔진은 타석 단위로만 시뮬레이션하므로 투구수는 결과로 추정한다.
+/// 결과별 KBO 평균에 가깝게(삼진 약 4.5, 볼넷 약 5.5, 몸에 맞는 공 약 2.5, 인플레이 약 3개)
+/// 타석의 난수 상태로 정해 같은 경기는 언제 다시 봐도 같은 값이 나온다.
+int estimatedPitches(PlateAppearanceLog log) {
+  final r = (log.randomState ^ (log.number * 2654435761)) & 0x7fffffff;
+  return switch (log.outcome) {
+    PlateOutcome.strikeout => 3 + r % 4,
+    PlateOutcome.walk => 4 + r % 4,
+    PlateOutcome.hitByPitch => 1 + r % 4,
+    _ => 1 + r % 5,
+  };
+}

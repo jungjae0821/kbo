@@ -89,7 +89,7 @@ class FieldView extends StatelessWidget {
               width: w * 0.72,
               top: cy - 18,
               child: Column(children: [
-                label('투수 $pitcherName', style: text.titleSmall!.copyWith(fontSize: 14)),
+                label(pitcherName, style: text.titleSmall!.copyWith(fontSize: 14)),
                 label(pitcherDetail, style: text.bodySmall!.copyWith(color: k.inkSub, fontSize: 12)),
               ]),
             ),

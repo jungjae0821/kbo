@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:kbo_engine/kbo_engine.dart';
 
@@ -124,27 +126,50 @@ class _GameScreenState extends State<GameScreen> {
 
   bool get _myTeamAttacking => (engine.state.isTop ? widget.awayId : widget.homeId) == widget.predictedWinnerId;
 
-  /// 예측 없이 돌려보기: 다음 이닝 시작(또는 경기 끝)까지 진행한다.
-  void _playToNextInning() {
+  /// 예측 없이 돌려보기의 자동 진행: 한 타석씩 [_autoDelay] 간격으로 보여 준다.
+  static const _autoDelay = Duration(milliseconds: 700);
+  Timer? _autoTimer;
+
+  /// 자동 진행이 멈출 이닝. null이면 경기 끝까지.
+  int? _autoUntilInning;
+
+  bool get _autoPlaying => _autoTimer != null;
+
+  void _startAuto({int? untilInning}) {
     if (engine.state.isFinished) return;
-    final inning = engine.state.inning;
-    setState(() {
-      do {
-        _advance();
-      } while (!engine.state.isFinished && engine.state.inning == inning);
-    });
-    _afterChange();
+    _autoTimer?.cancel();
+    setState(() => _autoUntilInning = untilInning);
+    _autoTimer = Timer.periodic(_autoDelay, (_) => _autoTick());
+    _autoTick();
   }
 
-  /// 예측 없이 돌려보기: 경기 끝까지 한 번에 진행한다.
-  void _playToEnd() {
-    if (engine.state.isFinished) return;
-    setState(() {
-      while (!engine.state.isFinished) {
-        _advance();
-      }
-    });
-    _afterChange();
+  void _autoTick() {
+    if (!mounted) return;
+    final until = _autoUntilInning;
+    if (engine.state.isFinished || (until != null && engine.state.inning >= until)) {
+      _stopAuto();
+      return;
+    }
+    _step();
+    if (engine.state.isFinished || (until != null && engine.state.inning >= until)) _stopAuto();
+  }
+
+  void _stopAuto() {
+    _autoTimer?.cancel();
+    _autoTimer = null;
+    if (mounted) setState(() {});
+  }
+
+  /// 예측 없이 돌려보기: 다음 이닝 시작(또는 경기 끝)까지 한 타석씩 진행한다.
+  void _playToNextInning() => _startAuto(untilInning: engine.state.inning + 1);
+
+  /// 예측 없이 돌려보기: 경기 끝까지 한 타석씩 진행한다.
+  void _playToEnd() => _startAuto();
+
+  @override
+  void dispose() {
+    _autoTimer?.cancel();
+    super.dispose();
   }
 
   /// 내 팀 수비가 막 시작됐다: 이 공수에서 아직 타석이 없다.
@@ -248,14 +273,14 @@ class _GameScreenState extends State<GameScreen> {
       if (l.outcome != PlateOutcome.walk && l.outcome != PlateOutcome.hitByPitch && l.transition.note != PlayNote.runScoredOnOut) ab++;
       if (isHit(l.outcome)) hits++;
     }
-    final faced = engine.logs.where((l) => l.pitcherId == pitcherId).length;
+    final pitches = engine.logs.where((l) => l.pitcherId == pitcherId).fold(0, (n, l) => n + estimatedPitches(l));
     final order = (s.isTop ? s.awayBattingIndex : s.homeBattingIndex) + 1;
     return FieldView(
       runners: [for (final id in s.bases) id == null ? null : _data.player(id).name],
       pitcherName: p.name,
-      pitcherDetail: '오늘 $faced타자, 평균자책 ${era(p.era)}',
+      pitcherDetail: '투구수 $pitches개',
       batterName: '$order번 ${b.name}',
-      batterDetail: '타율 ${avg(b.battingAverage)}, ${came == 0 ? '오늘 첫 타석' : '오늘 $ab타수 $hits안타'}',
+      batterDetail: came == 0 ? '첫 타석' : '$ab타수 $hits안타',
       outs: s.outs.clamp(0, 3),
       // 이닝은 위 띠에 있으므로 여기는 공격 팀만.
       situation: '${(s.isTop ? away : home).shortName} 공격',
@@ -318,6 +343,22 @@ class _GameScreenState extends State<GameScreen> {
       ),
       dock: finished
           ? FilledButton(onPressed: _openResult, child: const Text('경기 결과 보기'))
+          : (predicted == null || mine == null) && _autoPlaying
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(
+                    _autoUntilInning == null ? '경기 끝까지 한 타석씩 진행 중' : '$_autoUntilInning회 시작까지 한 타석씩 진행 중',
+                    textAlign: TextAlign.center,
+                    style: text.bodyMedium!.copyWith(color: k.inkSub),
+                  ),
+                ),
+                FilledButton(style: bandButtonStyle(context, height: 56), onPressed: _stopAuto, child: const Text('멈추기')),
+              ],
+            )
           : predicted == null || mine == null
           ? Column(
               mainAxisSize: MainAxisSize.min,
