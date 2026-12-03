@@ -224,7 +224,7 @@ void main() {
       for (var i = 0; i < 10; i++) {
         game.step();
       }
-      final plan = BullpenPlan(order: game.pitcherCandidates(teamIds[1]).take(3).toList(), closer: null);
+      final plan = BullpenPlan(setup: game.pitcherCandidates(teamIds[1]).take(2).toList(), long: game.pitcherCandidates(teamIds[1]).skip(2).take(1).toList());
       saved.save(game, null, bullpens: {teamIds[1]: plan});
       await saved.saved;
       final reopened = SavedGameStore(store: store);
@@ -306,11 +306,16 @@ void main() {
       expect(saved.current, isNull);
       expect(store.files.containsKey(SavedGameStore.fileName), isFalse);
 
-      // 같은 경기를 끝까지 돌린 결과와 같다 (사용자 교체 없음, 상대 팀 홈은 자동 교체).
+      // 같은 경기를 끝까지 돌린 결과와 같다 (사용자 교체 없음, 두 팀 모두 기본 불펜 운용으로 자동 교체).
       final appData = AppData.parse(File(_datasetPath).readAsStringSync());
       while (!game.state.isFinished) {
-        autoPitchingChange(game, appData, home);
+        for (final t in [away, home]) {
+          autoPitchingChange(game, appData, t);
+        }
         game.step();
+        for (final t in [away, home]) {
+          autoPitchingChange(game, appData, t);
+        }
       }
       expect(records.recent.single.awayScore, game.state.awayScore);
       expect(records.recent.single.homeScore, game.state.homeScore);

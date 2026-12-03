@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
 import '../data/app_data.dart';
+import '../state/auto_bullpen.dart';
 import '../state/game_setup.dart';
 import '../state/labels.dart';
 import '../state/record_book.dart';
@@ -804,8 +805,8 @@ class _PredictStep extends StatelessWidget {
   }
 }
 
-/// ③ 불펜: 원정·홈을 바꿔 보며 중간 계투 순서와 마무리를 정한다.
-/// 교체 시점(선발 6~7이닝, 구원 1이닝, 대량 실점)이 되면 이 순서대로 자동으로 올라간다.
+/// ③ 불펜: 원정·홈을 바꿔 보며 역할(필승조·추격조·마무리)마다 나올 투수를 정한다.
+/// 교체 시점이 되면 경기 상황에 맞는 역할에서 아직 안 나온 투수가 올라간다.
 class _BullpenStep extends StatelessWidget {
   const _BullpenStep({
     required this.setup,
@@ -830,18 +831,18 @@ class _BullpenStep extends StatelessWidget {
     final auto = setup.isAutoBullpen(data, teamId);
     final short = data.team(teamId).shortName;
 
-    Future<void> edit(int? index) async {
-      final current = index == null ? plan.closer : (index < plan.order.length ? plan.order[index] : null);
+    Future<void> edit(int index) async {
+      final current = plan.slots[index];
       final chosen = await pickPlayer(
         context,
-        title: index == null ? '$short 마무리 고르기' : '$short ${index + 2}번째 투수 고르기',
-        note: '이미 다른 순서에 있는 투수를 고르면 두 자리를 맞바꿉니다.',
+        title: '$short ${BullpenPlan.slotLabel(index)} 고르기',
+        note: '선발 요원(시즌 선발 5경기 이상)은 나오지 않습니다. 이미 다른 칸에 있는 투수를 고르면 두 칸을 맞바꿉니다.',
         candidateIds: [for (final id in setup.bullpenCandidates(data, teamId)) if (id != current) id],
         data: data,
         pitcher: true,
       );
       if (chosen == null) return;
-      setup.setBullpen(teamId, index == null ? plan.withCloser(chosen) : plan.withOrder(index, chosen));
+      setup.setBullpen(teamId, plan.withSlot(index, chosen));
       onChanged();
     }
 
@@ -862,9 +863,8 @@ class _BullpenStep extends StatelessWidget {
       );
     }
 
-    final rows = <(String, String?, int?)>[
-      for (var i = 0; i < plan.order.length; i++) ('${i + 2}번째', plan.order[i], i),
-      ('마무리', plan.closer, null),
+    final rows = <(String, String?, int)>[
+      for (var i = 0; i < BullpenPlan.slotCount; i++) (BullpenPlan.slotLabel(i), plan.slots[i], i),
     ];
 
     return Padding(
@@ -889,8 +889,9 @@ class _BullpenStep extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
             child: Text(
-              keepAll('선발 ${data.player(setup.starterOf(data, teamId)).name} 다음에 이 순서대로 올라갑니다. '
-                  '9회 이후 1~3점 앞서면 마무리가 나옵니다. 예측한 팀은 경기 중에 직접 바꿀 수도 있습니다.'),
+              keepAll('선발 ${data.player(setup.starterOf(data, teamId)).name}은 잘 던지면 완투까지, 많이 맞으면 일찍 내려갑니다. '
+                  '7회 이후 접전엔 필승조, 9회 이후 1~3점 앞서면 마무리, 이른 이닝·큰 점수 차엔 추격조가 위에서부터 나옵니다. '
+                  '예측한 팀은 경기 중에 직접 바꿀 수도 있습니다.'),
               style: text.bodySmall!.copyWith(color: k.inkSub),
             ),
           ),
@@ -941,7 +942,7 @@ class _BullpenRow extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Row(
                 children: [
-                  SizedBox(width: 56, child: Center(child: Text(label, style: text.labelMedium!.copyWith(color: k.inkSub)))),
+                  SizedBox(width: 68, child: Center(child: Text(label, style: text.labelMedium!.copyWith(color: k.inkSub)))),
                   if (p != null) ...[
                     PlayerPhoto(key: ValueKey(p.id), player: p, size: 34),
                     const SizedBox(width: 10),
@@ -950,7 +951,7 @@ class _BullpenRow extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(p?.name ?? '정하지 않음 (기록 기반 자동)', style: p == null ? text.bodyMedium!.copyWith(color: k.inkSub) : text.titleSmall),
+                        Text(p?.name ?? '정하지 않음', style: p == null ? text.bodyMedium!.copyWith(color: k.inkSub) : text.titleSmall),
                         if (p != null)
                           Text(pitcherLine(p), style: text.bodySmall!.copyWith(color: k.inkSub), maxLines: 1, overflow: TextOverflow.ellipsis),
                       ],

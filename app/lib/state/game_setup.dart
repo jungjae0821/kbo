@@ -142,7 +142,7 @@ class GameSetup {
       starters[teamId] = playerId;
     }
     if (orderOf(data, teamId).contains(playerId)) orders.remove(teamId);
-    // 새 선발이 불펜 운용에 있으면 빼고, 빠진 자리는 기본 운용을 다시 짠다.
+    // 새 선발이 불펜 운용에 있으면 그 칸을 비운다.
     final plan = bullpens[teamId];
     if (plan != null) bullpens[teamId] = plan.without(playerId);
   }
@@ -161,13 +161,14 @@ class GameSetup {
   void setBullpen(String teamId, BullpenPlan plan) => bullpens[teamId] = plan;
   void resetBullpen(String teamId) => bullpens.remove(teamId);
 
-  /// 불펜에 넣을 수 있는 투수: 엔진이 허용하는 투수 중 지금 선발과 타순에 없는 선수. 구원 이닝이 많은 순.
+  /// 불펜에 넣을 수 있는 투수: 엔진이 허용하는 투수 중 선발 요원(시즌 선발 5경기 이상)이 아니고
+  /// 지금 선발·타순에 없는 선수. 구원 이닝이 많은 순.
   List<String> bullpenCandidates(AppData data, String teamId) {
     final starter = starterOf(data, teamId);
     final order = orderOf(data, teamId);
     return [
       for (final id in GameEngine.starterCandidates(data.season, teamId))
-        if (id != starter && !order.contains(id)) id,
+        if (id != starter && !order.contains(id) && !isStartingPitcher(data.player(id))) id,
     ]..sort((a, b) => (data.player(b).outsPitched ?? 0).compareTo(data.player(a).outsPitched ?? 0));
   }
 
