@@ -4,7 +4,33 @@
 
 실제 경기의 미래 결과를 맞히는 서비스가 아니라, 실제 시즌 성적을 입력으로 사용하는 가상야구 게임입니다. 현재 **1주 차 데이터 준비·명세·화면 설계, 2주 차 Dart 경기 엔진, 3주 차 Flutter 화면과 엔진 연결, 4주 차 기록 저장·중단 경기 복구, 5주 차 반복 시뮬레이션·확률 보정을 완료**했습니다. Python 데이터 준비 도구, 수집·가공 데이터, 최종 시즌 JSON, 화면 구성안, 독립 실행 가능한 Dart 경기 엔진·CLI 예제와 팀 선택부터 경기 결과까지 진행되는 Flutter 앱(`app/`)이 있습니다. 개인 기록과 진행 중인 경기는 기기에 저장되어 앱을 다시 켜도 복원됩니다. 5주 차에는 20,000경기를 반복 실행해 실제 2026 리그와 비교하고, 아웃 때 주자 진루를 더한 엔진 2.1.0으로 보정했습니다. **6주 차는 진행 중**으로, Android 에뮬레이터에서 디버그 APK를 빌드·설치·실행하고 Android에서만 생기던 기기 저장소 오류를 고쳤습니다. 라인업은 드래그로 타순을 옮기고 두 타자의 수비 위치를 맞바꿀 수 있으며, 예측 없이 돌려보는 경기는 한 타석씩 차례로 보여 줍니다. 최신 엔진 회귀 검사는 50개 모두 통과했으며, 앱 안 사용 안내 화면(데이터 출처 포함)과 앱 삭제 시 기록 사라짐 안내, [사용 안내](docs/user_guide.md)·[시연 자료](docs/demo_script.md) 문서를 추가했습니다. 남은 일은 전체 흐름 기기 검증, 릴리스 APK, 데이터 이용·재배포 조건 확인입니다.
 
-> 진행 현황 기준: 2026-12-03, 현재 저장된 코드와 JSON 보고서 기준. 아래 주차별 계획은 기존 6주 계획을 따릅니다. 주차별 날짜는 해당 작업의 git 커밋 날짜입니다.
+> 진행 현황 기준: 2026-12-04, 현재 저장된 코드와 JSON 보고서 기준. 아래 주차별 계획은 기존 6주 계획을 따릅니다. 주차별 날짜는 해당 작업의 git 커밋 날짜입니다.
+
+## 목차
+
+- [빠른 시작](#빠른-시작)
+- [주차별 진행 요약](#주차별-진행-요약)
+- [문서 안내](#문서-안내)
+- [1. 무엇을 만드는가](#1-무엇을-만드는가) — 이용 흐름, 화면, 기술 구성, 경기 규칙, 데이터 연동·저장
+- [2. 지금까지 진행한 작업](#2-지금까지-진행한-작업) — 작업별 결과, 남은 데이터 문제
+- [3. 주차별 진행계획](#3-주차별-진행계획) — 1~6주 차 상세 기록
+- [4. 데이터 모델과 저장 구현 상태](#4-데이터-모델과-저장-구현-상태)
+- [5. 현재 프로젝트 구조](#5-현재-프로젝트-구조) — 폴더 구조, 앱 코드 구성
+- [6. 앱·엔진 실행과 검증 방법](#6-앱엔진-실행과-검증-방법)
+- [7. 데이터 도구 실행 방법](#7-데이터-도구-실행-방법)
+- [8. 알려진 한계](#8-알려진-한계)
+
+## 빠른 시작
+
+저장소에 검증된 시즌 JSON이 들어 있으므로 API 키나 데이터 수집 없이 바로 실행할 수 있습니다. Flutter 3.47 이상(Dart `^3.13.7`)이 필요합니다.
+
+```powershell
+cd app
+flutter pub get
+flutter run -d chrome
+```
+
+Android 에뮬레이터·기기 실행과 Windows 한글 경로 우회는 [Android 빌드](#android-빌드windows-한글-경로), 엔진만 따로 돌리는 방법은 [독립 Dart 엔진 실행](#독립-dart-엔진-실행)을 참고하세요.
 
 ## 주차별 진행 요약
 
@@ -18,6 +44,22 @@
 | 6주 차 — 최종 검증·제출 | 2026-12-01 ~ | 진행 중 | Android 에뮬레이터(API 37) 구성, 디버그 APK 빌드·설치·실행, Android 기기 저장소 오류 수정(`jni` 1.2.0 → 1.2.1), 투수 운용 개편(선발 완투·조기 강판, 역할별 불펜), 라인업 드래그·수비 위치 교환, 경기 화면 투구수·당일 타격 표시와 한 타석씩 자동 진행, 앱 안 사용 안내·데이터 출처·앱 삭제 안내, 사용 안내·시연 자료 문서 | 에뮬레이터에서 준비 단계·라인업 편집·경기 진행 화면 확인, Flutter 47개(46개 통과·실서버 1개 건너뜀). 경기 끝까지의 저장·복원, 릴리스 APK는 남음 |
 
 각 주차의 자세한 내용은 [3. 주차별 진행계획](#3-주차별-진행계획)에 있습니다.
+
+## 문서 안내
+
+| 문서 | 내용 |
+| --- | --- |
+| [README.md](README.md) | 프로젝트 전체 개요, 진행 기록, 실행·검증 방법 (이 문서) |
+| [PRODUCT.md](PRODUCT.md) | 사용자·목적·규칙 등 제품 기준 |
+| [DESIGN.md](DESIGN.md) | 화면 디자인 기준 (색·글꼴·간격·구성 규칙) |
+| [app/README.md](app/README.md) | Flutter 앱 실행·테스트·정적 분석 안내 |
+| [dart_engine/README.md](dart_engine/README.md) | 경기 엔진 API·CLI 사용 안내 |
+| [docs/season_dataset_contract.md](docs/season_dataset_contract.md) | 시즌 JSON 입력 구조·타입·보정·소속 계약 |
+| [docs/user_guide.md](docs/user_guide.md) | 사용자용 사용 안내 (화면, 게임 방법, 채점, 규칙, 저장, 데이터 출처) |
+| [docs/demo_script.md](docs/demo_script.md) | 발표 순서·앱 시연 순서·예상 질문 |
+| [outputs/KBO_데이터명세_화면구성안.html](outputs/KBO_데이터명세_화면구성안.html) | 데이터 명세·화면 구성안 버전 안내 (초안·현재본) |
+| `outputs/KBO_*주차_활동보고서.docx` | 1~5주 차 활동보고서 |
+| `outputs/*_report.json` | 주차별 검증·시뮬레이션·원격 연결 보고서 |
 
 기능·경기 규칙·완료 기준은 「KBO 가상야구 프로젝트 기획안」 1.0(2026-10-29)을 기준으로 하며, 개발 일정은 별도로 정한 6주 계획을 적용합니다.
 
@@ -43,18 +85,22 @@
 
 ### 구현할 화면 6개
 
+기획안의 6개 화면 기준입니다. 5주 차 화면 개편(2026-11-25)에서 팀 선택과 전력 비교·예측은 하나의 **준비 화면**(`setup_screen.dart`, 5단계)으로 합쳤고, 결과 화면에서 여는 **상세보기**(박스스코어)와 홈에서 여는 **사용 안내** 화면이 더해져 실제 화면 파일은 7개입니다. 파일별 역할은 [앱 코드 구성](#앱-코드-구성)에 있습니다.
+
 | 화면 | 주요 기능 | 현재 상태 |
 | --- | --- | --- |
 | 홈 | 예측 점수판, 정규시즌 순위표, 시즌 데이터 준비 상태, 경기 시작 | Flutter 구현 완료. 경기 수·적중률·누적 점수, 승률 순 10개 팀 순위·게임 차(팀 엠블럼 + 팀 이름), 데이터 실패 시 다시 불러오기 |
 | 팀 선택 | 홈·원정 팀 선택, 동일 팀 선택 방지 | Flutter 구현 완료. 원정·홈 바꾸기 포함 |
 | 전력 비교·예측 | 팀 득실점, 선발투수·타순 확인, 승리 팀 선택·확정 | Flutter 구현 완료. 준비 5단계(두 팀 → 선발 → 불펜 → 라인업 → 예측). 선발 얼굴 사진·바꾸기, 양 팀 필승조·추격조·마무리 지정, 확인 후 확정 또는 예측 없이 돌려보기 |
 | 경기 진행 | 이닝별 점수, 타자·투수, 아웃·주자, 직전 타석, 다음 타석 진행 | Flutter 구현 완료. 엔진 연결, 다음 타석·다음 수비까지 진행, 경기 상황에 맞는 불펜 역할로 두 팀 자동 투수 교체(선발 완투·조기 강판 포함), 내 팀 수비 시작마다 투수 교체 묻기·대타. 돌려보기는 다음 이닝까지·경기 끝까지 진행 |
-| 경기 결과 | 승리 팀, 최종 점수, 이닝별 기록·타석 로그, 채점 | Flutter 구현 완료. 채점 결과는 기기에 저장 |
-| 개인 기록 | 누적 점수, 예측 횟수·적중률, 최다 연속 적중, 최근 경기 | Flutter 구현 완료. 기기 저장·복원, 돌려본 경기는 "예측 없이 돌려보기"로 결과만 표시 |
+| 경기 결과 | 승리 팀, 최종 점수, 이닝별 기록·타석 로그, 채점 | Flutter 구현 완료. 이닝별 R·H·B 스코어보드, 승리·패전·세이브·홀드 투수, 채점 결과는 기기에 저장, 상세보기(팀별 타자·투수 기록)와 다시하기 |
+| 개인 기록 | 누적 점수, 예측 횟수·적중률, 최다 연속 적중, 최근 경기 | Flutter 구현 완료. 기기 저장·복원, 돌려본 경기는 "예측 없이 돌려보기"로 결과만 표시, 앱 삭제 시 기록 사라짐 안내 |
+| (추가) 상세보기 | 팀별 타자 기록(타수·안타·홈런·타점·볼넷·삼진)과 투수 기록(이닝·피안타·실점·볼넷·삼진) | 결과 화면에서 이동 (`box_score_screen.dart`) |
+| (추가) 사용 안내 | 게임 방법, 채점, 경기 규칙, 기록 저장, 데이터 출처, 비공식 프로젝트 알림 | 홈 띠 오른쪽 ? 버튼 (`guide_screen.dart`, 6주 차) |
 
 데이터 명세와 화면 구성안은 [버전 안내](outputs/KBO_데이터명세_화면구성안.html)에서 구분합니다. [초안](outputs/KBO_데이터명세_화면구성안_초안.html)은 기존 설계와 예시·당시 수집 현황을 원본 그대로 보존했고, [현재 버전](outputs/KBO_데이터명세_화면구성안_현재.html)은 2026-11-25 실제 시즌 JSON 구조·4단계 준비·큰 베이스·자동 불펜·결과 상세 기록·기기 저장과 이어하기를 반영했습니다.
 
-활동보고서: [1주차](outputs/KBO_1주차_활동보고서.docx) · [2주차](outputs/KBO_2주차_활동보고서.docx) · [3주차](outputs/KBO_3주차_활동보고서.docx) · [4주차](outputs/KBO_4주차_활동보고서.docx). 보고서는 각 주차 당시의 성과와 저장된 검증 결과를 기준으로 작성했습니다.
+활동보고서: [1주차](outputs/KBO_1주차_활동보고서.docx) · [2주차](outputs/KBO_2주차_활동보고서.docx) · [3주차](outputs/KBO_3주차_활동보고서.docx) · [4주차](outputs/KBO_4주차_활동보고서.docx) · [5주차](outputs/KBO_5주차_활동보고서.docx). 보고서는 각 주차 당시의 성과와 저장된 검증 결과를 기준으로 작성했습니다.
 
 ### 기술 구성
 
@@ -70,7 +116,7 @@
 
 ### 첫 버전 범위와 경기 규칙
 
-한 시즌 고정·개인 플레이를 기준으로 전체 선수 기록을 데이터 계층에서 다루고, 경기에는 팀별 자동 선정 타자 9명과 선발투수를 사용합니다. 경기 중 예측한 팀의 투수 교체와 대타는 지원합니다. 경기 전 타순 편집, 수비 교체, 자동 불펜 운용과 전체 가상 시즌은 확장 기능입니다. 로그인, 온라인 랭킹, 실제 금전 거래는 첫 버전에 포함하지 않습니다.
+한 시즌 고정·개인 플레이를 기준으로 전체 선수 기록을 데이터 계층에서 다루고, 경기에는 팀별 자동 선정 타자 9명과 선발투수를 사용합니다. 경기 중 예측한 팀의 투수 교체와 대타는 지원합니다. 기획 당시 확장 기능이던 경기 전 타순 편집(드래그·벤치 타자 교체·수비 위치 교환)과 역할별 자동 불펜 운용은 5~6주 차에 구현했습니다. 경기 중 수비 교체와 전체 가상 시즌은 여전히 범위 밖입니다. 로그인, 온라인 랭킹, 실제 금전 거래는 첫 버전에 포함하지 않습니다.
 
 타석 결과는 **삼진, 볼넷, 몸에 맞는 공, 단타, 2루타, 3루타, 홈런, 기타 아웃의 8종**입니다. 타율을 그대로 안타 확률로 사용하지 않고 타석 기준 사건 비율을 사용합니다. 타자 기록은 타석 수, 투수 허용 기록은 상대 타자 수에 따라 리그 평균과 혼합해 소표본을 보정한 후 결합합니다. 확률은 모두 0 이상이고 합이 1이 되도록 정규화합니다. 투수의 피장타 구분 등 세부 항목이 부족하면 리그 평균 비율을 사용하고 보정 근거를 남깁니다. 팀 지표는 전력 비교와 누락 보완에 우선 사용해 선수 능력과 전력을 중복 반영하지 않습니다.
 
@@ -127,13 +173,17 @@
 | 입력 검증·처리 기준 확정 | 선정 선수 100명 필수 항목·소속·중복·확률 검증 통과, 원본 해시 검사 | `app/dataset_validation_report.json`, `tests/test_prepare_season_dataset.py` |
 | 데이터 도구 검증 코드 | 수집·합산·공식 대조·선수 연결·라인업 생성 테스트 작성 | `tests/test_*.py` |
 | Dart 경기 엔진·실행 예제 | 초기 7종·27개 검사에서 현재 v2.1.0의 8종·상황 진루·11회 종료·50개 검사로 확장 | `dart_engine/`, `outputs/week5_engine_validation_report.json`, `outputs/engine_2_1_0_example_game.json` |
-| 투수 교체·대타 | v1.1.0에서 도입, 현재 v2.1.0에 포함. 교체 후보·재출전 금지·최소 1타자 검사, 화면 교체 목록·결과 기록 | `dart_engine/lib/src/game.dart`, `app/lib/widgets/substitute_sheet.dart` |
+| 투수 교체·대타 | v1.1.0에서 도입, 현재 v2.1.0에 포함. 교체 후보·재출전 금지·최소 1타자 검사, 화면 교체 목록·결과 기록 | `dart_engine/lib/src/game.dart`, `app/lib/widgets/player_sheet.dart` |
 | Flutter 화면 6개·엔진 연결 | 시즌 JSON 로딩·계약 검사, 팀 선택·동일 팀 방지, 전력 비교·선발·타순, 예측 확정, 타석 진행·결과, 앱 실행 중 채점. 일반 테스트 18개·실제 OCI 검사 포함 19개 통과 기록 | `app/`, [앱 실행 안내](app/README.md) |
 | 원격 데이터·캐시·재시도 | OCI HTTPS → 검증된 캐시 → 번들, 10초 제한, 손상 데이터 차단·재시도 | `app/lib/data/`, `outputs/remote_connection_report.json` |
-| 홈 점수판·순위표 | 예측 성적 요약과 정규시즌 승·패·무·승률·게임 차 표시 | `app/lib/widgets/home_board.dart` |
+| 홈 점수판·순위표 | 예측 성적 요약과 정규시즌 승·패·무·승률·게임 차 표시 | `app/lib/screens/home_screen.dart`, `app/lib/widgets/standings_table.dart` |
 | 디자인 기준 | 화면 디자인 방향·색·글꼴(경기천년체)·간격 기준과 제품 기준 정리 | `DESIGN.md`, `PRODUCT.md` |
 | 개인 기록 저장 | 누적 점수·예측·적중·연속 적중·최근 경기를 기기 JSON으로 저장·복원, 재실행 후 재채점 방지, 손상 파일 보관 | `app/lib/state/record_book.dart`, `app/lib/data/local_store*.dart` |
-| 중단 경기 복구 | 시작·타석·교체마다 엔진 체크포인트 저장, 홈의 이어하기·버리기, 버전 불일치 차단 | `dart_engine/lib/src/game.dart`, `app/lib/state/saved_game.dart`, `app/lib/widgets/saved_game_card.dart` |
+| 중단 경기 복구 | 시작·타석·교체마다 엔진 체크포인트 저장, 홈의 이어하기·버리기, 버전 불일치 차단 | `dart_engine/lib/src/game.dart`, `app/lib/state/saved_game.dart`, `app/lib/widgets/saved_game_actions.dart` |
+| 반복 시뮬레이션·보정 (5주 차) | 20,000경기 반복 실행, 실제 리그 비교, 엔진 v2.1.0 아웃 때 진루 | `dart_engine/lib/src/batch.dart`, `dart_engine/bin/batch_simulate.dart`, `dart_engine/bin/calibrate.dart` |
+| 준비 5단계·자동 불펜 (5~6주 차) | 두 팀 → 선발 → 불펜 → 라인업 → 예측, 필승조·추격조·마무리 역할별 자동 등판, 선발 완투·조기 강판 | `app/lib/screens/setup_screen.dart`, `app/lib/state/auto_bullpen.dart`, `app/lib/state/game_setup.dart` |
+| 경기 화면·상세 기록 (5~6주 차) | 그라운드 문자중계, 투구수 추정·당일 타격, 한 타석씩 자동 진행, 박스스코어 | `app/lib/screens/game_screen.dart`, `app/lib/widgets/field_view.dart`, `app/lib/state/box_score.dart` |
+| 사용 안내·제출 문서 (6주 차) | 앱 안 사용 안내·데이터 출처, 사용 안내·시연 자료 문서, 1~5주 차 활동보고서 | `app/lib/screens/guide_screen.dart`, `docs/`, `outputs/KBO_*주차_활동보고서.docx` |
 
 ### 남아 있는 데이터 문제와 사용 기준
 
@@ -208,7 +258,7 @@
 | 경기 결과 | 최종 점수·승리 팀·적중 여부·점수, 이닝별 기록·타석 로그와 교체 기록 확인 | `result_screen.dart`, `widgets/record_sheet.dart` |
 | 개인 기록 | 누적 점수·예측 수·승패 결정 수·적중률·연속 적중·최근 경기 표시 | `records_screen.dart`, `state/record_book.dart` |
 
-위 화면 파일은 `app/lib/screens/` 기준입니다. 순위표는 시즌 데이터의 승률 `승 / (승 + 패)` 순으로 정렬하고 동률이면 같은 순위를 표시합니다. 게임 차는 1위 팀과의 승패 차이로 계산합니다. 가상 경기의 결과가 실제 시즌 순위표를 바꾸지는 않습니다.
+위 화면 파일은 3주 차 당시 `app/lib/screens/` 기준입니다. 5주 차 화면 개편(커밋 `3087000`)에서 `team_select_screen.dart`·`compare_screen.dart`는 `setup_screen.dart`로, `home_board.dart`·`saved_game_card.dart`는 `home_screen.dart`·`saved_game_actions.dart`로, `substitute_sheet.dart`는 `player_sheet.dart`로, `record_sheet.dart`·`line_score.dart`는 `play_feed.dart`·`scoreboard.dart`·`box_score_screen.dart`로 옮겨졌습니다. 현재 파일은 [앱 코드 구성](#앱-코드-구성)을 보세요. 순위표는 시즌 데이터의 승률 `승 / (승 + 패)` 순으로 정렬하고 동률이면 같은 순위를 표시합니다. 게임 차는 1위 팀과의 승패 차이로 계산합니다. 가상 경기의 결과가 실제 시즌 순위표를 바꾸지는 않습니다.
 
 #### 예측·채점과 교체
 
@@ -278,7 +328,7 @@ Python 수집·공식 대조·라인업 생성
 | 개인 기록 | `kbo_records` 형식 v1. 경기별 엔진·데이터 버전 포함. 읽을 때 연속 적중을 다시 계산, 같은 경기 ID 중복 제거. 손상 시 `records.corrupt`로 보관하고 새로 시작, 저장 실패 시 홈 안내 | `app/lib/state/record_book.dart` |
 | 경기 체크포인트 | 엔진 `toCheckpoint()`·`GameEngine.restore()`. seed·선발·교체·타석 수를 저장하고 다시 진행해 되살린 뒤 난수 상태·현재 상태가 같은지 확인. 엔진·데이터 버전이나 내용이 다르면 거부 | `dart_engine/lib/src/game.dart` |
 | 중단 경기 | `kbo_saved_game` 형식 v1(체크포인트 + 예측 팀). 시작·타석·교체마다 저장, 채점 기록 저장이 끝난 뒤에 삭제 | `app/lib/state/saved_game.dart`, `app/lib/screens/game_screen.dart` |
-| 화면 | 홈 '중단된 경기' 칸(점수·이닝·예측, 이어하기·버리기), 새 경기 전 확인, 버전 불일치 시 버리기만 제공, 경기 화면은 확인 없이 나가기 | `app/lib/widgets/saved_game_card.dart`, `home_screen.dart`, `records_screen.dart` |
+| 화면 | 홈 '중단된 경기' 칸(점수·이닝·예측, 이어하기·버리기), 새 경기 전 확인, 버전 불일치 시 버리기만 제공, 경기 화면은 확인 없이 나가기 | 당시 `app/lib/widgets/saved_game_card.dart`(현재 `home_screen.dart`의 이어하기 칸과 `widgets/saved_game_actions.dart`), `home_screen.dart`, `records_screen.dart` |
 
 검증: Flutter 테스트 32개 통과(실서버 1개 건너뜀, 새 저장·복구 테스트 14개), 엔진 41개 통과, 정적 분석 지적 없음, 웹 빌드 성공, 웹에서 새로고침 후 이어하기·기록 유지 직접 확인. [4주 차 보고서](outputs/week4_validation_report.json). Android 실기기 저장소와 쓰기 도중 강제 종료는 6주 차 기기 검증에서 확인합니다. 아직 환경설정 화면이 없어 별도로 저장할 설정 항목은 없습니다.
 
@@ -294,7 +344,7 @@ Python 수집·공식 대조·라인업 생성
 
 ### 5주 차 — 테스트와 확률 보정
 
-**상태: 완료 (2026-11-25).** 당시 저장된 보고서 기준 엔진 2.1.0, 엔진 48개·Flutter 33개 테스트 통과(실서버 1개 건너뜀), 웹 빌드 성공. 이후 엔진에는 사용자 지정 타순 검사가 추가되어 최신 회귀 보고서는 50개입니다. [5주 차 보고서](outputs/week5_validation_report.json).
+**상태: 완료 (2026-11-25~11-26).** 당시 저장된 보고서 기준 엔진 2.1.0, 엔진 48개·Flutter 33개 테스트 통과(실서버 1개 건너뜀), 웹 빌드 성공. 이후 엔진에는 사용자 지정 타순 검사가 추가되어 최신 회귀 보고서는 50개입니다. [5주 차 활동보고서](outputs/KBO_5주차_활동보고서.docx) · [검증 보고서](outputs/week5_validation_report.json).
 
 | 확인 | 결과 | 근거 |
 | --- | --- | --- |
@@ -398,16 +448,26 @@ Python 수집·공식 대조·라인업 생성
 ```text
 kbo/
 ├─ README.md
+├─ .claude/launch.json         # 미리보기 서버 (시안 8765, 빌드한 웹 8766)
 ├─ PRODUCT.md                  # 사용자·목적·규칙 등 제품 기준
 ├─ DESIGN.md                   # 화면 디자인 기준 (색·글꼴·간격·구성 규칙)
-├─ app/                        # Flutter 앱 (3~5주 차)
-│  ├─ lib/screens/             # 화면 6개
-│  ├─ lib/widgets/             # 문자중계 피드, 홈 점수판·순위표, 기록·교체 시트
+├─ app/                        # Flutter 앱 (3~6주 차)
+│  ├─ lib/main.dart, app_scope.dart # 앱 시작·공용 상태 주입
+│  ├─ lib/screens/             # 화면 7개 (홈·준비·경기·결과·상세보기·개인 기록·사용 안내)
+│  ├─ lib/widgets/             # 공통 뼈대, 그라운드, 문자중계 피드, 스코어보드, 순위표, 선수 선택 시트, 로고·사진
 │  ├─ lib/data/                # HTTPS 로딩·입력 검사·시즌 캐시·원격 주소·기기 저장소
-│  ├─ lib/state/               # 개인 기록 저장·중복 채점 방지·중단 경기·표기
-│  ├─ assets/                  # 시즌 JSON 복사본, 경기천년체
-│  └─ test/                    # 데이터 계약·채점·전체 흐름·저장·복구 테스트
-├─ dart_engine/                # Dart 경기 엔진 (2주 차~), bin/batch_simulate.dart·calibrate.dart 반복 검증 (5주 차)
+│  ├─ lib/state/               # 준비 설정·자동 불펜·박스스코어·개인 기록·중단 경기·표기
+│  ├─ lib/theme/               # 색·글꼴·라이트/다크 테마
+│  ├─ assets/data/             # 시즌 JSON 번들 복사본
+│  ├─ assets/fonts/            # 경기천년제목·바탕체
+│  ├─ assets/logos/            # 10개 구단 엠블럼
+│  ├─ android/, web/           # 플랫폼 설정
+│  ├─ web_dev_config.yaml      # 웹 개발 서버 포트 고정 (localhost:7357)
+│  └─ test/                    # 테스트 파일 8개 (데이터·불펜·박스스코어·저장·흐름·실서버)
+├─ dart_engine/                # Dart 경기 엔진 (2주 차~)
+│  ├─ lib/src/                 # dataset·probability·game·batch
+│  ├─ bin/                     # simulate(CLI 예제)·batch_simulate·calibrate (5주 차 반복 검증)
+│  └─ test/engine_test.dart    # 회귀 검사 50개
 ├─ tools/                      # 데이터 준비 도구 (Python 패키지)
 │  ├─ __init__.py
 │  ├─ fetch_kbo.py              # 공급처 경기 수집·공용 함수
@@ -421,9 +481,16 @@ kbo/
 ├─ tests/
 │  ├─ __init__.py
 │  └─ test_*.py                 # 도구별 오프라인 테스트 7개 파일
-├─ docs/season_dataset_contract.md # 입력 타입·보정·소속 계약
+├─ docs/
+│  ├─ season_dataset_contract.md # 입력 타입·보정·소속 계약
+│  ├─ user_guide.md            # 사용 안내 (6주 차)
+│  └─ demo_script.md           # 발표·시연 자료 (6주 차)
 ├─ outputs/
 │  ├─ KBO_데이터명세_화면구성안*.html # 버전 안내·초안·현재본
+│  ├─ KBO_*주차_활동보고서.docx  # 1~5주 차 활동보고서
+│  ├─ build_week*_report.py, build_weekly_reports.cjs # 활동보고서 생성 스크립트
+│  ├─ verify_weekly_reports.py # 활동보고서 파일 구조 검사
+│  ├─ oci_dataset_deployment.jpg # OCI 배치 화면 기록
 │  ├─ week2_*.json             # 초기 엔진 검증·예제
 │  ├─ engine_2_0_0_*.json      # 2.0.0 엔진 검증·예제
 │  ├─ week3_validation_report.json
@@ -441,7 +508,41 @@ kbo/
    └─ app/                     # 최종 시즌 JSON·입력 검증 보고서
 ```
 
-Android 디버그 APK는 6주 차에 로컬 빌드·설치까지 확인했으며, 릴리스 APK는 아직 산출물에 포함하지 않았습니다.
+Android 디버그 APK는 6주 차에 로컬 빌드·설치까지 확인했으며, 릴리스 APK는 아직 산출물에 포함하지 않았습니다. `build/`, `.dart_tool/`, `__pycache__/`와 비밀 정보 파일(`.env`, `*.key` 등)은 `.gitignore`로 저장소에서 뺍니다.
+
+### 앱 코드 구성
+
+`app/lib/` 아래 파일별 역할입니다.
+
+| 폴더 | 파일 | 역할 |
+| --- | --- | --- |
+| `screens/` | `home_screen.dart` | 예측 점수판, 정규시즌 순위표, 데이터 준비 상태·재시도, 중단 경기 이어하기, 사용 안내 버튼 |
+| | `setup_screen.dart` | 준비 5단계: 두 팀(원정·홈, 바꾸기) → 선발(얼굴 사진·바꾸기) → 불펜(필승조·추격조·마무리) → 라인업(드래그·벤치 교체·수비 위치 교환) → 예측(확정 또는 돌려보기) |
+| | `game_screen.dart` | 그라운드·문자중계, 다음 타석·다음 수비·다음 이닝·끝까지 진행, 한 타석씩 자동 진행·멈추기, 투수 교체·대타, 자동 불펜, 체크포인트 저장 |
+| | `result_screen.dart` | 최종 점수·승리 팀·적중 여부·점수, 스코어보드, 승리·패전·세이브·홀드 투수, 상세보기·다시하기(직전 설정)·처음으로 |
+| | `box_score_screen.dart` | 상세보기: 팀별 타자·투수 기록 표 |
+| | `records_screen.dart` | 누적 점수·적중률·연속 적중, 경기별 기록, 앱 삭제 안내 |
+| | `guide_screen.dart` | 사용 안내: 게임 방법, 채점, 경기 규칙, 기록 저장, 데이터 출처 |
+| `widgets/` | `frame.dart` | 모든 화면의 뼈대(위 남색 자막 띠, 가운데 내용, 아래 고정 버튼 줄), 내용 폭 제한, 공통 카드·제목 |
+| | `field_view.dart` | 다이아몬드 위 주자 이름, 마운드 투수·투구수, 홈 타자·당일 타격, 아웃 표시 |
+| | `play_feed.dart` | 이닝·공수 머리줄, 타석 줄, 교체 줄을 일어난 순서대로 표시 |
+| | `scoreboard.dart` | 이닝별 점수 + R·H·B 스코어보드 |
+| | `standings_table.dart` | 승률 순 순위표, 1위 기준 게임 차 |
+| | `player_sheet.dart` | 선수 한 명을 고르는 아래쪽 시트 (선발·불펜·대타·투수 교체·벤치 타자) |
+| | `team_images.dart` | 팀 엠블럼(`TeamLogo`)과 KBO 공식 선수 사진(`PlayerPhoto`, 실패 시 이름 첫 글자) |
+| | `saved_game_actions.dart` | 저장된 경기를 되살려 경기 화면을 열고, 실패하면 이유를 알리고 버릴지 묻기 |
+| `state/` | `game_setup.dart` | 준비 화면에서 고른 두 팀·선발·불펜·타순·예측, 다시하기용 직전 설정 |
+| | `auto_bullpen.dart` | 기본 불펜 운용 생성, 선발 강판·구원 역할 선택 규칙 |
+| | `box_score.dart` | 타석 로그에서 타자·투수 경기 기록 계산 |
+| | `record_book.dart` | 개인 기록(`kbo_records` v1) 저장·복원, 채점, 중복 채점 방지 |
+| | `saved_game.dart` | 중단 경기(`kbo_saved_game` v1): 체크포인트·예측·불펜 운용 |
+| | `labels.dart` | 타석 결과 이름(병살·희생플라이·진루타 포함), 투구수 추정(`estimatedPitches`) |
+| `data/` | `data_controller.dart` | `loading / ready / failed` 상태, 원격 → 캐시 → 번들 순서, 재시도 |
+| | `app_data.dart` | 검증된 시즌 데이터에서 팀·선수·순위·사진 주소 조회 |
+| | `remote_config.dart` | 기본 OCI 주소, `KBO_DATA_URL` 빌드 옵션 |
+| | `season_cache.dart` | `SharedPreferencesAsync` 시즌 캐시 |
+| | `local_store*.dart` | 기기 JSON 파일 저장(임시 파일 후 교체), 웹은 브라우저 저장소 |
+| `theme/` | `kbo_theme.dart` | 색·글꼴·라이트/다크 테마 |
 
 ## 6. 앱·엔진 실행과 검증 방법
 
@@ -548,7 +649,7 @@ python -m tools.fetch_kbo --season 2026
 포스트시즌, 취소 경기, 미종료 경기는 제외합니다. 시즌 진행 중에는 실행 시점에
 종료된 경기만 포함합니다. 팀 목록과 경기 목록은 실행할 때마다 새로 조회합니다.
 
-## 나누어 수집하거나 이어받기
+#### 나누어 수집하거나 이어받기
 
 ```powershell
 python -m tools.fetch_kbo --season 2026 --max-games 50
@@ -565,7 +666,7 @@ Ctrl+C로 중단한 뒤 같은 명령으로 이어받을 수도 있습니다.
 `complete`는 선수 기록이 있는 응답을 저장했다는 의미이며 모든 통계 필드의
 제공이나 정확성을 보증하지는 않습니다. 미제공 항목을 0으로 채우지 않습니다.
 
-## 제공처의 수정 기록 다시 받기
+#### 제공처의 수정 기록 다시 받기
 
 ```powershell
 python -m tools.fetch_kbo --season 2026 --refresh
@@ -575,7 +676,7 @@ python -m tools.fetch_kbo --season 2026 --refresh
 `--max-games`를 함께 지정하지 않는 편이 좋습니다. 갱신 옵션과 건수 제한을
 함께 반복하면 매번 목록 앞쪽 경기부터 다시 조회합니다.
 
-## 저장 파일과 수집 현황
+#### 저장 파일과 수집 현황
 
 `kbo_data/kbo_2026_138278/` 아래에 저장합니다. 폴더의 시즌 ID는 API 응답에 따릅니다.
 
@@ -596,7 +697,7 @@ python -m tools.fetch_kbo --season 2026 --refresh
 실제 총 경기 수는 고정하지 않고 전체 목록에서 경기 ID 중복을 제거해 계산합니다.
 이 수집기는 라인업 추가 조회는 수행하지 않습니다. 시즌 합산은 아래 별도 명령으로 실행합니다.
 
-## 팀·선수 시즌 합산과 누락 표시
+### 팀·선수 시즌 합산과 누락 표시
 
 ```powershell
 python -m tools.aggregate_kbo
@@ -636,7 +737,7 @@ python -m tools.aggregate_kbo
 출루율·장타율·OPS는 필요한 항목이 없어 계산하지 않습니다.
 안타/타수·자책점/이닝 등의 원본 불일치는 그대로 반영될 수 있으므로 공식 기록으로 사용하지 마세요.
 
-## 포지션·시즌 전체 라인업 수집
+### 포지션·시즌 전체 라인업 수집
 
 ```powershell
 python -m tools.fetch_kbo_lineups
@@ -684,7 +785,7 @@ python -m tools.fetch_kbo_lineups
 [팀 프로필](https://developer.sportradar.com/baseball/reference/global-baseball-competitor-profile),
 [선발·타순 사용 안내](https://developer.sportradar.com/baseball/docs/global-baseball-ig-retrieving-team-and-player-details).
 
-## KBO 공식 기록 대조·수정본
+### KBO 공식 기록 대조·수정본
 
 `python -m tools.reconcile_kbo`는 KBO 공식 사이트에서 해당 연도와 정규시즌을 명시적으로
 선택해 팀·선수 전체 기록을 받고, 720경기의 공식 경기 목록과 박스스코어를 대조합니다.
@@ -717,7 +818,7 @@ python -m tools.fetch_kbo_lineups
 [KBO 투구 기록](https://www.koreabaseball.com/Record/Player/PitcherBasic/Basic1.aspx),
 [KBO 게임센터](https://www.koreabaseball.com/Schedule/GameCenter/Main.aspx).
 
-## Sportradar ↔ KBO 선수 ID 연결
+### Sportradar ↔ KBO 선수 ID 연결
 
 ```powershell
 python -m tools.resolve_player_ids --collect-profiles
@@ -742,7 +843,7 @@ API 키를 환경 변수 또는 비공개 입력으로 받습니다. 먼저 저�
 프로필 수집 없이 저장된 자료만 재검증하려면 `python -m tools.resolve_player_ids`를 실행합니다.
 종료 코드 `0`은 전체 연결, `2`는 일부 보류입니다. 기존 후보 파일을 이름만으로 확정 처리하지 않습니다.
 
-## 시즌 성적 기반 선발·주전·타순
+### 시즌 성적 기반 선발·주전·타순
 
 ```powershell
 python -m tools.build_lineups
@@ -765,7 +866,7 @@ python -m tools.build_lineups
 부상·좌우 상대 성적·현재 등록 명단은 반영하지 않았고, 공식 시즌 표의 팀 분류를 사용합니다.
 메타데이터에 원본 해시와 선정 규칙, 선수별 수비 출장 근거·성적을 함께 보존합니다.
 
-## 오프라인 검증
+### 오프라인 검증
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -775,3 +876,20 @@ API 키나 네트워크 호출 없이 페이지 처리, 중복 제거, 이어받
 손상 파일 복구, 통계 미제공 재조회, 한도 오류 중단과 공식 기록 대조,
 선수 ID 연결·라인업 선정 규칙을 검증합니다. 이 명령은 Python 데이터 도구용이며,
 Dart 경기 엔진은 `dart_engine` 폴더에서 `dart analyze`와 `dart run test/engine_test.dart`로 검증합니다. Flutter 앱은 `app` 폴더에서 `flutter test`로 검증합니다. 한글 경로에서는 `flutter analyze`가 비정상 종료되므로 [앱 실행 안내](app/README.md)의 영문 경로 방법을 사용하세요.
+
+## 8. 알려진 한계
+
+본문 곳곳에 적은 한계를 한곳에 모았습니다. 완료 조건은 실제 성적 재현이나 실제 경기 예측 정확성이 아니라 [필수 기능 완료 조건](#필수-기능-완료-조건)입니다.
+
+| 구분 | 한계 | 근거·영향 |
+| --- | --- | --- |
+| 득점 수준 | 시뮬레이션 팀당 득점 약 4.2점으로 실제 2026 리그 5.07점보다 약 17% 낮음 | 도루·실책·폭투·희생번트 없음, 주전 9명·선발 중심 입력. 5주 차 보정은 아웃 때 진루만 더함 |
+| 무승부·팀 간 차이 | 무승부 3.5%(실제 2.4%), 팀 승률 폭 44~54%(실제 36~65%) | 홈 이점·투구 수·피로도 미반영 |
+| 투구수 | 엔진은 타석 단위라 실제 투구 수가 없음. 화면의 투구수는 타석 결과로 추정한 값 | `labels.dart`의 `estimatedPitches` |
+| 수비 위치 | 라인업의 수비 위치 교환은 화면 표시용이며 엔진 계산에 쓰지 않음. 다시하기 때 기본 위치로 돌아감 | 엔진은 수비 능력을 모델링하지 않음 |
+| 선수 소속 | 공식 시즌 표의 단일 팀 분류만 사용, 이적 선수의 팀별 구간 배분 없음. 자동 라인업은 실제 경기·현재 등록 명단 재현이 아님 | [시즌 데이터 계약](docs/season_dataset_contract.md) |
+| 데이터 원본 | 공급처 1경기 선수 통계 누락, 공급처 선수 ID 93개 미연결 | 최종 입력은 공식 기록 기반이라 경기 진행에는 영향 없음 |
+| 저장 | 개인 기록·중단 경기는 기기에만 저장, 앱 삭제·데이터 삭제 시 되살릴 수 없음. 웹은 주소(포트)마다 저장소가 따로임 | 로그인·클라우드 백업은 범위 밖 |
+| 버전 호환 | 엔진 버전이 바뀌면 이전 버전의 중단 경기는 이어할 수 없고 버리기만 가능 (개인 기록은 유지) | 체크포인트 재현 검사 |
+| 개발 환경 | Windows 한글 경로에서 Android Gradle 빌드 거부, `flutter analyze` 비정상 종료 | `subst` 영문 드라이브 우회, `dart analyze` 사용 |
+| 미확인 항목 | 에뮬레이터에서 경기 끝까지의 저장·복원, 쓰기 도중 강제 종료, 실기기 실행, 릴리스 APK 서명·크기, 제공처 이용·재배포 조건 | [6주 차](#6주-차--최종-검증과-제출) 남은 계획 |
