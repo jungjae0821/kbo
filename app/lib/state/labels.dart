@@ -12,12 +12,37 @@ String outcomeLabel(PlateOutcome o) => switch (o) {
     };
 
 /// 타석 결과 이름. 병살·희생플라이·진루타처럼 아웃 중에 생긴 상황은 그 이름으로 보여 준다.
-String playLabel(PlateAppearanceLog log) => switch (log.transition.note) {
-      PlayNote.doublePlay => '병살타',
-      PlayNote.runScoredOnOut => '희생플라이',
-      PlayNote.runnerAdvancedOnOut => '진루타',
-      null => outcomeLabel(log.outcome),
-    };
+/// 끝내기 타석은 앞에 '끝내기'를 붙이고, 안타는 [creditedOutcome]대로 인정한 루타로 적는다.
+String playLabel(PlateAppearanceLog log) {
+  final name = switch (log.transition.note) {
+    PlayNote.doublePlay => '병살타',
+    PlayNote.runScoredOnOut => '희생플라이',
+    PlayNote.runnerAdvancedOnOut => '진루타',
+    null => outcomeLabel(creditedOutcome(log)),
+  };
+  return log.after.end == GameEnd.walkOff ? '끝내기 $name' : name;
+}
+
+/// 기록상 인정하는 타석 결과.
+///
+/// 야구 규칙 9.06(f): 9회말 이후 홈팀의 결승 득점이 나오면 경기가 그 순간 끝나므로,
+/// 장외 홈런이 아닌 안타는 결승 주자가 나아간 베이스 수만큼만 루타로 인정한다.
+/// 예: 3루 주자가 결승점을 올린 2루타는 단타, 2루 주자면 2루타. 엔진은 원래 결과를 그대로 둔다.
+PlateOutcome creditedOutcome(PlateAppearanceLog log) {
+  final o = log.outcome;
+  if (log.after.end != GameEnd.walkOff || (o != PlateOutcome.doubleHit && o != PlateOutcome.triple)) return o;
+  final scored = log.transition.scored;
+  if (scored.isEmpty) return o;
+  final base = log.before.bases.indexOf(scored.last); // 0: 1루, 1: 2루, 2: 3루
+  if (base < 0) return o;
+  final advanced = 3 - base; // 결승 주자가 나아간 베이스 수
+  final hitBases = o == PlateOutcome.doubleHit ? 2 : 3;
+  return switch (advanced < hitBases ? advanced : hitBases) {
+    1 => PlateOutcome.single,
+    2 => PlateOutcome.doubleHit,
+    _ => PlateOutcome.triple,
+  };
+}
 
 bool isHit(PlateOutcome o) =>
     o == PlateOutcome.single ||

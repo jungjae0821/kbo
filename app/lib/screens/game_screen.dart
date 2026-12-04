@@ -267,10 +267,14 @@ class _GameScreenState extends State<GameScreen> {
     final batterId = engine.nextBatterFor(offenseId);
     final pitcherId = engine.pitcherFor(defenseId);
     final b = _data.player(batterId), p = _data.player(pitcherId);
-    var ab = 0, hits = 0, came = 0;
+    var ab = 0, hits = 0, came = 0, bb = 0, hbp = 0;
     for (final l in engine.logs.where((l) => l.batterId == batterId)) {
       came++;
-      if (l.outcome != PlateOutcome.walk && l.outcome != PlateOutcome.hitByPitch && l.transition.note != PlayNote.runScoredOnOut) ab++;
+      final free = l.outcome == PlateOutcome.walk || l.outcome == PlateOutcome.hitByPitch;
+      if (l.outcome == PlateOutcome.walk) bb++;
+      if (l.outcome == PlateOutcome.hitByPitch) hbp++;
+      // 4사구와 희생플라이는 타수에 넣지 않는다 (규칙 9.02(a)(1)).
+      if (!free && l.transition.note != PlayNote.runScoredOnOut) ab++;
       if (isHit(l.outcome)) hits++;
     }
     final pitches = engine.logs.where((l) => l.pitcherId == pitcherId).fold(0, (n, l) => n + estimatedPitches(l));
@@ -280,7 +284,7 @@ class _GameScreenState extends State<GameScreen> {
       pitcherName: p.name,
       pitcherDetail: '투구수 $pitches개',
       batterName: '$order번 ${b.name}',
-      batterDetail: came == 0 ? '첫 타석' : '$ab타수 $hits안타',
+      batterDetail: came == 0 ? '첫 타석' : '$ab타수 $hits안타${bb > 0 ? ' $bb볼넷' : ''}${hbp > 0 ? ' $hbp사구' : ''}',
       outs: s.outs.clamp(0, 3),
       // 이닝은 위 띠에 있으므로 여기는 공격 팀만.
       situation: '${(s.isTop ? away : home).shortName} 공격',
@@ -404,8 +408,9 @@ class _GameScreenState extends State<GameScreen> {
   }
 }
 
-/// 타석 기록: 아래에서 위로 쌓이고, 이닝 공수가 바뀌는 곳에만 제목이 한 번 나온다.
-/// 남은 높이에 온전히 들어가는 줄만 넣어 반쯤 잘린 줄이 보이지 않게 한다.
+/// 타석 기록: 위에서부터 순서대로 쌓이고, 이닝 공수가 바뀌는 곳에만 제목이 한 번 나온다.
+/// 남은 높이에 온전히 들어가는 최근 줄만 넣어 반쯤 잘린 줄이 보이지 않게 한다.
+/// (기록이 적을 때 그라운드와 첫 줄 사이가 비어 보이지 않도록 위쪽에 붙인다.)
 class _PlayFeed extends StatelessWidget {
   const _PlayFeed({required this.data, required this.engine, required this.away, required this.home});
 
@@ -427,7 +432,7 @@ class _PlayFeed extends StatelessWidget {
 
     if (events.isEmpty) {
       return Align(
-        alignment: Alignment.bottomLeft,
+        alignment: Alignment.topLeft,
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: Text(keepAll('다음 타석을 누르면 ${away.shortName}의 1번 타자부터 경기가 시작됩니다.'),
@@ -468,7 +473,7 @@ class _PlayFeed extends StatelessWidget {
           }
         }
         return ClipRect(
-          child: Column(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+          child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
         );
       },
     );

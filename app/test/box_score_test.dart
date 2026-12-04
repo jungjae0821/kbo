@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kbo_app/data/app_data.dart';
+import 'package:kbo_app/state/auto_bullpen.dart';
 import 'package:kbo_app/state/box_score.dart';
 import 'package:kbo_engine/kbo_engine.dart';
 
@@ -53,11 +55,40 @@ void main() {
           expect(box.savePitcherId, isNot(box.winningPitcherId));
           expect(w.pitchers.last.playerId, box.savePitcherId);
         }
-        for (final h in box.holdPitcherIds) {
-          expect(w.pitchers.map((p) => p.playerId), contains(h));
-        }
       }
+      for (final h in box.holdPitcherIds) {
+        // 홀드는 두 팀 모두 받을 수 있지만, 승·패 투수나 그 팀에서 경기를 끝낸 투수는 아니다.
+        expect(h, isNot(box.winningPitcherId));
+        expect(h, isNot(box.losingPitcherId));
+        expect([box.away.pitchers.last.playerId, box.home.pitchers.last.playerId], isNot(contains(h)));
+      }
+      // 4사구(전광판 B)는 볼넷과 몸에 맞는 공을 합친 수.
+      final free = game.logs.where((l) => l.outcome == PlateOutcome.walk || l.outcome == PlateOutcome.hitByPitch).length;
+      expect(box.away.basesOnBalls + box.home.basesOnBalls, free);
+      expect(box.away.pitchers.fold(0, (a, p) => a + p.basesOnBalls) + box.home.pitchers.fold(0, (a, p) => a + p.basesOnBalls), free);
     }
+  });
+
+  test('홀드는 진 팀 구원투수도 받을 수 있다 (KBO 기록 규정)', () {
+    final data = AppData.parse(File('assets/data/season_dataset.json').readAsStringSync());
+    var losingHolds = 0;
+    for (var seed = 1; seed <= 400 && losingHolds == 0; seed++) {
+      final away = ids[seed % ids.length], home = ids[(seed * 7 + 3) % ids.length];
+      if (away == home) continue;
+      final game = GameEngine(dataset: season, awayTeamId: away, homeTeamId: home, seed: seed * 7919);
+      while (!game.state.isFinished) {
+        for (final t in [away, home]) {
+          autoPitchingChange(game, data, t);
+        }
+        game.step();
+      }
+      final winner = game.winnerTeamId;
+      if (winner == null) continue;
+      final box = BoxScore.from(game);
+      final loser = winner == away ? box.home : box.away;
+      losingHolds += box.holdPitcherIds.where((h) => loser.pitchers.any((p) => p.playerId == h)).length;
+    }
+    expect(losingHolds, greaterThan(0));
   });
 
   test('이닝 표기와 대타 줄', () {

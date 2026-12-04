@@ -17,8 +17,12 @@ class BatterLine {
   int homeRuns = 0;
   int runsBattedIn = 0;
   int walks = 0;
+  int hitByPitch = 0;
   int strikeouts = 0;
   int runs = 0;
+
+  /// 4사구 (볼넷 + 몸에 맞는 공). KBO 기록지·전광판의 B와 같은 기준.
+  int get basesOnBalls => walks + hitByPitch;
 }
 
 /// 투수 한 명의 경기 기록.
@@ -31,8 +35,12 @@ class PitcherLine {
   int hits = 0;
   int runs = 0;
   int walks = 0;
+  int hitByPitch = 0;
   int strikeouts = 0;
   int homeRuns = 0;
+
+  /// 4사구 (볼넷 + 몸에 맞는 공).
+  int get basesOnBalls => walks + hitByPitch;
 
   /// "5 1/3"처럼 이닝 표기.
   String get innings {
@@ -50,6 +58,9 @@ class TeamBox {
   final List<PitcherLine> pitchers = [];
   int get hits => batters.fold(0, (s, b) => s + b.hits);
   int get walks => batters.fold(0, (s, b) => s + b.walks);
+
+  /// 4사구 합계. 전광판 B 칸.
+  int get basesOnBalls => batters.fold(0, (s, b) => s + b.basesOnBalls);
 }
 
 /// 타석 기록에서 계산한 경기 기록표.
@@ -62,7 +73,9 @@ class TeamBox {
 /// - 세이브: 이긴 팀에서 경기를 끝낸 투수(승리투수 아님)가 앞선 상황에 나와
 ///   (3점 이하 리드에서 1이닝 이상) 또는 (동점 주자가 누상·타석·대기 타석에 있을 때) 또는 (3이닝 이상) 던졌을 때.
 /// - 홀드: 세이브 상황에 나와 1아웃 이상 잡고 리드를 지킨 채 내려간 구원투수 (경기를 끝내지 않음).
-/// 엔진은 선발이 끝까지 던지고 교체는 사용자의 예측 팀만 하므로, 세이브·홀드는 교체가 있을 때만 나온다.
+///   KBO 기록 규정처럼 팀이 지거나 비긴 경기에서도 받을 수 있다 (뒤의 투수가 리드를 날린 경우).
+///   승리·패전 투수, 그 팀에서 경기를 끝낸 투수, 자기 몫의 실점(승계 주자 득점 포함)으로 리드를 날린 투수는 받지 않는다.
+/// 세이브·홀드는 구원 등판(자동 불펜 운용 또는 사용자 교체)이 있을 때만 나온다.
 class BoxScore {
   BoxScore._(this.away, this.home, this.winningPitcherId, this.losingPitcherId, this.savePitcherId, this.holdPitcherIds);
 
@@ -104,6 +117,8 @@ class BoxScore {
     final entry = <String, ({int lead, int tyingMargin})>{};
     // 투수가 마지막 타자를 상대한 뒤의 리드.
     final leadWhenLeft = <String, int>{};
+    // 자기 몫의 실점(내려간 뒤 승계 주자 득점 포함)으로 팀 리드를 날린 투수. 홀드를 받지 못한다.
+    final blewLead = <String>{};
     String? goAheadPitcher, winnerPitcherOfRecord;
     final winnerId = engine.winnerTeamId;
 
@@ -142,6 +157,10 @@ class BoxScore {
         b.walks++;
         p.walks++;
       }
+      if (hbp) {
+        b.hitByPitch++;
+        p.hitByPitch++;
+      }
       if (o == PlateOutcome.strikeout) {
         b.strikeouts++;
         p.strikeouts++;
@@ -158,6 +177,7 @@ class BoxScore {
         final charged = responsible[runner] ?? log.pitcherId;
         pitcherLines[charged]?.runs++;
         offenseRuns++;
+        if (offenseRuns >= defenseRuns && offenseRuns - 1 < defenseRuns) blewLead.add(charged);
         if (offenseId == winnerId && offenseRuns == defenseRuns + 1) {
           goAheadPitcher = charged;
           winnerPitcherOfRecord = _currentPitcher(box(offenseId));
@@ -195,8 +215,12 @@ class BoxScore {
       if (w.pitchers.length > 1 && finisher.playerId != win && saveSituation(finisher)) {
         save = finisher.playerId;
       }
-      for (final p in w.pitchers.skip(1)) {
-        if (p == finisher || p.playerId == win) continue;
+    }
+    // 홀드는 이긴 팀만이 아니라 두 팀 모두 (지거나 비긴 팀의 구원도 받을 수 있다).
+    for (final t in [away, home]) {
+      final finisher = t.pitchers.last;
+      for (final p in t.pitchers.skip(1)) {
+        if (p == finisher || p.playerId == win || p.playerId == loss || blewLead.contains(p.playerId)) continue;
         final e = entry[p.playerId];
         if (e == null || e.lead <= 0 || p.outs < 1) continue;
         final situation = e.lead <= 3 || e.lead <= e.tyingMargin;
