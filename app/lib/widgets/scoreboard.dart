@@ -4,7 +4,7 @@ import 'package:kbo_engine/kbo_engine.dart';
 import '../state/box_score.dart';
 import '../theme/kbo_theme.dart';
 
-/// 이닝별 점수 + R(득점) H(안타) B(볼넷) 스코어보드. 결과 화면의 초점.
+/// 이닝별 점수 + R(득점) H(안타) B(4사구: 볼넷+몸에 맞는 공) 스코어보드. 결과 화면의 초점.
 class Scoreboard extends StatelessWidget {
   const Scoreboard({
     super.key,
@@ -63,8 +63,8 @@ class Scoreboard extends StatelessWidget {
         : null;
 
     return Semantics(
-      label: '스코어보드. $awayName ${state.awayScore}점 안타 ${box.away.hits} 볼넷 ${box.away.walks}, '
-          '$homeName ${state.homeScore}점 안타 ${box.home.hits} 볼넷 ${box.home.walks}',
+      label: '스코어보드. $awayName ${state.awayScore}점 안타 ${box.away.hits} 4사구 ${box.away.basesOnBalls}, '
+          '$homeName ${state.homeScore}점 안타 ${box.home.hits} 4사구 ${box.home.basesOnBalls}',
       excludeSemantics: true,
       child: Table(
         columnWidths: {
@@ -82,9 +82,9 @@ class Scoreboard extends StatelessWidget {
             SizedBox(height: 26, child: Center(child: Text('H', style: head))),
             SizedBox(height: 26, child: Center(child: Text('B', style: head))),
           ]),
-          row(awayName, state.awayInnings, state.awayScore, box.away.hits, box.away.walks, true,
+          row(awayName, state.awayInnings, state.awayScore, box.away.hits, box.away.basesOnBalls, true,
               winner: winnerId == box.away.teamId),
-          row(homeName, state.homeInnings, state.homeScore, box.home.hits, box.home.walks, false,
+          row(homeName, state.homeInnings, state.homeScore, box.home.hits, box.home.basesOnBalls, false,
               winner: winnerId == box.home.teamId),
         ],
       ),

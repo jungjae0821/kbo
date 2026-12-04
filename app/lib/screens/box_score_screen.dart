@@ -7,7 +7,7 @@ import '../state/box_score.dart';
 import '../theme/kbo_theme.dart';
 import '../widgets/frame.dart';
 
-/// 상세보기: 팀별 타자 기록(타수·안타·홈런·타점·볼넷·삼진)과 투수 기록(이닝·피안타·실점·볼넷·삼진).
+/// 상세보기: 팀별 타자 기록(타수·안타·홈런·타점·4사구·삼진)과 투수 기록(이닝·피안타·실점·4사구·삼진).
 class BoxScoreScreen extends StatelessWidget {
   const BoxScoreScreen({super.key, required this.engine});
 
@@ -67,12 +67,12 @@ class _TeamTables extends StatelessWidget {
       children: [
         const SectionTitle('타자', padding: EdgeInsets.fromLTRB(8, 0, 8, 2)),
         _StatTable(
-          headers: const ['타수', '안타', '홈런', '타점', '볼넷', '삼진'],
+          headers: const ['타수', '안타', '홈런', '타점', '4사구', '삼진'],
           rows: [
             for (final b in team.batters)
               (
                 '${b.pinchHitter ? '  ' : '${b.order} '}${data.player(b.playerId).name}${b.pinchHitter ? ' (대타)' : ''}',
-                [b.atBats, b.hits, b.homeRuns, b.runsBattedIn, b.walks, b.strikeouts].map((v) => '$v').toList(),
+                [b.atBats, b.hits, b.homeRuns, b.runsBattedIn, b.basesOnBalls, b.strikeouts].map((v) => '$v').toList(),
               ),
           ],
           total: (
@@ -82,7 +82,7 @@ class _TeamTables extends StatelessWidget {
               team.hits,
               team.batters.fold(0, (s, b) => s + b.homeRuns),
               team.batters.fold(0, (s, b) => s + b.runsBattedIn),
-              team.walks,
+              team.basesOnBalls,
               team.batters.fold(0, (s, b) => s + b.strikeouts),
             ].map((v) => '$v').toList(),
           ),
@@ -90,12 +90,12 @@ class _TeamTables extends StatelessWidget {
         const SizedBox(height: 16),
         const SectionTitle('투수', padding: EdgeInsets.fromLTRB(8, 0, 8, 2)),
         _StatTable(
-          headers: const ['결과', '이닝', '피안타', '실점', '볼넷', '삼진'],
+          headers: const ['결과', '이닝', '피안타', '실점', '4사구', '삼진'],
           rows: [
             for (final p in team.pitchers)
               (
                 data.player(p.playerId).name,
-                [decision(p.playerId), p.innings, '${p.hits}', '${p.runs}', '${p.walks}', '${p.strikeouts}'],
+                [decision(p.playerId), p.innings, '${p.hits}', '${p.runs}', '${p.basesOnBalls}', '${p.strikeouts}'],
               ),
           ],
         ),

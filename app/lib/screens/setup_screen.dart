@@ -993,7 +993,7 @@ class _BullpenRow extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 56),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
+              padding: const EdgeInsets.fromLTRB(0, 6, 12, 6),
               child: Row(
                 children: [
                   SizedBox(width: 68, child: Center(child: Text(label, style: text.labelMedium!.copyWith(color: k.inkSub)))),
@@ -1007,7 +1007,8 @@ class _BullpenRow extends StatelessWidget {
                       children: [
                         Text(p?.name ?? '정하지 않음', style: p == null ? text.bodyMedium!.copyWith(color: k.inkSub) : text.titleSmall),
                         if (p != null)
-                          Text(pitcherLine(p), style: text.bodySmall!.copyWith(color: k.inkSub), maxLines: 1, overflow: TextOverflow.ellipsis),
+                          // 기록이 길면(선발·세이브·홀드가 모두 있으면) 어절 단위로 두 줄까지.
+                          Text(keepAll(pitcherLine(p)), style: text.bodySmall!.copyWith(color: k.inkSub), maxLines: 2, overflow: TextOverflow.ellipsis),
                       ],
                     ),
                   ),
