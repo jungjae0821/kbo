@@ -69,6 +69,12 @@ OCI에는 gzip 파일 하나(114,333바이트)만 저장했습니다. `Content-E
 - `flutter test --no-pub`: 45개 테스트 중 44개 통과, OCI 실서버 검사 1개 건너뜀. 실서버 검사는 `flutter test --dart-define=VERIFY_OCI_REMOTE=true`로 명시해야 실행합니다.
 - 엔진 회귀 검사와 사용자 지정 타순 검사를 포함한 최신 결과는 루트 [README](../README.md)와 `../outputs/week5_engine_validation_report.json`에서 확인할 수 있습니다.
 
+## 팀 전력 보정 (2026-12-08)
+
+- 엔진 v2.2.0을 사용합니다. 팀별 공격·수비 계수로 시뮬 팀 승률이 실제 2026 승률을 따르도록 보정했습니다.
+- 계수는 `dart run tool/calibrate_team_strength.dart --iterations 15 --fit-games 150 --check-games 300 --write --report ../outputs/team_strength_calibration_report.json`(이 폴더에서, 약 13분)으로 다시 맞춥니다. 앱의 기본 선발·`BullpenPlan.suggested`·`autoPitchingChange`를 그대로 써서 앱 경기와 같은 조건으로 돌립니다.
+- `flutter test`: 53개 중 52개 통과(실서버 1개 건너뜀), `dart analyze`: 지적 없음.
+
 ## 5주 차 검증 기록 (2026-11-25)
 
 - 엔진 v2.1.0을 사용합니다. 0·1아웃 기타 아웃에서 1·2루 주자가 빈 베이스로 진루할 수 있고, 문자중계에는 '진루타'로 표시합니다(`lib/state/labels.dart`).

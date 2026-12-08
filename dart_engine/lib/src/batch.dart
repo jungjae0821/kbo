@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dataset.dart';
 import 'game.dart';
 import 'probability.dart';
+import 'team_strength.dart';
 
 /// Totals for one side of many simulated games (a team, or the whole league).
 class BattingTally {
@@ -228,6 +229,7 @@ BatchSummary simulateBatch(
   int gamesPerMatchup, {
   int masterSeed = 20261125,
   BaserunningRates baserunning = GameEngine.defaultBaserunning,
+  TeamStrengthTable? teamStrength,
   void Function(GameEngine engine)? onGame,
 }) {
   final summary = BatchSummary(dataset);
@@ -246,6 +248,7 @@ BatchSummary simulateBatch(
         seed: seed,
         gameId: 'batch-$away-$home-$seed',
         baserunning: baserunning,
+        teamStrength: teamStrength,
       )..playToEnd();
       summary.add(engine);
       onGame?.call(engine);
