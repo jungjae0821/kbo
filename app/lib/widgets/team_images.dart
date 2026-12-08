@@ -52,6 +52,9 @@ class PlayerPhoto extends StatelessWidget {
     );
     final url = player.photoUrl;
     if (url == null) return ExcludeSemantics(child: placeholder);
+    // 화면에 그릴 실제 픽셀 폭으로만 디코딩해 메모리를 아낀다 (원본 94×118).
+    // 원본보다 크게 요청해도 늘려서 디코딩하지 않는다 (ResizeImage 기본값 allowUpscaling: false).
+    final cacheWidth = (size * MediaQuery.devicePixelRatioOf(context)).ceil();
     return ExcludeSemantics(
       child: ClipRRect(
         borderRadius: radius,
@@ -59,6 +62,7 @@ class PlayerPhoto extends StatelessWidget {
           url,
           width: size,
           height: size * 1.25,
+          cacheWidth: cacheWidth,
           fit: BoxFit.cover,
           alignment: Alignment.topCenter,
           // 사진을 받는 동안·받지 못했을 때는 글자 자리표시. 경기 진행에는 영향이 없다.
