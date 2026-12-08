@@ -166,7 +166,7 @@ packages:
       path: "../dart_engine"
       relative: true
     source: path
-    version: "1.0.0"
+    version: "2.1.0"
   leak_tracker:
     dependency: transitive
     description:

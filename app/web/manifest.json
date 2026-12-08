@@ -1,6 +1,6 @@
 {
-    "name": "kbo_app",
-    "short_name": "kbo_app",
+    "name": "KBO 가상야구",
+    "short_name": "KBO 가상야구",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
