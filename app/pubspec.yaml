@@ -1,7 +1,7 @@
 name: kbo_app
 description: "2026 KBO 시즌 기록 기반 가상야구 · 승부 예측 앱"
 publish_to: 'none'
-version: 0.1.1+2
+version: 0.1.2+3
 
 environment:
   sdk: ^3.13.7

@@ -1,4 +1,4 @@
-# Dart 경기 엔진 v2.1.0
+# Dart 경기 엔진 v2.2.0
 
 1주 차 `season_dataset.json`을 읽어 타석 단위로 가상 경기를 진행합니다. Flutter와 외부 패키지, API 키가 필요하지 않습니다. Dart SDK 3 이상을 사용하며 Dart 3.13.7에서 검증했습니다.
 
@@ -9,10 +9,10 @@
 ```powershell
 cd dart_engine
 dart run bin/simulate.dart --list-teams
-dart run bin/simulate.dart --away sr:competitor:249967 --home sr:competitor:249977 --seed 42 --game-id engine-2.1.0-example-42 --output ../outputs/engine_2_1_0_example_game.json
+dart run bin/simulate.dart --away sr:competitor:249967 --home sr:competitor:249977 --seed 42 --game-id engine-2.2.0-example-42 --output ../outputs/engine_2_2_0_example_game.json
 ```
 
-기본 대진은 JSON의 첫 두 팀입니다. 위 `seed=42` 예제(원정 KT, 홈 삼성)의 2.1.0 결과는 **KT 5 : 4 삼성**, 9회 종료, 75타석입니다. 가상 결과이며 실제 경기 결과가 아닙니다. 2주 차 1.0 예제(KT 9 : 2 삼성)는 다른 규칙 버전의 기록입니다.
+기본 대진은 JSON의 첫 두 팀입니다. 위 `seed=42` 예제(원정 KT, 홈 삼성)의 2.2.0 결과는 **KT 5 : 3 삼성**, 9회 종료, 77타석입니다(2.1.0은 KT 5 : 4 삼성, 75타석). 가상 결과이며 실제 경기 결과가 아닙니다. 2주 차 1.0 예제(KT 9 : 2 삼성)는 다른 규칙 버전의 기록입니다.
 
 ```powershell
 dart run bin/simulate.dart --away sr:competitor:249969 --home sr:competitor:249965 --seed 123 --verbose
@@ -86,11 +86,15 @@ dart analyze
 dart run test/engine_test.dart
 ```
 
-검증 보고서를 다시 생성하려면 `dart run test/engine_test.dart ../kbo_data/kbo_2026_138278/app/season_dataset.json ../outputs/week5_engine_validation_report.json`을 실행합니다.
+검증 보고서를 다시 생성하려면 `dart run test/engine_test.dart ../kbo_data/kbo_2026_138278/app/season_dataset.json ../outputs/engine_2_2_0_validation_report.json`을 실행합니다.
 
-테스트 러너는 외부 테스트 패키지 없이 실패 시 종료 코드 1을 반환합니다. **50개 검사 통과** (5주 차에 아웃 때 진루, 2.1.0 예제 재현, 진루율 0일 때 2.0.0 예제 재현, seed 분산, 반복 집계 합계 일치, 1,000경기 유효성·추첨 편향(z<4), 신뢰구간·상관계수, 리그 평균 기준선 8개, 사용자 지정 타순과 잘못된 타순 거부를 추가, `outputs/week5_engine_validation_report.json`. 4주 차에 체크포인트 복원·완료 경기 복원·버전과 변조 거부 3개 추가, `outputs/week4_engine_validation_report.json`). 3주 차까지의 38개: 실제 시즌 입력, 잘못된 버전·선수·확률 거부, 8종 추첨, PRNG 고정 벡터, 8가지 볼넷·사구 강제 진루, 주자 배치·타석 결과·아웃 수·추첨 전 조합의 주자 보존, 안타 추가 진루·병살·희생플라이, 타순·공수 교대, 9회말 생략, 끝내기, 연장·11회 무승부, 동일 seed 재현, 10개 실제 팀 대진의 점수·로그 일관성, 교체 없는 2.0.0 경기가 저장 예제와 같은지, 투수 최소 1타자 규칙, 진루 추첨 기록과 재현, 투수 교체·대타 규칙과 교체 포함 재현, 경기 전 선발 지정과 잘못된 선발 거부를 확인했습니다. 테스트에서 사용하는 선수 수는 현재 2026 시즌 데이터의 591명을 기준으로 합니다.
+테스트 러너는 외부 테스트 패키지 없이 실패 시 종료 코드 1을 반환합니다. **53개 검사 통과** (2.2.0에 팀 전력 계수 적용·데이터 버전이 다르면 계수 끄기·`scaleOnBase` 3개 추가, 2.0.0·2.1.0 예제는 계수 없이 재현, `outputs/engine_2_2_0_validation_report.json`. 5주 차에 아웃 때 진루, 2.1.0 예제 재현, 진루율 0일 때 2.0.0 예제 재현, seed 분산, 반복 집계 합계 일치, 1,000경기 유효성·추첨 편향(z<4), 신뢰구간·상관계수, 리그 평균 기준선 8개, 사용자 지정 타순과 잘못된 타순 거부를 추가, `outputs/week5_engine_validation_report.json`. 4주 차에 체크포인트 복원·완료 경기 복원·버전과 변조 거부 3개 추가, `outputs/week4_engine_validation_report.json`). 3주 차까지의 38개: 실제 시즌 입력, 잘못된 버전·선수·확률 거부, 8종 추첨, PRNG 고정 벡터, 8가지 볼넷·사구 강제 진루, 주자 배치·타석 결과·아웃 수·추첨 전 조합의 주자 보존, 안타 추가 진루·병살·희생플라이, 타순·공수 교대, 9회말 생략, 끝내기, 연장·11회 무승부, 동일 seed 재현, 10개 실제 팀 대진의 점수·로그 일관성, 교체 없는 2.0.0 경기가 저장 예제와 같은지, 투수 최소 1타자 규칙, 진루 추첨 기록과 재현, 투수 교체·대타 규칙과 교체 포함 재현, 경기 전 선발 지정과 잘못된 선발 거부를 확인했습니다. 테스트에서 사용하는 선수 수는 현재 2026 시즌 데이터의 591명을 기준으로 합니다.
 
-검증 기록: [2주 차 검증 결과](../outputs/week2_validation_report.json), [5주 차 검증 결과](../outputs/week5_validation_report.json). 실행 예제 전체 로그: [2.1.0 seed 42 경기](../outputs/engine_2_1_0_example_game.json).
+검증 기록: [2주 차 검증 결과](../outputs/week2_validation_report.json), [5주 차 검증 결과](../outputs/week5_validation_report.json). 실행 예제 전체 로그: [2.2.0 seed 42 경기](../outputs/engine_2_2_0_example_game.json), [2.1.0 seed 42 경기](../outputs/engine_2_1_0_example_game.json).
+
+## 팀 전력 계수 (2.2.0)
+
+`EventProbabilities.matchup`으로 섞은 확률에 `TeamStrengthTable.adjust`가 출루 사건(볼넷·몸에 맞는 공·안타)을 `공격 팀 offense ÷ 수비 팀 defense`배 하고 정규화합니다. 기본값 `TeamStrengthTable.forDataset(dataset)`은 `lib/src/team_strength_data.dart`의 계수가 같은 `data_version`용일 때만 쓰고, 아니면 `TeamStrengthTable.neutral`(모두 1.0)입니다. 계수 파일은 앱 조건(기본 선발·자동 불펜)으로 반복 시뮬레이션하는 `app/tool/calibrate_team_strength.dart --write`가 생성하며, 손으로 고치지 않습니다. 앱과 같은 조건 27,000경기에서 팀 승률이 실제 2026과 평균 0.7%p, 최대 2.3%p 차이입니다([보정 보고서](../outputs/team_strength_calibration_report.json)). 보정 도구와 이전 예제 재현 검사만 `teamStrength`를 직접 넘기고, 체크포인트는 항상 기본값으로 복원합니다.
 
 ## 반복 시뮬레이션과 보정 근거
 

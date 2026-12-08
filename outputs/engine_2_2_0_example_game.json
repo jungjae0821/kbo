@@ -1,0 +1,7217 @@
+{
+  "game_id": "engine-2.2.0-example-42",
+  "engine_version": "2.2.0",
+  "data_version": "2026-ea23f11532d3428a3d281f9fdbb692781b439ff33b7864d4269c300458985a5b",
+  "seed": 42,
+  "random_algorithm": "park_miller_16807_v1",
+  "max_innings": 11,
+  "baserunning_rates": {
+    "single_runner_from_second_scores": 0.6,
+    "single_runner_from_first_to_third": 0.28,
+    "double_runner_from_first_scores": 0.42,
+    "double_play": 0.18,
+    "runner_from_third_scores_on_out": 0.52,
+    "runner_from_second_to_third_on_out": 0.35,
+    "runner_from_first_to_second_on_out": 0.2
+  },
+  "team_strength": {
+    "sr:competitor:249967": {
+      "offense": 1.0534,
+      "defense": 1.122
+    },
+    "sr:competitor:249977": {
+      "offense": 1.0384,
+      "defense": 1.0639
+    }
+  },
+  "random_state": 397193199,
+  "away_team_id": "sr:competitor:249967",
+  "home_team_id": "sr:competitor:249977",
+  "winner_team_id": "sr:competitor:249967",
+  "state": {
+    "inning": 9,
+    "half": "bottom",
+    "outs": 3,
+    "bases": [
+      "kbo:player:54400",
+      "kbo:player:72443",
+      null
+    ],
+    "away_score": 5,
+    "home_score": 3,
+    "away_batting_index": 2,
+    "home_batting_index": 3,
+    "away_innings": [
+      0,
+      3,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "home_innings": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "plate_appearances": 77,
+    "finished": true,
+    "end_reason": "regulation"
+  },
+  "starting_pitchers": {
+    "sr:competitor:249967": "kbo:player:50030",
+    "sr:competitor:249977": "kbo:player:53375"
+  },
+  "batting_orders": {
+    "sr:competitor:249967": [
+      "kbo:player:66606",
+      "kbo:player:52001",
+      "kbo:player:79240",
+      "kbo:player:56034",
+      "kbo:player:53036",
+      "kbo:player:76290",
+      "kbo:player:78548",
+      "kbo:player:51003",
+      "kbo:player:79402"
+    ],
+    "sr:competitor:249977": [
+      "kbo:player:72443",
+      "kbo:player:54400",
+      "kbo:player:69418",
+      "kbo:player:62404",
+      "kbo:player:52415",
+      "kbo:player:74540",
+      "kbo:player:67449",
+      "kbo:player:65586",
+      "kbo:player:62234"
+    ]
+  },
+  "substitutions": [],
+  "plate_appearances": [
+    {
+      "number": 1,
+      "inning": 1,
+      "half": "top",
+      "batter_id": "kbo:player:66606",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.15360087476447726,
+        "walk": 0.08323637331353842,
+        "hit_by_pitch": 0.010335917216499492,
+        "single": 0.19891456464770924,
+        "double": 0.04079248160539134,
+        "triple": 0.005466288313997501,
+        "home_run": 0.02017698098392675,
+        "other_out": 0.48747651915446005
+      },
+      "draw": 0.0003365334126507243,
+      "random_state_after": 722701,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 1,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 0,
+        "home_batting_index": 0,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          null
+        ],
+        "plate_appearances": 0,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 1,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 0,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          null
+        ],
+        "plate_appearances": 1,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 2,
+      "inning": 1,
+      "half": "top",
+      "batter_id": "kbo:player:52001",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.18690115147051514,
+        "walk": 0.09613078886299976,
+        "hit_by_pitch": 0.025022309000849074,
+        "single": 0.16701030187881696,
+        "double": 0.03714971646545617,
+        "triple": 0.004977605225111229,
+        "home_run": 0.027492129331638672,
+        "other_out": 0.45531599776461296
+      },
+      "draw": 0.6561248899960191,
+      "random_state_after": 1409017472,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 1,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 0,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          null
+        ],
+        "plate_appearances": 1,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 1,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 2,
+        "home_batting_index": 0,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          null
+        ],
+        "plate_appearances": 2,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 3,
+      "inning": 1,
+      "half": "top",
+      "batter_id": "kbo:player:79240",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.14342744924429818,
+        "walk": 0.07012521932394637,
+        "hit_by_pitch": 0.015752978483195925,
+        "single": 0.19710843568671962,
+        "double": 0.0363270875745317,
+        "triple": 0.003386819006584588,
+        "home_run": 0.019686874999422004,
+        "other_out": 0.5141851356813015
+      },
+      "draw": 0.4910288541494206,
+      "random_state_after": 1054476435,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 1,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 2,
+        "home_batting_index": 0,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          null
+        ],
+        "plate_appearances": 2,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 1,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 0,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          0
+        ],
+        "plate_appearances": 3,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 4,
+      "inning": 1,
+      "half": "bottom",
+      "batter_id": "kbo:player:72443",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.1971416074990243,
+        "walk": 0.08105235334690708,
+        "hit_by_pitch": 0.009943573264972402,
+        "single": 0.17227002632564067,
+        "double": 0.036751960623400616,
+        "triple": 0.00216334445873853,
+        "home_run": 0.023429244218942654,
+        "other_out": 0.4772478902623737
+      },
+      "draw": 0.7219556725788449,
+      "random_state_after": 1550388001,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 1,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 0,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          0
+        ],
+        "plate_appearances": 3,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 1,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 1,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          0
+        ],
+        "plate_appearances": 4,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 5,
+      "inning": 1,
+      "half": "bottom",
+      "batter_id": "kbo:player:54400",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.18488938379942174,
+        "walk": 0.0800223493151832,
+        "hit_by_pitch": 0.007914648489107268,
+        "single": 0.1675908259170325,
+        "double": 0.040104457101886176,
+        "triple": 0.0021362223848706004,
+        "home_run": 0.027167319759768646,
+        "other_out": 0.49017479323272994
+      },
+      "draw": 0.9089912086808972,
+      "random_state_after": 1952043756,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 1,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 1,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          0
+        ],
+        "plate_appearances": 4,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 1,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 2,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          0
+        ],
+        "plate_appearances": 5,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 6,
+      "inning": 1,
+      "half": "bottom",
+      "batter_id": "kbo:player:69418",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.18794233087679757,
+        "walk": 0.08828479523946414,
+        "hit_by_pitch": 0.011561238282841271,
+        "single": 0.15872749825277815,
+        "double": 0.03201782740075898,
+        "triple": 0.007210368264800539,
+        "home_run": 0.023985332875749783,
+        "other_out": 0.4902706088068096
+      },
+      "draw": 0.4152450118355872,
+      "random_state_after": 891731873,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:69418",
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 1,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 2,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          0
+        ],
+        "plate_appearances": 5,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 1,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:69418",
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 3,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          0
+        ],
+        "plate_appearances": 6,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 7,
+      "inning": 1,
+      "half": "bottom",
+      "batter_id": "kbo:player:62404",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.1810035196581329,
+        "walk": 0.08511440528763216,
+        "hit_by_pitch": 0.010502235102242461,
+        "single": 0.18130070410087723,
+        "double": 0.04315434936583311,
+        "triple": 0.0063112298375640995,
+        "home_run": 0.022974450962962616,
+        "other_out": 0.46963910568475536
+      },
+      "draw": 0.022918496767914385,
+      "random_state_after": 49217098,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:69418",
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 1,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:69418",
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 3,
+        "away_innings": [
+          0
+        ],
+        "home_innings": [
+          0
+        ],
+        "plate_appearances": 6,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 7,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 8,
+      "inning": 2,
+      "half": "top",
+      "batter_id": "kbo:player:56034",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.20994004567615837,
+        "walk": 0.07907471993354942,
+        "hit_by_pitch": 0.007647315165775606,
+        "single": 0.17158386980359006,
+        "double": 0.031943034387065194,
+        "triple": 0.004990858308320007,
+        "home_run": 0.041239537701698185,
+        "other_out": 0.45358061902384317
+      },
+      "draw": 0.19118282496108005,
+      "random_state_after": 410561991,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 3,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 7,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 4,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 8,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 9,
+      "inning": 2,
+      "half": "top",
+      "batter_id": "kbo:player:53036",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "walk",
+      "probabilities": {
+        "strikeout": 0.1713023505022303,
+        "walk": 0.07003490343996119,
+        "hit_by_pitch": 0.01087470157207147,
+        "single": 0.1928110980450355,
+        "double": 0.040195788911663026,
+        "triple": 0.0036007142872492882,
+        "home_run": 0.018933852860612888,
+        "other_out": 0.4922465903811764
+      },
+      "draw": 0.20974545060633257,
+      "random_state_after": 450424926,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:53036",
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 4,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 8,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:53036",
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 5,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 9,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 10,
+      "inning": 2,
+      "half": "top",
+      "batter_id": "kbo:player:76290",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "walk",
+      "probabilities": {
+        "strikeout": 0.148493593495279,
+        "walk": 0.0758652454750192,
+        "hit_by_pitch": 0.008928219620429383,
+        "single": 0.18106021996405752,
+        "double": 0.037166309239844014,
+        "triple": 0.003223233645207485,
+        "home_run": 0.023707033391388403,
+        "other_out": 0.521556145168775
+      },
+      "draw": 0.19179452507923778,
+      "random_state_after": 411875607,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:76290",
+        "kbo:player:53036",
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:53036",
+          null,
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 5,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 9,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:76290",
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 6,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 10,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 11,
+      "inning": 2,
+      "half": "top",
+      "batter_id": "kbo:player:78548",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "triple",
+      "probabilities": {
+        "strikeout": 0.19426353588866377,
+        "walk": 0.1012377640071783,
+        "hit_by_pitch": 0.009368426626295985,
+        "single": 0.14910877951136298,
+        "double": 0.034159977769607684,
+        "triple": 0.003547020488948451,
+        "home_run": 0.030145531926978424,
+        "other_out": 0.47816896378096435
+      },
+      "draw": 0.49058933182674397,
+      "random_state_after": 1053532568,
+      "runs": 2,
+      "scored_player_ids": [
+        "kbo:player:53036",
+        "kbo:player:76290"
+      ],
+      "bases_after_play": [
+        null,
+        null,
+        "kbo:player:78548"
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:76290",
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 0,
+        "home_score": 0,
+        "away_batting_index": 6,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 10,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          "kbo:player:78548"
+        ],
+        "away_score": 2,
+        "home_score": 0,
+        "away_batting_index": 7,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 11,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 12,
+      "inning": 2,
+      "half": "top",
+      "batter_id": "kbo:player:51003",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.2081742334005975,
+        "walk": 0.07769998939078711,
+        "hit_by_pitch": 0.009459148692879383,
+        "single": 0.17055331929282785,
+        "double": 0.03991249619159206,
+        "triple": 0.0057147122423875565,
+        "home_run": 0.02075724387805207,
+        "other_out": 0.46772885691087646
+      },
+      "draw": 0.33490399861233683,
+      "random_state_after": 719200861,
+      "runs": 1,
+      "scored_player_ids": [
+        "kbo:player:78548"
+      ],
+      "bases_after_play": [
+        "kbo:player:51003",
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          "kbo:player:78548"
+        ],
+        "away_score": 2,
+        "home_score": 0,
+        "away_batting_index": 7,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 11,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:51003",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 8,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 12,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 13,
+      "inning": 2,
+      "half": "top",
+      "batter_id": "kbo:player:79402",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.15405417041734962,
+        "walk": 0.0826572597280401,
+        "hit_by_pitch": 0.012739934124434252,
+        "single": 0.1887602655021996,
+        "double": 0.028131590116963277,
+        "triple": 0.004027301993503964,
+        "home_run": 0.016530595648708627,
+        "other_out": 0.5130988824688006
+      },
+      "draw": 0.7315098827066924,
+      "random_state_after": 641776147,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:51003",
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [
+        0.48660075244177203,
+        0.29885030658808565
+      ],
+      "before": {
+        "inning": 2,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:51003",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 8,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 12,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          "kbo:player:51003",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 0,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 13,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 14,
+      "inning": 2,
+      "half": "top",
+      "batter_id": "kbo:player:66606",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.15360087476447726,
+        "walk": 0.08323637331353842,
+        "hit_by_pitch": 0.010335917216499492,
+        "single": 0.19891456464770924,
+        "double": 0.04079248160539134,
+        "triple": 0.005466288313997501,
+        "home_run": 0.02017698098392675,
+        "other_out": 0.48747651915446005
+      },
+      "draw": 0.7771083133081983,
+      "random_state_after": 1668827395,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:51003",
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          "kbo:player:51003",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 0,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          null
+        ],
+        "plate_appearances": 13,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          0
+        ],
+        "plate_appearances": 14,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 15,
+      "inning": 2,
+      "half": "bottom",
+      "batter_id": "kbo:player:52415",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.1849081710298308,
+        "walk": 0.0758558212974404,
+        "hit_by_pitch": 0.019123494031636618,
+        "single": 0.14777574433541277,
+        "double": 0.030578696597445217,
+        "triple": 0.0023936524493616347,
+        "home_run": 0.02993913392911896,
+        "other_out": 0.5094252863297535
+      },
+      "draw": 0.8594235152559574,
+      "random_state_after": 1845597945,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          0
+        ],
+        "plate_appearances": 14,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          0
+        ],
+        "plate_appearances": 15,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 16,
+      "inning": 2,
+      "half": "bottom",
+      "batter_id": "kbo:player:74540",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.20887955895174293,
+        "walk": 0.07318680836360676,
+        "hit_by_pitch": 0.012866559534316131,
+        "single": 0.16258846433991525,
+        "double": 0.03653571313461488,
+        "triple": 0.002345648842462308,
+        "home_run": 0.02495718835503816,
+        "other_out": 0.4786400584783035
+      },
+      "draw": 0.33102200676782245,
+      "random_state_after": 710864347,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:74540",
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          0
+        ],
+        "plate_appearances": 15,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          "kbo:player:74540",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 6,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          0
+        ],
+        "plate_appearances": 16,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 17,
+      "inning": 2,
+      "half": "bottom",
+      "batter_id": "kbo:player:67449",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.16473969387421852,
+        "walk": 0.07496276452613021,
+        "hit_by_pitch": 0.008452839192362826,
+        "single": 0.17796347113977118,
+        "double": 0.035666800071217766,
+        "triple": 0.0035826122659586217,
+        "home_run": 0.01683166939370597,
+        "other_out": 0.5178001495366349
+      },
+      "draw": 0.48687298222153724,
+      "random_state_after": 2044183030,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:74540",
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [
+        0.8742162132395582,
+        0.9518969016632968
+      ],
+      "before": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          "kbo:player:74540",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 6,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          0
+        ],
+        "plate_appearances": 16,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:74540",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          0
+        ],
+        "plate_appearances": 17,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 18,
+      "inning": 2,
+      "half": "bottom",
+      "batter_id": "kbo:player:65586",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "home_run",
+      "probabilities": {
+        "strikeout": 0.2199469015662142,
+        "walk": 0.07528933894810633,
+        "hit_by_pitch": 0.02293910002667002,
+        "single": 0.15066337080761566,
+        "double": 0.03829403298784354,
+        "triple": 0.003058396919554355,
+        "home_run": 0.022520555817203778,
+        "other_out": 0.4672883029267922
+      },
+      "draw": 0.5312266312830398,
+      "random_state_after": 1140800504,
+      "runs": 2,
+      "scored_player_ids": [
+        "kbo:player:74540",
+        "kbo:player:65586"
+      ],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:74540",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 0,
+        "away_batting_index": 1,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          0
+        ],
+        "plate_appearances": 17,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 8,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          2
+        ],
+        "plate_appearances": 18,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 19,
+      "inning": 2,
+      "half": "bottom",
+      "batter_id": "kbo:player:62234",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.18168333922009594,
+        "walk": 0.07442100228958144,
+        "hit_by_pitch": 0.013469003851474306,
+        "single": 0.17258934986388613,
+        "double": 0.03401922218300872,
+        "triple": 0.006082384345759217,
+        "home_run": 0.015796093790944214,
+        "other_out": 0.5019396044552501
+      },
+      "draw": 0.32599564252979646,
+      "random_state_after": 700070312,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:62234",
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 8,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          2
+        ],
+        "plate_appearances": 18,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:62234",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 0,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          2
+        ],
+        "plate_appearances": 19,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 20,
+      "inning": 2,
+      "half": "bottom",
+      "batter_id": "kbo:player:72443",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.1971416074990243,
+        "walk": 0.08105235334690708,
+        "hit_by_pitch": 0.009943573264972402,
+        "single": 0.17227002632564067,
+        "double": 0.036751960623400616,
+        "triple": 0.00216334445873853,
+        "home_run": 0.023429244218942654,
+        "other_out": 0.4772478902623737
+      },
+      "draw": 0.008769272834779018,
+      "random_state_after": 18831871,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:62234",
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 2,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:62234",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 0,
+        "away_innings": [
+          0,
+          3
+        ],
+        "home_innings": [
+          0,
+          2
+        ],
+        "plate_appearances": 19,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 3,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          null
+        ],
+        "plate_appearances": 20,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 21,
+      "inning": 3,
+      "half": "top",
+      "batter_id": "kbo:player:52001",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.18690115147051514,
+        "walk": 0.09613078886299976,
+        "hit_by_pitch": 0.025022309000849074,
+        "single": 0.16701030187881696,
+        "double": 0.03714971646545617,
+        "triple": 0.004977605225111229,
+        "home_run": 0.027492129331638672,
+        "other_out": 0.45531599776461296
+      },
+      "draw": 0.3851762915823388,
+      "random_state_after": 827159788,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:52001",
+        null,
+        null
+      ],
+      "outs_after_play": 0,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 3,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          null
+        ],
+        "plate_appearances": 20,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 3,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          "kbo:player:52001",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 2,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          null
+        ],
+        "plate_appearances": 21,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 22,
+      "inning": 3,
+      "half": "top",
+      "batter_id": "kbo:player:79240",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.14342744924429818,
+        "walk": 0.07012521932394637,
+        "hit_by_pitch": 0.015752978483195925,
+        "single": 0.19710843568671962,
+        "double": 0.0363270875745317,
+        "triple": 0.003386819006584588,
+        "home_run": 0.019686874999422004,
+        "other_out": 0.5141851356813015
+      },
+      "draw": 0.6579374360460205,
+      "random_state_after": 254509838,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        "kbo:player:52001",
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": "runner_advanced_on_out",
+      "baserunning_draws": [
+        0.954490302553857,
+        0.11851537844027893
+      ],
+      "before": {
+        "inning": 3,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          "kbo:player:52001",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 2,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          null
+        ],
+        "plate_appearances": 21,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 3,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          "kbo:player:52001",
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 3,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          null
+        ],
+        "plate_appearances": 22,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 23,
+      "inning": 3,
+      "half": "top",
+      "batter_id": "kbo:player:56034",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.20994004567615837,
+        "walk": 0.07907471993354942,
+        "hit_by_pitch": 0.007647315165775606,
+        "single": 0.17158386980359006,
+        "double": 0.031943034387065194,
+        "triple": 0.004990858308320007,
+        "home_run": 0.041239537701698185,
+        "other_out": 0.45358061902384317
+      },
+      "draw": 0.8879723445400338,
+      "random_state_after": 324689995,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        "kbo:player:52001"
+      ],
+      "outs_after_play": 2,
+      "play_note": "runner_advanced_on_out",
+      "baserunning_draws": [
+        0.15119556072279397
+      ],
+      "before": {
+        "inning": 3,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          "kbo:player:52001",
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 3,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          null
+        ],
+        "plate_appearances": 22,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 3,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          "kbo:player:52001"
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          null
+        ],
+        "plate_appearances": 23,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 24,
+      "inning": 3,
+      "half": "top",
+      "batter_id": "kbo:player:53036",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.1713023505022303,
+        "walk": 0.07003490343996119,
+        "hit_by_pitch": 0.01087470157207147,
+        "single": 0.1928110980450355,
+        "double": 0.040195788911663026,
+        "triple": 0.0036007142872492882,
+        "home_run": 0.018933852860612888,
+        "other_out": 0.4922465903811764
+      },
+      "draw": 0.14379571065660166,
+      "random_state_after": 308798938,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        "kbo:player:52001"
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 3,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          "kbo:player:52001"
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          null
+        ],
+        "plate_appearances": 23,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 3,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0
+        ],
+        "plate_appearances": 24,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 25,
+      "inning": 3,
+      "half": "bottom",
+      "batter_id": "kbo:player:54400",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.18488938379942174,
+        "walk": 0.0800223493151832,
+        "hit_by_pitch": 0.007914648489107268,
+        "single": 0.1675908259170325,
+        "double": 0.040104457101886176,
+        "triple": 0.0021362223848706004,
+        "home_run": 0.027167319759768646,
+        "other_out": 0.49017479323272994
+      },
+      "draw": 0.7745157063701337,
+      "random_state_after": 1663259814,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 3,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0
+        ],
+        "plate_appearances": 24,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 3,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 2,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0
+        ],
+        "plate_appearances": 25,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 26,
+      "inning": 3,
+      "half": "bottom",
+      "batter_id": "kbo:player:69418",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "hit_by_pitch",
+      "probabilities": {
+        "strikeout": 0.18794233087679757,
+        "walk": 0.08828479523946414,
+        "hit_by_pitch": 0.011561238282841271,
+        "single": 0.15872749825277815,
+        "double": 0.03201782740075898,
+        "triple": 0.007210368264800539,
+        "home_run": 0.023985332875749783,
+        "other_out": 0.4902706088068096
+      },
+      "draw": 0.2854787272265914,
+      "random_state_after": 613060899,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:69418",
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 3,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 2,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0
+        ],
+        "plate_appearances": 25,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 3,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          "kbo:player:69418",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0
+        ],
+        "plate_appearances": 26,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 27,
+      "inning": 3,
+      "half": "bottom",
+      "batter_id": "kbo:player:62404",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.1810035196581329,
+        "walk": 0.08511440528763216,
+        "hit_by_pitch": 0.010502235102242461,
+        "single": 0.18130070410087723,
+        "double": 0.04315434936583311,
+        "triple": 0.0063112298375640995,
+        "home_run": 0.022974450962962616,
+        "other_out": 0.46963910568475536
+      },
+      "draw": 0.04097408898265482,
+      "random_state_after": 87991187,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:69418",
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 3,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          "kbo:player:69418",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0
+        ],
+        "plate_appearances": 26,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 3,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:69418",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0
+        ],
+        "plate_appearances": 27,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 28,
+      "inning": 3,
+      "half": "bottom",
+      "batter_id": "kbo:player:52415",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.1849081710298308,
+        "walk": 0.0758558212974404,
+        "hit_by_pitch": 0.019123494031636618,
+        "single": 0.14777574433541277,
+        "double": 0.030578696597445217,
+        "triple": 0.0023936524493616347,
+        "home_run": 0.02993913392911896,
+        "other_out": 0.5094252863297535
+      },
+      "draw": 0.6515210370081673,
+      "random_state_after": 1399130773,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:69418",
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 3,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:69418",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0
+        ],
+        "plate_appearances": 27,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 28,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 29,
+      "inning": 4,
+      "half": "top",
+      "batter_id": "kbo:player:76290",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.148493593495279,
+        "walk": 0.0758652454750192,
+        "hit_by_pitch": 0.008928219620429383,
+        "single": 0.18106021996405752,
+        "double": 0.037166309239844014,
+        "triple": 0.003223233645207485,
+        "home_run": 0.023707033391388403,
+        "other_out": 0.521556145168775
+      },
+      "draw": 0.1140717231799585,
+      "random_state_after": 244967161,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 4,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 28,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 6,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 29,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 30,
+      "inning": 4,
+      "half": "top",
+      "batter_id": "kbo:player:78548",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "walk",
+      "probabilities": {
+        "strikeout": 0.19426353588866377,
+        "walk": 0.1012377640071783,
+        "hit_by_pitch": 0.009368426626295985,
+        "single": 0.14910877951136298,
+        "double": 0.034159977769607684,
+        "triple": 0.003547020488948451,
+        "home_run": 0.030145531926978424,
+        "other_out": 0.47816896378096435
+      },
+      "draw": 0.20345841879347193,
+      "random_state_after": 436923628,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:78548",
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 4,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 6,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 29,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:78548",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 7,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 30,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 31,
+      "inning": 4,
+      "half": "top",
+      "batter_id": "kbo:player:51003",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "home_run",
+      "probabilities": {
+        "strikeout": 0.2081742334005975,
+        "walk": 0.07769998939078711,
+        "hit_by_pitch": 0.009459148692879383,
+        "single": 0.17055331929282785,
+        "double": 0.03991249619159206,
+        "triple": 0.0057147122423875565,
+        "home_run": 0.02075724387805207,
+        "other_out": 0.46772885691087646
+      },
+      "draw": 0.5256508956902203,
+      "random_state_after": 1128826703,
+      "runs": 2,
+      "scored_player_ids": [
+        "kbo:player:78548",
+        "kbo:player:51003"
+      ],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 4,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:78548",
+          null,
+          null
+        ],
+        "away_score": 3,
+        "home_score": 2,
+        "away_batting_index": 7,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 30,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 31,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 32,
+      "inning": 4,
+      "half": "top",
+      "batter_id": "kbo:player:79402",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.15405417041734962,
+        "walk": 0.0826572597280401,
+        "hit_by_pitch": 0.012739934124434252,
+        "single": 0.1887602655021996,
+        "double": 0.028131590116963277,
+        "triple": 0.004027301993503964,
+        "home_run": 0.016530595648708627,
+        "other_out": 0.5130988824688006
+      },
+      "draw": 0.6146075777845528,
+      "random_state_after": 1319859723,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 4,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 31,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 0,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 32,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 33,
+      "inning": 4,
+      "half": "top",
+      "batter_id": "kbo:player:66606",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.15360087476447726,
+        "walk": 0.08323637331353842,
+        "hit_by_pitch": 0.010335917216499492,
+        "single": 0.19891456464770924,
+        "double": 0.04079248160539134,
+        "triple": 0.005466288313997501,
+        "home_run": 0.02017698098392675,
+        "other_out": 0.48747651915446005
+      },
+      "draw": 0.7095628410666835,
+      "random_state_after": 1523774598,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 4,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 0,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          null
+        ],
+        "plate_appearances": 32,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 33,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 34,
+      "inning": 4,
+      "half": "bottom",
+      "batter_id": "kbo:player:74540",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.20887955895174293,
+        "walk": 0.07318680836360676,
+        "hit_by_pitch": 0.012866559534316131,
+        "single": 0.16258846433991525,
+        "double": 0.03653571313461488,
+        "triple": 0.002345648842462308,
+        "home_run": 0.02495718835503816,
+        "other_out": 0.4786400584783035
+      },
+      "draw": 0.6226720806422383,
+      "random_state_after": 1337178111,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 33,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 6,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 34,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 35,
+      "inning": 4,
+      "half": "bottom",
+      "batter_id": "kbo:player:67449",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.16473969387421852,
+        "walk": 0.07496276452613021,
+        "hit_by_pitch": 0.008452839192362826,
+        "single": 0.17796347113977118,
+        "double": 0.035666800071217766,
+        "triple": 0.0035826122659586217,
+        "home_run": 0.01683166939370597,
+        "other_out": 0.5178001495366349
+      },
+      "draw": 0.24966230685791216,
+      "random_state_after": 536145722,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:67449",
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 6,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 34,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          "kbo:player:67449",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 35,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 36,
+      "inning": 4,
+      "half": "bottom",
+      "batter_id": "kbo:player:65586",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.2199469015662142,
+        "walk": 0.07528933894810633,
+        "hit_by_pitch": 0.02293910002667002,
+        "single": 0.15066337080761566,
+        "double": 0.03829403298784354,
+        "triple": 0.003058396919554355,
+        "home_run": 0.022520555817203778,
+        "other_out": 0.4672883029267922
+      },
+      "draw": 0.07439723291843872,
+      "random_state_after": 159766842,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:67449",
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          "kbo:player:67449",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 35,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:67449",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 8,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 36,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 37,
+      "inning": 4,
+      "half": "bottom",
+      "batter_id": "kbo:player:62234",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.18168333922009594,
+        "walk": 0.07442100228958144,
+        "hit_by_pitch": 0.013469003851474306,
+        "single": 0.17258934986388613,
+        "double": 0.03401922218300872,
+        "triple": 0.006082384345759217,
+        "home_run": 0.015796093790944214,
+        "other_out": 0.5019396044552501
+      },
+      "draw": 0.3943009040265352,
+      "random_state_after": 32853739,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:62234",
+        null,
+        "kbo:player:67449"
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [
+        0.01529871394419923
+      ],
+      "before": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:67449",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 8,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 36,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:62234",
+          null,
+          "kbo:player:67449"
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 0,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 37,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 38,
+      "inning": 4,
+      "half": "bottom",
+      "batter_id": "kbo:player:72443",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.1971416074990243,
+        "walk": 0.08105235334690708,
+        "hit_by_pitch": 0.009943573264972402,
+        "single": 0.17227002632564067,
+        "double": 0.036751960623400616,
+        "triple": 0.00216334445873853,
+        "home_run": 0.023429244218942654,
+        "other_out": 0.4772478902623737
+      },
+      "draw": 0.12549296638508603,
+      "random_state_after": 269494094,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:62234",
+        null,
+        "kbo:player:67449"
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 4,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:62234",
+          null,
+          "kbo:player:67449"
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 0,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "plate_appearances": 37,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 5,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 38,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 39,
+      "inning": 5,
+      "half": "top",
+      "batter_id": "kbo:player:52001",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.18690115147051514,
+        "walk": 0.09613078886299976,
+        "hit_by_pitch": 0.025022309000849074,
+        "single": 0.16701030187881696,
+        "double": 0.03714971646545617,
+        "triple": 0.004977605225111229,
+        "home_run": 0.027492129331638672,
+        "other_out": 0.45531599776461296
+      },
+      "draw": 0.16029287796494818,
+      "random_state_after": 344226335,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 5,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 38,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 5,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 2,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 39,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 40,
+      "inning": 5,
+      "half": "top",
+      "batter_id": "kbo:player:79240",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.14342744924429818,
+        "walk": 0.07012521932394637,
+        "hit_by_pitch": 0.015752978483195925,
+        "single": 0.19710843568671962,
+        "double": 0.0363270875745317,
+        "triple": 0.003386819006584588,
+        "home_run": 0.019686874999422004,
+        "other_out": 0.5141851356813015
+      },
+      "draw": 0.04240652829632771,
+      "random_state_after": 91067327,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 5,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 2,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 39,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 5,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 3,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 40,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 41,
+      "inning": 5,
+      "half": "top",
+      "batter_id": "kbo:player:56034",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.20994004567615837,
+        "walk": 0.07907471993354942,
+        "hit_by_pitch": 0.007647315165775606,
+        "single": 0.17158386980359006,
+        "double": 0.031943034387065194,
+        "triple": 0.004990858308320007,
+        "home_run": 0.041239537701698185,
+        "other_out": 0.45358061902384317
+      },
+      "draw": 0.726528570732594,
+      "random_state_after": 1560208225,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 5,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 3,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 40,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 5,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 41,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 42,
+      "inning": 5,
+      "half": "bottom",
+      "batter_id": "kbo:player:54400",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.18488938379942174,
+        "walk": 0.0800223493151832,
+        "hit_by_pitch": 0.007914648489107268,
+        "single": 0.1675908259170325,
+        "double": 0.040104457101886176,
+        "triple": 0.0021362223848706004,
+        "home_run": 0.027167319759768646,
+        "other_out": 0.49017479323272994
+      },
+      "draw": 0.7656904428877779,
+      "random_state_after": 1644307705,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 5,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 41,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 5,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 2,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 42,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 43,
+      "inning": 5,
+      "half": "bottom",
+      "batter_id": "kbo:player:69418",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.18794233087679757,
+        "walk": 0.08828479523946414,
+        "hit_by_pitch": 0.011561238282841271,
+        "single": 0.15872749825277815,
+        "double": 0.03201782740075898,
+        "triple": 0.007210368264800539,
+        "home_run": 0.023985332875749783,
+        "other_out": 0.4902706088068096
+      },
+      "draw": 0.9592754486568975,
+      "random_state_after": 2060028339,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 5,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 2,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 42,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 5,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 43,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 44,
+      "inning": 5,
+      "half": "bottom",
+      "batter_id": "kbo:player:62404",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.1810035196581329,
+        "walk": 0.08511440528763216,
+        "hit_by_pitch": 0.010502235102242461,
+        "single": 0.18130070410087723,
+        "double": 0.04315434936583311,
+        "triple": 0.0063112298375640995,
+        "home_run": 0.022974450962962616,
+        "other_out": 0.46963910568475536
+      },
+      "draw": 0.5424658949882406,
+      "random_state_after": 1164936639,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 5,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 43,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 6,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 44,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 45,
+      "inning": 6,
+      "half": "top",
+      "batter_id": "kbo:player:53036",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "walk",
+      "probabilities": {
+        "strikeout": 0.1713023505022303,
+        "walk": 0.07003490343996119,
+        "hit_by_pitch": 0.01087470157207147,
+        "single": 0.1928110980450355,
+        "double": 0.040195788911663026,
+        "triple": 0.0036007142872492882,
+        "home_run": 0.018933852860612888,
+        "other_out": 0.4922465903811764
+      },
+      "draw": 0.22430064782900797,
+      "random_state_after": 481681974,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:53036",
+        null,
+        null
+      ],
+      "outs_after_play": 0,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 6,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 4,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 44,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 6,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          "kbo:player:53036",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 45,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 46,
+      "inning": 6,
+      "half": "top",
+      "batter_id": "kbo:player:76290",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.148493593495279,
+        "walk": 0.0758652454750192,
+        "hit_by_pitch": 0.008928219620429383,
+        "single": 0.18106021996405752,
+        "double": 0.037166309239844014,
+        "triple": 0.003223233645207485,
+        "home_run": 0.023707033391388403,
+        "other_out": 0.521556145168775
+      },
+      "draw": 0.8209941329630037,
+      "random_state_after": 343188541,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        "kbo:player:53036",
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": "runner_advanced_on_out",
+      "baserunning_draws": [
+        0.4483941099125837,
+        0.15980961747449787
+      ],
+      "before": {
+        "inning": 6,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          "kbo:player:53036",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 5,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 45,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 6,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 6,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 46,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 47,
+      "inning": 6,
+      "half": "top",
+      "batter_id": "kbo:player:78548",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.19426353588866377,
+        "walk": 0.1012377640071783,
+        "hit_by_pitch": 0.009368426626295985,
+        "single": 0.14910877951136298,
+        "double": 0.034159977769607684,
+        "triple": 0.003547020488948451,
+        "home_run": 0.030145531926978424,
+        "other_out": 0.47816896378096435
+      },
+      "draw": 0.9202474694887618,
+      "random_state_after": 1286815842,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        "kbo:player:53036",
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [
+        0.5992203216061185
+      ],
+      "before": {
+        "inning": 6,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 6,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 46,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 6,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 7,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 47,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 48,
+      "inning": 6,
+      "half": "top",
+      "batter_id": "kbo:player:51003",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.2081742334005975,
+        "walk": 0.07769998939078711,
+        "hit_by_pitch": 0.009459148692879383,
+        "single": 0.17055331929282785,
+        "double": 0.03991249619159206,
+        "triple": 0.0057147122423875565,
+        "home_run": 0.02075724387805207,
+        "other_out": 0.46772885691087646
+      },
+      "draw": 0.09594837026293238,
+      "random_state_after": 206047557,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        "kbo:player:53036",
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 6,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 7,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 47,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 6,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 48,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 49,
+      "inning": 6,
+      "half": "bottom",
+      "batter_id": "kbo:player:52415",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.1849081710298308,
+        "walk": 0.0758558212974404,
+        "hit_by_pitch": 0.019123494031636618,
+        "single": 0.14777574433541277,
+        "double": 0.030578696597445217,
+        "triple": 0.0023936524493616347,
+        "home_run": 0.02993913392911896,
+        "other_out": 0.5094252863297535
+      },
+      "draw": 0.6042660843620692,
+      "random_state_after": 1297651535,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 6,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 48,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 6,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 49,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 50,
+      "inning": 6,
+      "half": "bottom",
+      "batter_id": "kbo:player:74540",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.20887955895174293,
+        "walk": 0.07318680836360676,
+        "hit_by_pitch": 0.012866559534316131,
+        "single": 0.16258846433991525,
+        "double": 0.03653571313461488,
+        "triple": 0.002345648842462308,
+        "home_run": 0.02495718835503816,
+        "other_out": 0.4786400584783035
+      },
+      "draw": 0.9000829704106627,
+      "random_state_after": 1932913460,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 6,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 49,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 6,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 6,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 50,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 51,
+      "inning": 6,
+      "half": "bottom",
+      "batter_id": "kbo:player:67449",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.16473969387421852,
+        "walk": 0.07496276452613021,
+        "hit_by_pitch": 0.008452839192362826,
+        "single": 0.17796347113977118,
+        "double": 0.035666800071217766,
+        "triple": 0.0035826122659586217,
+        "home_run": 0.01683166939370597,
+        "other_out": 0.5178001495366349
+      },
+      "draw": 0.6944844738528919,
+      "random_state_after": 1491394051,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 6,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 6,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 50,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 7,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 51,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 52,
+      "inning": 7,
+      "half": "top",
+      "batter_id": "kbo:player:79402",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "walk",
+      "probabilities": {
+        "strikeout": 0.15405417041734962,
+        "walk": 0.0826572597280401,
+        "hit_by_pitch": 0.012739934124434252,
+        "single": 0.1887602655021996,
+        "double": 0.028131590116963277,
+        "triple": 0.004027301993503964,
+        "home_run": 0.016530595648708627,
+        "other_out": 0.5130988824688006
+      },
+      "draw": 0.20055443625948804,
+      "random_state_after": 430687373,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:79402",
+        null,
+        null
+      ],
+      "outs_after_play": 0,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 7,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 8,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 51,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 7,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          "kbo:player:79402",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 0,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 52,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 53,
+      "inning": 7,
+      "half": "top",
+      "batter_id": "kbo:player:66606",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.15360087476447726,
+        "walk": 0.08323637331353842,
+        "hit_by_pitch": 0.010335917216499492,
+        "single": 0.19891456464770924,
+        "double": 0.04079248160539134,
+        "triple": 0.005466288313997501,
+        "home_run": 0.02017698098392675,
+        "other_out": 0.48747651915446005
+      },
+      "draw": 0.7184164698407207,
+      "random_state_after": 517538092,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:79402",
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [
+        0.4256108165025812,
+        0.24099745391029628
+      ],
+      "before": {
+        "inning": 7,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          "kbo:player:79402",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 0,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 52,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 7,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:79402",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 53,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 54,
+      "inning": 7,
+      "half": "top",
+      "batter_id": "kbo:player:52001",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.18690115147051514,
+        "walk": 0.09613078886299976,
+        "hit_by_pitch": 0.025022309000849074,
+        "single": 0.16701030187881696,
+        "double": 0.03714971646545617,
+        "triple": 0.004977605225111229,
+        "home_run": 0.027492129331638672,
+        "other_out": 0.45531599776461296
+      },
+      "draw": 0.444213810324868,
+      "random_state_after": 1935987603,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:52001",
+        "kbo:player:79402",
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [
+        0.901514479798744
+      ],
+      "before": {
+        "inning": 7,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:79402",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 1,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 53,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 7,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:52001",
+          "kbo:player:79402",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 2,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 54,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 55,
+      "inning": 7,
+      "half": "top",
+      "batter_id": "kbo:player:79240",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.14342744924429818,
+        "walk": 0.07012521932394637,
+        "hit_by_pitch": 0.015752978483195925,
+        "single": 0.19710843568671962,
+        "double": 0.0363270875745317,
+        "triple": 0.003386819006584588,
+        "home_run": 0.019686874999422004,
+        "other_out": 0.5141851356813015
+      },
+      "draw": 0.7538627481589678,
+      "random_state_after": 367671178,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        "kbo:player:79402",
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": "double_play",
+      "baserunning_draws": [
+        0.1712102337472236
+      ],
+      "before": {
+        "inning": 7,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:52001",
+          "kbo:player:79402",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 2,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "plate_appearances": 54,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 3,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 55,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 56,
+      "inning": 7,
+      "half": "bottom",
+      "batter_id": "kbo:player:65586",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "home_run",
+      "probabilities": {
+        "strikeout": 0.2199469015662142,
+        "walk": 0.07528933894810633,
+        "hit_by_pitch": 0.02293910002667002,
+        "single": 0.15066337080761566,
+        "double": 0.03829403298784354,
+        "triple": 0.003058396919554355,
+        "home_run": 0.022520555817203778,
+        "other_out": 0.4672883029267922
+      },
+      "draw": 0.5304050757832872,
+      "random_state_after": 1139036227,
+      "runs": 1,
+      "scored_player_ids": [
+        "kbo:player:65586"
+      ],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 0,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 2,
+        "away_batting_index": 3,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plate_appearances": 55,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 8,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "plate_appearances": 56,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 57,
+      "inning": 7,
+      "half": "bottom",
+      "batter_id": "kbo:player:62234",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.18168333922009594,
+        "walk": 0.07442100228958144,
+        "hit_by_pitch": 0.013469003851474306,
+        "single": 0.17258934986388613,
+        "double": 0.03401922218300872,
+        "triple": 0.006082384345759217,
+        "home_run": 0.015796093790944214,
+        "other_out": 0.5019396044552501
+      },
+      "draw": 0.5181123647076193,
+      "random_state_after": 1112637831,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 8,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "plate_appearances": 56,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 0,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "plate_appearances": 57,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 58,
+      "inning": 7,
+      "half": "bottom",
+      "batter_id": "kbo:player:72443",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.1971416074990243,
+        "walk": 0.08105235334690708,
+        "hit_by_pitch": 0.009943573264972402,
+        "single": 0.17227002632564067,
+        "double": 0.036751960623400616,
+        "triple": 0.00216334445873853,
+        "home_run": 0.023429244218942654,
+        "other_out": 0.4772478902623737
+      },
+      "draw": 0.9145174123482009,
+      "random_state_after": 1963911188,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 0,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "plate_appearances": 57,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "plate_appearances": 58,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 59,
+      "inning": 7,
+      "half": "bottom",
+      "batter_id": "kbo:player:54400",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.18488938379942174,
+        "walk": 0.0800223493151832,
+        "hit_by_pitch": 0.007914648489107268,
+        "single": 0.1675908259170325,
+        "double": 0.040104457101886176,
+        "triple": 0.0021362223848706004,
+        "home_run": 0.027167319759768646,
+        "other_out": 0.49017479323272994
+      },
+      "draw": 0.29415000490299426,
+      "random_state_after": 631682326,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:54400",
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "plate_appearances": 58,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:54400",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 2,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "plate_appearances": 59,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 60,
+      "inning": 7,
+      "half": "bottom",
+      "batter_id": "kbo:player:69418",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.18794233087679757,
+        "walk": 0.08828479523946414,
+        "hit_by_pitch": 0.011561238282841271,
+        "single": 0.15872749825277815,
+        "double": 0.03201782740075898,
+        "triple": 0.007210368264800539,
+        "home_run": 0.023985332875749783,
+        "other_out": 0.4902706088068096
+      },
+      "draw": 0.7791379287644643,
+      "random_state_after": 1673185961,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:54400",
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 7,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:54400",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 2,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "plate_appearances": 59,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 8,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        "plate_appearances": 60,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 61,
+      "inning": 8,
+      "half": "top",
+      "batter_id": "kbo:player:56034",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.20994004567615837,
+        "walk": 0.07907471993354942,
+        "hit_by_pitch": 0.007647315165775606,
+        "single": 0.17158386980359006,
+        "double": 0.031943034387065194,
+        "triple": 0.004990858308320007,
+        "home_run": 0.041239537701698185,
+        "other_out": 0.45358061902384317
+      },
+      "draw": 0.9711704728856407,
+      "random_state_after": 2085572709,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 8,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 3,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        "plate_appearances": 60,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 8,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 4,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        "plate_appearances": 61,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 62,
+      "inning": 8,
+      "half": "top",
+      "batter_id": "kbo:player:53036",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "double",
+      "probabilities": {
+        "strikeout": 0.1713023505022303,
+        "walk": 0.07003490343996119,
+        "hit_by_pitch": 0.01087470157207147,
+        "single": 0.1928110980450355,
+        "double": 0.040195788911663026,
+        "triple": 0.0036007142872492882,
+        "home_run": 0.018933852860612888,
+        "other_out": 0.4922465903811764
+      },
+      "draw": 0.46213801434462703,
+      "random_state_after": 992433829,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        "kbo:player:53036",
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 8,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 4,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        "plate_appearances": 61,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 8,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 5,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        "plate_appearances": 62,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 63,
+      "inning": 8,
+      "half": "top",
+      "batter_id": "kbo:player:76290",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "walk",
+      "probabilities": {
+        "strikeout": 0.148493593495279,
+        "walk": 0.0758652454750192,
+        "hit_by_pitch": 0.008928219620429383,
+        "single": 0.18106021996405752,
+        "double": 0.037166309239844014,
+        "triple": 0.003223233645207485,
+        "home_run": 0.023707033391388403,
+        "other_out": 0.521556145168775
+      },
+      "draw": 0.15361129925922612,
+      "random_state_after": 329877754,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:76290",
+        "kbo:player:53036",
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 8,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 5,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        "plate_appearances": 62,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 8,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:76290",
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 6,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        "plate_appearances": 63,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 64,
+      "inning": 8,
+      "half": "top",
+      "batter_id": "kbo:player:78548",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.19426353588866377,
+        "walk": 0.1012377640071783,
+        "hit_by_pitch": 0.009368426626295985,
+        "single": 0.14910877951136298,
+        "double": 0.034159977769607684,
+        "triple": 0.003547020488948451,
+        "home_run": 0.030145531926978424,
+        "other_out": 0.47816896378096435
+      },
+      "draw": 0.7451132738451597,
+      "random_state_after": 255111416,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        "kbo:player:53036",
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": "double_play",
+      "baserunning_draws": [
+        0.11879551002643585
+      ],
+      "before": {
+        "inning": 8,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:76290",
+          "kbo:player:53036",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 6,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          null
+        ],
+        "plate_appearances": 63,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 8,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "plate_appearances": 64,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 65,
+      "inning": 8,
+      "half": "bottom",
+      "batter_id": "kbo:player:62404",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.1810035196581329,
+        "walk": 0.08511440528763216,
+        "hit_by_pitch": 0.010502235102242461,
+        "single": 0.18130070410087723,
+        "double": 0.04315434936583311,
+        "triple": 0.0063112298375640995,
+        "home_run": 0.022974450962962616,
+        "other_out": 0.46963910568475536
+      },
+      "draw": 0.5961439107508808,
+      "random_state_after": 1280209300,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 8,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "plate_appearances": 64,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 8,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "plate_appearances": 65,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 66,
+      "inning": 8,
+      "half": "bottom",
+      "batter_id": "kbo:player:52415",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.1849081710298308,
+        "walk": 0.0758558212974404,
+        "hit_by_pitch": 0.019123494031636618,
+        "single": 0.14777574433541277,
+        "double": 0.030578696597445217,
+        "triple": 0.0023936524493616347,
+        "home_run": 0.02993913392911896,
+        "other_out": 0.5094252863297535
+      },
+      "draw": 0.39071115049599775,
+      "random_state_after": 839045807,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:52415",
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 8,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 4,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "plate_appearances": 65,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 8,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          "kbo:player:52415",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "plate_appearances": 66,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 67,
+      "inning": 8,
+      "half": "bottom",
+      "batter_id": "kbo:player:74540",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.20887955895174293,
+        "walk": 0.07318680836360676,
+        "hit_by_pitch": 0.012866559534316131,
+        "single": 0.16258846433991525,
+        "double": 0.03653571313461488,
+        "triple": 0.002345648842462308,
+        "home_run": 0.02495718835503816,
+        "other_out": 0.4786400584783035
+      },
+      "draw": 0.6823111546061106,
+      "random_state_after": 718605292,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:52415",
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [
+        0.6035779510658029,
+        0.33462666518485795
+      ],
+      "before": {
+        "inning": 8,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          "kbo:player:52415",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 5,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "plate_appearances": 66,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 8,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:52415",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 6,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "plate_appearances": 67,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 68,
+      "inning": 8,
+      "half": "bottom",
+      "batter_id": "kbo:player:67449",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.16473969387421852,
+        "walk": 0.07496276452613021,
+        "hit_by_pitch": 0.008452839192362826,
+        "single": 0.17796347113977118,
+        "double": 0.035666800071217766,
+        "triple": 0.0035826122659586217,
+        "home_run": 0.01683166939370597,
+        "other_out": 0.5178001495366349
+      },
+      "draw": 0.07036696893197202,
+      "random_state_after": 151111916,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:52415",
+        null,
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 8,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:52415",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 6,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "plate_appearances": 67,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          null
+        ],
+        "plate_appearances": 68,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 69,
+      "inning": 9,
+      "half": "top",
+      "batter_id": "kbo:player:51003",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.2081742334005975,
+        "walk": 0.07769998939078711,
+        "hit_by_pitch": 0.009459148692879383,
+        "single": 0.17055331929282785,
+        "double": 0.03991249619159206,
+        "triple": 0.0057147122423875565,
+        "home_run": 0.02075724387805207,
+        "other_out": 0.46772885691087646
+      },
+      "draw": 0.6576541151457039,
+      "random_state_after": 1412301458,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 9,
+        "half": "top",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 7,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          null
+        ],
+        "plate_appearances": 68,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 8,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          null
+        ],
+        "plate_appearances": 69,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 70,
+      "inning": 9,
+      "half": "top",
+      "batter_id": "kbo:player:79402",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "walk",
+      "probabilities": {
+        "strikeout": 0.15405417041734962,
+        "walk": 0.0826572597280401,
+        "hit_by_pitch": 0.012739934124434252,
+        "single": 0.1887602655021996,
+        "double": 0.028131590116963277,
+        "triple": 0.004027301993503964,
+        "home_run": 0.016530595648708627,
+        "other_out": 0.5130988824688006
+      },
+      "draw": 0.19271593279458205,
+      "random_state_after": 413854315,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:79402",
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 9,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 8,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          null
+        ],
+        "plate_appearances": 69,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:79402",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 0,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          null
+        ],
+        "plate_appearances": 70,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 71,
+      "inning": 9,
+      "half": "top",
+      "batter_id": "kbo:player:66606",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "other_out",
+      "probabilities": {
+        "strikeout": 0.15360087476447726,
+        "walk": 0.08323637331353842,
+        "hit_by_pitch": 0.010335917216499492,
+        "single": 0.19891456464770924,
+        "double": 0.04079248160539134,
+        "triple": 0.005466288313997501,
+        "home_run": 0.02017698098392675,
+        "other_out": 0.48747651915446005
+      },
+      "draw": 0.9766887966326333,
+      "random_state_after": 58797614,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        "kbo:player:79402",
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": "runner_advanced_on_out",
+      "baserunning_draws": [
+        0.20860518674236275,
+        0.027379772185701666
+      ],
+      "before": {
+        "inning": 9,
+        "half": "top",
+        "outs": 1,
+        "bases": [
+          "kbo:player:79402",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 0,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          null
+        ],
+        "plate_appearances": 70,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          "kbo:player:79402",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 1,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          null
+        ],
+        "plate_appearances": 71,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 72,
+      "inning": 9,
+      "half": "top",
+      "batter_id": "kbo:player:52001",
+      "pitcher_id": "kbo:player:53375",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.18690115147051514,
+        "walk": 0.09613078886299976,
+        "hit_by_pitch": 0.025022309000849074,
+        "single": 0.16701030187881696,
+        "double": 0.03714971646545617,
+        "triple": 0.004977605225111229,
+        "home_run": 0.027492129331638672,
+        "other_out": 0.45531599776461296
+      },
+      "draw": 0.1718387367872882,
+      "random_state_after": 369020878,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        "kbo:player:79402",
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 9,
+        "half": "top",
+        "outs": 2,
+        "bases": [
+          null,
+          "kbo:player:79402",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 1,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          null
+        ],
+        "plate_appearances": 71,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 72,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 73,
+      "inning": 9,
+      "half": "bottom",
+      "batter_id": "kbo:player:65586",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.2199469015662142,
+        "walk": 0.07528933894810633,
+        "hit_by_pitch": 0.02293910002667002,
+        "single": 0.15066337080761566,
+        "double": 0.03829403298784354,
+        "triple": 0.003058396919554355,
+        "home_run": 0.022520555817203778,
+        "other_out": 0.4672883029267922
+      },
+      "draw": 0.09365566502665697,
+      "random_state_after": 201124010,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 1,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 0,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 7,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 72,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 8,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 73,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 74,
+      "inning": 9,
+      "half": "bottom",
+      "batter_id": "kbo:player:62234",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.18168333922009594,
+        "walk": 0.07442100228958144,
+        "hit_by_pitch": 0.013469003851474306,
+        "single": 0.17258934986388613,
+        "double": 0.03401922218300872,
+        "triple": 0.006082384345759217,
+        "home_run": 0.015796093790944214,
+        "other_out": 0.5019396044552501
+      },
+      "draw": 0.07076919597645215,
+      "random_state_after": 151975692,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        null,
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 1,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 8,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 73,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 0,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 74,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 75,
+      "inning": 9,
+      "half": "bottom",
+      "batter_id": "kbo:player:72443",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.1971416074990243,
+        "walk": 0.08105235334690708,
+        "hit_by_pitch": 0.009943573264972402,
+        "single": 0.17227002632564067,
+        "double": 0.036751960623400616,
+        "triple": 0.00216334445873853,
+        "home_run": 0.023429244218942654,
+        "other_out": 0.4772478902623737
+      },
+      "draw": 0.4178840484636687,
+      "random_state_after": 897399161,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:72443",
+        null,
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          null,
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 0,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 74,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:72443",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 75,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 76,
+      "inning": 9,
+      "half": "bottom",
+      "batter_id": "kbo:player:54400",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "single",
+      "probabilities": {
+        "strikeout": 0.18488938379942174,
+        "walk": 0.0800223493151832,
+        "hit_by_pitch": 0.007914648489107268,
+        "single": 0.1675908259170325,
+        "double": 0.040104457101886176,
+        "triple": 0.0021362223848706004,
+        "home_run": 0.027167319759768646,
+        "other_out": 0.49017479323272994
+      },
+      "draw": 0.37720708444454437,
+      "random_state_after": 1545056789,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:54400",
+        "kbo:player:72443",
+        null
+      ],
+      "outs_after_play": 2,
+      "play_note": null,
+      "baserunning_draws": [
+        0.7194731335337023
+      ],
+      "before": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:72443",
+          null,
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 1,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 75,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:54400",
+          "kbo:player:72443",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 2,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 76,
+        "finished": false,
+        "end_reason": null
+      }
+    },
+    {
+      "number": 77,
+      "inning": 9,
+      "half": "bottom",
+      "batter_id": "kbo:player:69418",
+      "pitcher_id": "kbo:player:50030",
+      "outcome": "strikeout",
+      "probabilities": {
+        "strikeout": 0.18794233087679757,
+        "walk": 0.08828479523946414,
+        "hit_by_pitch": 0.011561238282841271,
+        "single": 0.15872749825277815,
+        "double": 0.03201782740075898,
+        "triple": 0.007210368264800539,
+        "home_run": 0.023985332875749783,
+        "other_out": 0.4902706088068096
+      },
+      "draw": 0.18495749606281287,
+      "random_state_after": 397193199,
+      "runs": 0,
+      "scored_player_ids": [],
+      "bases_after_play": [
+        "kbo:player:54400",
+        "kbo:player:72443",
+        null
+      ],
+      "outs_after_play": 3,
+      "play_note": null,
+      "baserunning_draws": [],
+      "before": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 2,
+        "bases": [
+          "kbo:player:54400",
+          "kbo:player:72443",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 2,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 76,
+        "finished": false,
+        "end_reason": null
+      },
+      "after": {
+        "inning": 9,
+        "half": "bottom",
+        "outs": 3,
+        "bases": [
+          "kbo:player:54400",
+          "kbo:player:72443",
+          null
+        ],
+        "away_score": 5,
+        "home_score": 3,
+        "away_batting_index": 2,
+        "home_batting_index": 3,
+        "away_innings": [
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "home_innings": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "plate_appearances": 77,
+        "finished": true,
+        "end_reason": "regulation"
+      }
+    }
+  ]
+}

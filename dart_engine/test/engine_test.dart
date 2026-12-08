@@ -643,6 +643,8 @@ void main(List<String> args) {
       seed: example['seed'] as int,
       gameId: example['game_id'] as String,
       baserunning: rates,
+      // The saved examples predate calibrated team strengths.
+      teamStrength: TeamStrengthTable.neutral,
     )..playToEnd();
     final now = game.toJson();
     for (final key in ['state', 'plate_appearances', 'random_state']) {
@@ -958,6 +960,59 @@ void main(List<String> args) {
     equal(a, b);
     check(c > a, '2.1.0 should not score less: $a vs $c');
     check(a > 3 && a < 6, 'Implausible runs per nine: $a');
+  });
+  test('scaleOnBase scales on-base events only and stays normalized', () {
+    final p = EventProbabilities.fromJson(
+        profile([0.2, 0.1, 0.0, 0.15, 0.05, 0.0, 0.0, 0.5]));
+    final up = p.scaleOnBase(2);
+    // On-base 0.3 -> 0.6, outs 0.7: total 1.3.
+    final expected = [0.2, 0.2, 0.0, 0.3, 0.1, 0.0, 0.0, 0.5]
+        .map((v) => v / 1.3)
+        .toList();
+    for (var i = 0; i < 8; i++) {
+      check((up.values[i] - expected[i]).abs() < 1e-12, 'event $i');
+    }
+    check((up.values.fold(0.0, (a, b) => a + b) - 1).abs() < 1e-12, 'sum');
+    equal(p.scaleOnBase(1).values, p.values);
+    for (final bad in [0.0, -1.0, double.nan, double.infinity]) {
+      throws(() => p.scaleOnBase(bad));
+    }
+  });
+  test('team strength: calibrated for this dataset, neutral for others', () {
+    final table = TeamStrengthTable.forDataset(dataset);
+    equal(table.dataVersion, dataset.dataVersion);
+    equal(table.teams.keys.toList()..sort(), dataset.teams.keys.toList()..sort());
+    for (final s in table.teams.values) {
+      check(s.offense > 0.7 && s.offense < 1.4, 'offense ${s.offense}');
+      check(s.defense > 0.7 && s.defense < 1.4, 'defense ${s.defense}');
+    }
+    final other = Map<String, dynamic>.from(raw)
+      ..['data_version'] = 'other-version';
+    check(
+        identical(TeamStrengthTable.forDataset(SeasonDataset.fromJson(other)),
+            TeamStrengthTable.neutral),
+        'Other data versions must not reuse the fitted table');
+    // Default games use the table; the multiplier is offense / defense.
+    final game = engine(11);
+    final away = game.awayTeamId, home = game.homeTeamId;
+    final log = game.step();
+    final base = EventProbabilities.matchup(
+      dataset.players[log.batterId]!.batting!,
+      dataset.players[log.pitcherId]!.pitching!,
+    ).scaleOnBase(table.of(away).offense / table.of(home).defense);
+    equal(log.probabilities.values, base.values);
+    equal(game.toJson()['team_strength'][away], table.of(away).toJson());
+  });
+  test('stronger offense scores more over many games', () {
+    final a = ids[0], b = ids[1];
+    TeamStrengthTable boosted(double offense) => TeamStrengthTable(
+        dataset.dataVersion, {a: TeamStrength(offense, 1)});
+    final weak = simulateBatch(dataset, [(a, b)], 300,
+        teamStrength: boosted(0.9));
+    final strong = simulateBatch(dataset, [(a, b)], 300,
+        teamStrength: boosted(1.1));
+    check(strong.teams[a]!.runsPerGame > weak.teams[a]!.runsPerGame + 0.3,
+        '${weak.teams[a]!.runsPerGame} vs ${strong.teams[a]!.runsPerGame}');
   });
   stdout.writeln('\n$passed passed, ${failures.length} failed');
   // Optional positional arguments: dataset path, report output path.

@@ -1,0 +1,552 @@
+{
+  "generated_on": "2026-12-08",
+  "engine_version": "2.2.0",
+  "data_version": "2026-ea23f11532d3428a3d281f9fdbb692781b439ff33b7864d4269c300458985a5b",
+  "command": "dart run tool/calibrate_team_strength.dart --iterations 15 --fit-games 150 --check-games 300 --write --report ../outputs/team_strength_calibration_report.json",
+  "seconds": 791.48,
+  "setup": {
+    "conditions": "app conditions: automatic lineup and starter, suggested bullpen plan and automatic pitching changes for both teams (autoPitchingChange), no user substitutions",
+    "fit": "15 rounds x 90 matchups x 150 games, common seeds (master 20261208); defense factor follows the real win percentage, offense factor follows each team's share of league runs",
+    "check": "90 matchups x 300 games with new seeds (master 20261209)",
+    "adjustment": "on-base events (walk, HBP, 1B, 2B, 3B, HR) x offense(batting team) / defense(fielding team), then normalized"
+  },
+  "fit_history": [
+    {
+      "round": 1,
+      "mean_abs_win_error": 0.06079192845100061
+    },
+    {
+      "round": 2,
+      "mean_abs_win_error": 0.02938982081973581
+    },
+    {
+      "round": 3,
+      "mean_abs_win_error": 0.011216982881403392
+    },
+    {
+      "round": 4,
+      "mean_abs_win_error": 0.004964728249104178
+    },
+    {
+      "round": 5,
+      "mean_abs_win_error": 0.003968813904860052
+    },
+    {
+      "round": 6,
+      "mean_abs_win_error": 0.004214804313269621
+    },
+    {
+      "round": 7,
+      "mean_abs_win_error": 0.0038426580150948296
+    },
+    {
+      "round": 8,
+      "mean_abs_win_error": 0.0046551666458362504
+    },
+    {
+      "round": 9,
+      "mean_abs_win_error": 0.003983735504361224
+    },
+    {
+      "round": 10,
+      "mean_abs_win_error": 0.005793775561915404
+    },
+    {
+      "round": 11,
+      "mean_abs_win_error": 0.006293434480446081
+    },
+    {
+      "round": 12,
+      "mean_abs_win_error": 0.00691168866437486
+    },
+    {
+      "round": 13,
+      "mean_abs_win_error": 0.006738635860970265
+    },
+    {
+      "round": 14,
+      "mean_abs_win_error": 0.007183955119578772
+    },
+    {
+      "round": 15,
+      "mean_abs_win_error": 0.005811760675389915
+    }
+  ],
+  "team_strength": {
+    "data_version": "2026-ea23f11532d3428a3d281f9fdbb692781b439ff33b7864d4269c300458985a5b",
+    "teams": {
+      "sr:competitor:249967": {
+        "offense": 1.0534457305042189,
+        "defense": 1.1219660836348548
+      },
+      "sr:competitor:249977": {
+        "offense": 1.038431607401758,
+        "defense": 1.0639320639101078
+      },
+      "sr:competitor:249963": {
+        "offense": 1.1015580506528517,
+        "defense": 0.801726062327031
+      },
+      "sr:competitor:249971": {
+        "offense": 0.9693124880613453,
+        "defense": 1.0000330226091105
+      },
+      "sr:competitor:249965": {
+        "offense": 1.0148552809336606,
+        "defense": 0.9915821755109057
+      },
+      "sr:competitor:249973": {
+        "offense": 0.9882051127351111,
+        "defense": 0.9436801275355061
+      },
+      "sr:competitor:249961": {
+        "offense": 0.9637941903982924,
+        "defense": 1.0077785992239752
+      },
+      "sr:competitor:249969": {
+        "offense": 0.9956052095086034,
+        "defense": 1.1116233217924032
+      },
+      "sr:competitor:249979": {
+        "offense": 0.9952372090351571,
+        "defense": 1.0400080110967045
+      },
+      "sr:competitor:249975": {
+        "offense": 0.8939010670154632,
+        "defense": 0.9584137679869285
+      }
+    }
+  },
+  "before": {
+    "games": 27000,
+    "win_percentage_correlation": 0.5982486208533592,
+    "runs_per_game_correlation": 0.9006096701372128,
+    "mean_abs_win_error": 0.0549073786435841,
+    "max_abs_win_error": 0.12102598089020211,
+    "simulated_win_range": [
+      0.44947468958930276,
+      0.5556190476190476
+    ],
+    "real_win_range": [
+      0.35714285714285715,
+      0.6474820143884892
+    ],
+    "league": {
+      "games": 27000,
+      "home_wins": 13232,
+      "away_wins": 12993,
+      "ties": 775,
+      "tie_rate": 0.028703703703703703,
+      "home_win_percentage_excluding_ties": 0.5045567206863679,
+      "extra_inning_rate": 0.09618518518518518,
+      "bottom_ninth_skipped_rate": 0.40785185185185185,
+      "walk_off_rate": 0.08222222222222222,
+      "team_runs_per_game": {
+        "mean": 4.364444444444456,
+        "standard_deviation": 3.1035205969679316
+      },
+      "total_runs_per_game": {
+        "mean": 8.728888888888925,
+        "standard_deviation": 4.468239490211088
+      },
+      "plate_appearances_per_game": {
+        "mean": 78.4152222222226,
+        "standard_deviation": 7.826529428641489,
+        "max": 128
+      },
+      "league": {
+        "games": 54000,
+        "plate_appearances": 2117211,
+        "runs": 235680,
+        "runs_allowed": 235680,
+        "runs_per_game": 4.364444444444445,
+        "wins": 26225,
+        "losses": 26225,
+        "ties": 1550,
+        "win_percentage": 0.5,
+        "event_rates": {
+          "strikeout": 0.1995710394476507,
+          "walk": 0.08773901136920222,
+          "hit_by_pitch": 0.013694903342179878,
+          "single": 0.16660502897443855,
+          "double": 0.03953266821304065,
+          "triple": 0.003557982647926919,
+          "home_run": 0.025391422961622626,
+          "other_out": 0.46390794304393845
+        },
+        "expected_event_rates": {
+          "strikeout": 0.19991030257061942,
+          "walk": 0.08797879401361293,
+          "hit_by_pitch": 0.01370442109045234,
+          "single": 0.16627294888034191,
+          "double": 0.039458657911094264,
+          "triple": 0.00354467617330561,
+          "home_run": 0.025511561965620794,
+          "other_out": 0.4636186373948795
+        },
+        "batting_average": 0.2616247225951324,
+        "on_base_percentage": 0.33652101750841085,
+        "double_plays_per_pa": 0.0190835962972042,
+        "runs_on_outs_per_pa": 0.009095928558844632
+      }
+    },
+    "teams": [
+      {
+        "team_id": "sr:competitor:249967",
+        "team_name": "KT 위즈",
+        "simulated_win_percentage": 0.5264560334982871,
+        "real_win_percentage": 0.6474820143884892,
+        "win_percentage_error": -0.12102598089020211,
+        "simulated_runs_per_game": 4.62962962962963,
+        "real_runs_per_game": 5.729166666666667,
+        "simulated_runs_allowed_per_game": 4.297962962962963,
+        "real_runs_allowed_per_game": 4.506944444444445,
+        "simulated_wins": 2766,
+        "simulated_losses": 2488,
+        "simulated_ties": 146
+      },
+      {
+        "team_id": "sr:competitor:249977",
+        "team_name": "삼성 라이온즈",
+        "simulated_win_percentage": 0.5239549532353502,
+        "real_win_percentage": 0.5886524822695035,
+        "win_percentage_error": -0.06469752903415327,
+        "simulated_runs_per_game": 4.622407407407407,
+        "real_runs_per_game": 5.597222222222222,
+        "simulated_runs_allowed_per_game": 4.355925925925926,
+        "real_runs_allowed_per_game": 4.645833333333333,
+        "simulated_wins": 2745,
+        "simulated_losses": 2494,
+        "simulated_ties": 161
+      },
+      {
+        "team_id": "sr:competitor:249963",
+        "team_name": "한화 이글스",
+        "simulated_win_percentage": 0.5096995055154051,
+        "real_win_percentage": 0.40714285714285714,
+        "win_percentage_error": 0.10255664837254796,
+        "simulated_runs_per_game": 4.434074074074074,
+        "real_runs_per_game": 5.701388888888889,
+        "simulated_runs_allowed_per_game": 4.405185185185185,
+        "real_runs_allowed_per_game": 5.798611111111111,
+        "simulated_wins": 2680,
+        "simulated_losses": 2578,
+        "simulated_ties": 142
+      },
+      {
+        "team_id": "sr:competitor:249971",
+        "team_name": "롯데 자이언츠",
+        "simulated_win_percentage": 0.4696248333650733,
+        "real_win_percentage": 0.45390070921985815,
+        "win_percentage_error": 0.01572412414521518,
+        "simulated_runs_per_game": 4.243703703703703,
+        "real_runs_per_game": 4.715277777777778,
+        "simulated_runs_allowed_per_game": 4.533148148148148,
+        "real_runs_allowed_per_game": 5.152777777777778,
+        "simulated_wins": 2466,
+        "simulated_losses": 2785,
+        "simulated_ties": 149
+      },
+      {
+        "team_id": "sr:competitor:249965",
+        "team_name": "KIA 타이거즈",
+        "simulated_win_percentage": 0.5556190476190476,
+        "real_win_percentage": 0.5563380281690141,
+        "win_percentage_error": -0.0007189805499665525,
+        "simulated_runs_per_game": 4.490925925925926,
+        "real_runs_per_game": 5.340277777777778,
+        "simulated_runs_allowed_per_game": 3.990740740740741,
+        "real_runs_allowed_per_game": 4.611111111111111,
+        "simulated_wins": 2917,
+        "simulated_losses": 2333,
+        "simulated_ties": 150
+      },
+      {
+        "team_id": "sr:competitor:249973",
+        "team_name": "NC 다이노스",
+        "simulated_win_percentage": 0.5133282559025133,
+        "real_win_percentage": 0.4507042253521127,
+        "win_percentage_error": 0.06262403055040061,
+        "simulated_runs_per_game": 4.3714814814814815,
+        "real_runs_per_game": 4.993055555555555,
+        "simulated_runs_allowed_per_game": 4.206111111111111,
+        "real_runs_allowed_per_game": 5.361111111111111,
+        "simulated_wins": 2696,
+        "simulated_losses": 2556,
+        "simulated_ties": 148
+      },
+      {
+        "team_id": "sr:competitor:249961",
+        "team_name": "두산 베어스",
+        "simulated_win_percentage": 0.5265977803291236,
+        "real_win_percentage": 0.5251798561151079,
+        "win_percentage_error": 0.0014179242140157644,
+        "simulated_runs_per_game": 4.289259259259259,
+        "real_runs_per_game": 4.777777777777778,
+        "simulated_runs_allowed_per_game": 4.093518518518518,
+        "real_runs_allowed_per_game": 4.375,
+        "simulated_wins": 2752,
+        "simulated_losses": 2474,
+        "simulated_ties": 174
+      },
+      {
+        "team_id": "sr:competitor:249969",
+        "team_name": "LG 트윈스",
+        "simulated_win_percentage": 0.47361402171842254,
+        "real_win_percentage": 0.5454545454545454,
+        "win_percentage_error": -0.07184052373612287,
+        "simulated_runs_per_game": 4.282962962962963,
+        "real_runs_per_game": 5.020833333333333,
+        "simulated_runs_allowed_per_game": 4.481296296296296,
+        "real_runs_allowed_per_game": 5.041666666666667,
+        "simulated_wins": 2486,
+        "simulated_losses": 2763,
+        "simulated_ties": 151
+      },
+      {
+        "team_id": "sr:competitor:249979",
+        "team_name": "SSG 랜더스",
+        "simulated_win_percentage": 0.4514896867838044,
+        "real_win_percentage": 0.4676258992805755,
+        "win_percentage_error": -0.016136212496771107,
+        "simulated_runs_per_game": 4.194629629629629,
+        "real_runs_per_game": 4.902777777777778,
+        "simulated_runs_allowed_per_game": 4.766481481481481,
+        "real_runs_allowed_per_game": 5.534722222222222,
+        "simulated_wins": 2364,
+        "simulated_losses": 2872,
+        "simulated_ties": 164
+      },
+      {
+        "team_id": "sr:competitor:249975",
+        "team_name": "키움 히어로즈",
+        "simulated_win_percentage": 0.44947468958930276,
+        "real_win_percentage": 0.35714285714285715,
+        "win_percentage_error": 0.0923318324464456,
+        "simulated_runs_per_game": 4.08537037037037,
+        "real_runs_per_game": 3.923611111111111,
+        "simulated_runs_allowed_per_game": 4.514074074074074,
+        "real_runs_allowed_per_game": 5.673611111111111,
+        "simulated_wins": 2353,
+        "simulated_losses": 2882,
+        "simulated_ties": 165
+      }
+    ]
+  },
+  "after": {
+    "games": 27000,
+    "win_percentage_correlation": 0.9940188982749638,
+    "runs_per_game_correlation": 0.9897520530106173,
+    "mean_abs_win_error": 0.007348297970751183,
+    "max_abs_win_error": 0.023178698420573907,
+    "simulated_win_range": [
+      0.3437798585897191,
+      0.6519168415029564
+    ],
+    "real_win_range": [
+      0.35714285714285715,
+      0.6474820143884892
+    ],
+    "league": {
+      "games": 27000,
+      "home_wins": 13067,
+      "away_wins": 13111,
+      "ties": 822,
+      "tie_rate": 0.030444444444444444,
+      "home_win_percentage_excluding_ties": 0.4991595996638399,
+      "extra_inning_rate": 0.09722222222222222,
+      "bottom_ninth_skipped_rate": 0.4039259259259259,
+      "walk_off_rate": 0.08003703703703703,
+      "team_runs_per_game": {
+        "mean": 4.443037037037072,
+        "standard_deviation": 3.262507062226658
+      },
+      "total_runs_per_game": {
+        "mean": 8.886074074074125,
+        "standard_deviation": 4.702590610741428
+      },
+      "plate_appearances_per_game": {
+        "mean": 78.60107407407389,
+        "standard_deviation": 8.042831765902886,
+        "max": 121
+      },
+      "league": {
+        "games": 54000,
+        "plate_appearances": 2122229,
+        "runs": 239924,
+        "runs_allowed": 239924,
+        "runs_per_game": 4.443037037037037,
+        "wins": 26178,
+        "losses": 26178,
+        "ties": 1644,
+        "win_percentage": 0.5,
+        "event_rates": {
+          "strikeout": 0.19900020214595127,
+          "walk": 0.08851024088352388,
+          "hit_by_pitch": 0.013694092390594983,
+          "single": 0.1665682638395762,
+          "double": 0.0398194539797543,
+          "triple": 0.0035830252060451533,
+          "home_run": 0.02557970888155802,
+          "other_out": 0.46324501267299617
+        },
+        "expected_event_rates": {
+          "strikeout": 0.19937617835781485,
+          "walk": 0.08865379337965199,
+          "hit_by_pitch": 0.013787294698351021,
+          "single": 0.1665791368671361,
+          "double": 0.03965580543360511,
+          "triple": 0.003572603482219648,
+          "home_run": 0.02565242092150657,
+          "other_out": 0.4627227668591835
+        },
+        "batting_average": 0.26236532502540244,
+        "on_base_percentage": 0.33775478518105256,
+        "double_plays_per_pa": 0.01908936311774083,
+        "runs_on_outs_per_pa": 0.009039552282058157
+      }
+    },
+    "teams": [
+      {
+        "team_id": "sr:competitor:249967",
+        "team_name": "KT 위즈",
+        "simulated_win_percentage": 0.6519168415029564,
+        "real_win_percentage": 0.6474820143884892,
+        "win_percentage_error": 0.004434827114467188,
+        "simulated_runs_per_game": 5.163333333333333,
+        "real_runs_per_game": 5.729166666666667,
+        "simulated_runs_allowed_per_game": 3.575740740740741,
+        "real_runs_allowed_per_game": 4.506944444444445,
+        "simulated_wins": 3418,
+        "simulated_losses": 1825,
+        "simulated_ties": 157
+      },
+      {
+        "team_id": "sr:competitor:249977",
+        "team_name": "삼성 라이온즈",
+        "simulated_win_percentage": 0.5973205741626795,
+        "real_win_percentage": 0.5886524822695035,
+        "win_percentage_error": 0.008668091893175967,
+        "simulated_runs_per_game": 4.962037037037037,
+        "real_runs_per_game": 5.597222222222222,
+        "simulated_runs_allowed_per_game": 3.993333333333333,
+        "real_runs_allowed_per_game": 4.645833333333333,
+        "simulated_wins": 3121,
+        "simulated_losses": 2104,
+        "simulated_ties": 175
+      },
+      {
+        "team_id": "sr:competitor:249963",
+        "team_name": "한화 이글스",
+        "simulated_win_percentage": 0.40646869680348025,
+        "real_win_percentage": 0.40714285714285714,
+        "win_percentage_error": -0.0006741603393768947,
+        "simulated_runs_per_game": 5.04962962962963,
+        "real_runs_per_game": 5.701388888888889,
+        "simulated_runs_allowed_per_game": 6.214814814814815,
+        "real_runs_allowed_per_game": 5.798611111111111,
+        "simulated_wins": 2149,
+        "simulated_losses": 3138,
+        "simulated_ties": 113
+      },
+      {
+        "team_id": "sr:competitor:249971",
+        "team_name": "롯데 자이언츠",
+        "simulated_win_percentage": 0.44648318042813456,
+        "real_win_percentage": 0.45390070921985815,
+        "win_percentage_error": -0.007417528791723582,
+        "simulated_runs_per_game": 4.040555555555556,
+        "real_runs_per_game": 4.715277777777778,
+        "simulated_runs_allowed_per_game": 4.584444444444444,
+        "real_runs_allowed_per_game": 5.152777777777778,
+        "simulated_wins": 2336,
+        "simulated_losses": 2896,
+        "simulated_ties": 168
+      },
+      {
+        "team_id": "sr:competitor:249965",
+        "team_name": "KIA 타이거즈",
+        "simulated_win_percentage": 0.5468064823641563,
+        "real_win_percentage": 0.5563380281690141,
+        "win_percentage_error": -0.009531545804857822,
+        "simulated_runs_per_game": 4.612037037037037,
+        "real_runs_per_game": 5.340277777777778,
+        "simulated_runs_allowed_per_game": 4.142222222222222,
+        "real_runs_allowed_per_game": 4.611111111111111,
+        "simulated_wins": 2868,
+        "simulated_losses": 2377,
+        "simulated_ties": 155
+      },
+      {
+        "team_id": "sr:competitor:249973",
+        "team_name": "NC 다이노스",
+        "simulated_win_percentage": 0.45193222920236054,
+        "real_win_percentage": 0.4507042253521127,
+        "win_percentage_error": 0.0012280038502478496,
+        "simulated_runs_per_game": 4.28574074074074,
+        "real_runs_per_game": 4.993055555555555,
+        "simulated_runs_allowed_per_game": 4.730925925925926,
+        "real_runs_allowed_per_game": 5.361111111111111,
+        "simulated_wins": 2374,
+        "simulated_losses": 2879,
+        "simulated_ties": 147
+      },
+      {
+        "team_id": "sr:competitor:249961",
+        "team_name": "두산 베어스",
+        "simulated_win_percentage": 0.5219896293451124,
+        "real_win_percentage": 0.5251798561151079,
+        "win_percentage_error": -0.0031902267699954745,
+        "simulated_runs_per_game": 4.107777777777778,
+        "real_runs_per_game": 4.777777777777778,
+        "simulated_runs_allowed_per_game": 4.027592592592592,
+        "real_runs_allowed_per_game": 4.375,
+        "simulated_wins": 2718,
+        "simulated_losses": 2489,
+        "simulated_ties": 193
+      },
+      {
+        "team_id": "sr:competitor:249969",
+        "team_name": "LG 트윈스",
+        "simulated_win_percentage": 0.5436576472845903,
+        "real_win_percentage": 0.5454545454545454,
+        "win_percentage_error": -0.0017968981699550968,
+        "simulated_runs_per_game": 4.399259259259259,
+        "real_runs_per_game": 5.020833333333333,
+        "simulated_runs_allowed_per_game": 3.808148148148148,
+        "real_runs_allowed_per_game": 5.041666666666667,
+        "simulated_wins": 2833,
+        "simulated_losses": 2378,
+        "simulated_ties": 189
+      },
+      {
+        "team_id": "sr:competitor:249979",
+        "team_name": "SSG 랜더스",
+        "simulated_win_percentage": 0.4908045977011494,
+        "real_win_percentage": 0.4676258992805755,
+        "win_percentage_error": 0.023178698420573907,
+        "simulated_runs_per_game": 4.32462962962963,
+        "real_runs_per_game": 4.902777777777778,
+        "simulated_runs_allowed_per_game": 4.439629629629629,
+        "real_runs_allowed_per_game": 5.534722222222222,
+        "simulated_wins": 2562,
+        "simulated_losses": 2658,
+        "simulated_ties": 180
+      },
+      {
+        "team_id": "sr:competitor:249975",
+        "team_name": "키움 히어로즈",
+        "simulated_win_percentage": 0.3437798585897191,
+        "real_win_percentage": 0.35714285714285715,
+        "win_percentage_error": -0.01336299855313805,
+        "simulated_runs_per_game": 3.4853703703703705,
+        "real_runs_per_game": 3.923611111111111,
+        "simulated_runs_allowed_per_game": 4.913518518518519,
+        "real_runs_allowed_per_game": 5.673611111111111,
+        "simulated_wins": 1799,
+        "simulated_losses": 3434,
+        "simulated_ties": 167
+      }
+    ]
+  }
+}

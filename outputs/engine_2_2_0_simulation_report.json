@@ -1,0 +1,860 @@
+{
+  "generated_on": "2026-12-08",
+  "engine_version": "2.2.0",
+  "data_version": "2026-ea23f11532d3428a3d281f9fdbb692781b439ff33b7864d4269c300458985a5b",
+  "dart_version": "3.13.7 (stable) (Thu Oct 22 14:28:57 2026 -0700) on \"windows_x64\"",
+  "dataset_path": "../kbo_data/kbo_2026_138278/app/season_dataset.json",
+  "command": "dart run bin/batch_simulate.dart --seeds 200 --fixed-seeds 2000 --output ../outputs/engine_2_2_0_simulation_report.json",
+  "seconds": 2.771,
+  "setup": {
+    "lineups": "automatic lineup and starter of each team, no substitutions",
+    "seeds": "distinct seeds per game from spreadSeeds; master seed 20261125 for the fixed matchup and 20261126 for the league run",
+    "fixed_matchup_games": 2000,
+    "league_matchups": 90,
+    "league_seeds_per_matchup": 200,
+    "league_games": 18000
+  },
+  "fixed_matchup": {
+    "away_team_id": "sr:competitor:249967",
+    "away_team_name": "KT 위즈",
+    "home_team_id": "sr:competitor:249977",
+    "home_team_name": "삼성 라이온즈",
+    "away_win_percentage_excluding_ties": 0.5408902691511387,
+    "away_win_percentage_95ci": [
+      0.5186099458921635,
+      0.5630083022124334
+    ],
+    "away": {
+      "games": 2000,
+      "plate_appearances": 80280,
+      "runs": 8931,
+      "runs_allowed": 7614,
+      "runs_per_game": 4.4655,
+      "wins": 1045,
+      "losses": 887,
+      "ties": 68,
+      "win_percentage": 0.5408902691511387,
+      "event_rates": {
+        "strikeout": 0.17267065271549575,
+        "walk": 0.08102889885401096,
+        "hit_by_pitch": 0.01289237668161435,
+        "single": 0.17792725460886896,
+        "double": 0.03588689586447434,
+        "triple": 0.004160438465371201,
+        "home_run": 0.02491280518186348,
+        "other_out": 0.4905206776283009
+      },
+      "expected_event_rates": {
+        "strikeout": 0.17417232291957746,
+        "walk": 0.08177291676653499,
+        "hit_by_pitch": 0.012366965999641441,
+        "single": 0.17998193449032618,
+        "double": 0.03631135356684036,
+        "triple": 0.004339564637768771,
+        "home_run": 0.02438365008112176,
+        "other_out": 0.48667129153827504
+      },
+      "batting_average": 0.2680643387407204,
+      "on_base_percentage": 0.33680866965620326,
+      "double_plays_per_pa": 0.02040358744394619,
+      "runs_on_outs_per_pa": 0.009280019930244146
+    },
+    "home": {
+      "games": 2000,
+      "plate_appearances": 75286,
+      "runs": 7614,
+      "runs_allowed": 8931,
+      "runs_per_game": 3.807,
+      "wins": 887,
+      "losses": 1045,
+      "ties": 68,
+      "win_percentage": 0.4591097308488613,
+      "event_rates": {
+        "strikeout": 0.18975639561140187,
+        "walk": 0.07731849214993491,
+        "hit_by_pitch": 0.013030311080413358,
+        "single": 0.1683181468002019,
+        "double": 0.036872725340700796,
+        "triple": 0.0037855643811598436,
+        "home_run": 0.02312514943017294,
+        "other_out": 0.4877932152060144
+      },
+      "expected_event_rates": {
+        "strikeout": 0.19005721667971656,
+        "walk": 0.07891777884572702,
+        "hit_by_pitch": 0.012814918149407887,
+        "single": 0.1658015721627314,
+        "double": 0.036391913076695835,
+        "triple": 0.003899026311739543,
+        "home_run": 0.02323337378780554,
+        "other_out": 0.48888420098620977
+      },
+      "batting_average": 0.25515448863968226,
+      "on_base_percentage": 0.32245038918258373,
+      "double_plays_per_pa": 0.018609037536859444,
+      "runs_on_outs_per_pa": 0.009218181335175199
+    },
+    "summary": {
+      "games": 2000,
+      "home_wins": 887,
+      "away_wins": 1045,
+      "ties": 68,
+      "tie_rate": 0.034,
+      "home_win_percentage_excluding_ties": 0.4591097308488613,
+      "extra_inning_rate": 0.092,
+      "bottom_ninth_skipped_rate": 0.364,
+      "walk_off_rate": 0.0795,
+      "team_runs_per_game": {
+        "mean": 4.136249999999991,
+        "standard_deviation": 2.8371990346273788
+      },
+      "total_runs_per_game": {
+        "mean": 8.27249999999999,
+        "standard_deviation": 4.0623263036711785
+      },
+      "plate_appearances_per_game": {
+        "mean": 77.78299999999979,
+        "standard_deviation": 7.487919969706972,
+        "max": 111
+      },
+      "team_runs_histogram": {
+        "0": 289,
+        "1": 436,
+        "2": 554,
+        "3": 593,
+        "4": 540,
+        "5": 457,
+        "6": 379,
+        "7": 264,
+        "8": 176,
+        "9": 133,
+        "10": 67,
+        "11": 44,
+        "12": 30,
+        "13": 13,
+        "14": 15,
+        "15": 6,
+        "16": 1,
+        "17": 3
+      },
+      "league": {
+        "games": 4000,
+        "plate_appearances": 155566,
+        "runs": 16545,
+        "runs_allowed": 16545,
+        "runs_per_game": 4.13625,
+        "wins": 1932,
+        "losses": 1932,
+        "ties": 136,
+        "win_percentage": 0.5,
+        "event_rates": {
+          "strikeout": 0.18093927979121402,
+          "walk": 0.07923325148168622,
+          "hit_by_pitch": 0.012959129886993302,
+          "single": 0.17327693711993622,
+          "double": 0.03636398698944499,
+          "triple": 0.003979018551611535,
+          "home_run": 0.02404767108494144,
+          "other_out": 0.48920072509417223
+        },
+        "expected_event_rates": {
+          "strikeout": 0.18185980033531804,
+          "walk": 0.08039117581096025,
+          "hit_by_pitch": 0.012583751965389205,
+          "single": 0.17311936324610322,
+          "double": 0.03635034025581467,
+          "triple": 0.004126366584119984,
+          "home_run": 0.02382697509417835,
+          "other_out": 0.4877422267079412
+        },
+        "batting_average": 0.26180394267263357,
+        "on_base_percentage": 0.3298599951146137,
+        "double_plays_per_pa": 0.019535116927863416,
+        "runs_on_outs_per_pa": 0.00925009320802746
+      }
+    }
+  },
+  "league": {
+    "games": 18000,
+    "home_wins": 8651,
+    "away_wins": 8777,
+    "ties": 572,
+    "tie_rate": 0.03177777777777778,
+    "home_win_percentage_excluding_ties": 0.4963851273812256,
+    "extra_inning_rate": 0.09677777777777778,
+    "bottom_ninth_skipped_rate": 0.40344444444444444,
+    "walk_off_rate": 0.07716666666666666,
+    "team_runs_per_game": {
+      "mean": 4.279444444444435,
+      "standard_deviation": 3.073254851602172
+    },
+    "total_runs_per_game": {
+      "mean": 8.558888888888866,
+      "standard_deviation": 4.40913835295383
+    },
+    "plate_appearances_per_game": {
+      "mean": 77.988222222222,
+      "standard_deviation": 7.753764762929003,
+      "max": 115
+    },
+    "team_runs_histogram": {
+      "0": 2599,
+      "1": 3971,
+      "2": 5029,
+      "3": 5148,
+      "4": 4723,
+      "5": 3941,
+      "6": 3069,
+      "7": 2329,
+      "8": 1715,
+      "9": 1159,
+      "10": 806,
+      "11": 560,
+      "12": 342,
+      "13": 242,
+      "14": 138,
+      "15": 99,
+      "16": 56,
+      "17": 37,
+      "18": 14,
+      "19": 12,
+      "20": 4,
+      "21": 4,
+      "22": 3
+    },
+    "league": {
+      "games": 36000,
+      "plate_appearances": 1403788,
+      "runs": 154060,
+      "runs_allowed": 154060,
+      "runs_per_game": 4.279444444444445,
+      "wins": 17428,
+      "losses": 17428,
+      "ties": 1144,
+      "win_percentage": 0.5,
+      "event_rates": {
+        "strikeout": 0.20323154208470226,
+        "walk": 0.08461177898657062,
+        "hit_by_pitch": 0.013122351808107778,
+        "single": 0.1661276489042505,
+        "double": 0.03921461075319065,
+        "triple": 0.0034285803839326167,
+        "home_run": 0.025568675611986995,
+        "other_out": 0.4646948114672586
+      },
+      "expected_event_rates": {
+        "strikeout": 0.2024449906605612,
+        "walk": 0.08461464348230525,
+        "hit_by_pitch": 0.013092301056265361,
+        "single": 0.16684309736770278,
+        "double": 0.03906156687007066,
+        "triple": 0.0035146791043159397,
+        "home_run": 0.02548512860337837,
+        "other_out": 0.4649435928555246
+      },
+      "batting_average": 0.25972335167654886,
+      "on_base_percentage": 0.33207364644803916,
+      "double_plays_per_pa": 0.018858973007320194,
+      "runs_on_outs_per_pa": 0.008781240472208055
+    }
+  },
+  "comparison_with_real_2026": {
+    "runs_per_team_game": {
+      "simulated": 4.279444444444445,
+      "real": 5.070138888888889,
+      "difference": -0.7906944444444441,
+      "ratio": 0.8440487604437749
+    },
+    "tie_rate": {
+      "simulated": 0.03177777777777778,
+      "real": 0.02361111111111111,
+      "difference": 0.00816666666666667,
+      "ratio": 1.3458823529411765
+    },
+    "batting_average": {
+      "simulated": 0.25972335167654886,
+      "real": 0.2679623799144264,
+      "difference": -0.008239028237877533,
+      "ratio": 0.9692530412645661
+    },
+    "double_plays_per_pa": {
+      "simulated": 0.018858973007320194,
+      "real": 0.018419939364027357,
+      "difference": 0.00043903364329283753,
+      "ratio": 1.0238346953600854
+    },
+    "runs_on_outs_per_pa": {
+      "simulated": 0.008781240472208055,
+      "real": 0.007702883734047804,
+      "difference": 0.0010783567381602507,
+      "ratio": 1.139993900387431,
+      "note": "Engine counts every run scoring on an out; KBO counts only sacrifice flies, so the engine value is expected to be higher"
+    },
+    "event_rates": {
+      "strikeout": {
+        "simulated": 0.20323154208470226,
+        "real": 0.19484594232531904,
+        "difference": 0.008385599759383217,
+        "ratio": 1.0430370766735415,
+        "engine_input_expected": 0.2024449906605612
+      },
+      "walk": {
+        "simulated": 0.08461177898657062,
+        "real": 0.09375661002608757,
+        "difference": -0.009144831039516951,
+        "ratio": 0.9024620126839865,
+        "engine_input_expected": 0.08461464348230525
+      },
+      "hit_by_pitch": {
+        "simulated": 0.013122351808107778,
+        "real": 0.014771204963688923,
+        "difference": -0.0016488531555811457,
+        "ratio": 0.888373821930275,
+        "engine_input_expected": 0.013092301056265361
+      },
+      "single": {
+        "simulated": 0.1661276489042505,
+        "real": 0.16657265740675456,
+        "difference": -0.0004450085025040629,
+        "ratio": 0.9973284420778772,
+        "engine_input_expected": 0.16684309736770278
+      },
+      "double": {
+        "simulated": 0.03921461075319065,
+        "real": 0.039818797151519425,
+        "difference": -0.0006041863983287724,
+        "ratio": 0.9848266034749943,
+        "engine_input_expected": 0.03906156687007066
+      },
+      "triple": {
+        "simulated": 0.0034285803839326167,
+        "real": 0.0035606007191708385,
+        "difference": -0.00013202033523822179,
+        "ratio": 0.9629218927785406,
+        "engine_input_expected": 0.0035146791043159397
+      },
+      "home_run": {
+        "simulated": 0.025568675611986995,
+        "real": 0.024078121694986958,
+        "difference": 0.001490553917000037,
+        "ratio": 1.0619049083596237,
+        "engine_input_expected": 0.02548512860337837
+      },
+      "other_out": {
+        "simulated": 0.4646948114672586,
+        "real": 0.4625960657124727,
+        "difference": 0.0020987457547859134,
+        "ratio": 1.0045368863039368,
+        "engine_input_expected": 0.4649435928555246
+      }
+    }
+  },
+  "team_strength": {
+    "win_percentage_correlation": 0.9926517714359333,
+    "runs_per_game_correlation": 0.996984620079056,
+    "note": "Real records include relievers, bench players, park and schedule; agreement is a sanity check, not a target",
+    "teams": [
+      {
+        "team_id": "sr:competitor:249967",
+        "team_name": "KT 위즈",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 144043,
+          "runs": 17666,
+          "runs_allowed": 12711,
+          "runs_per_game": 4.907222222222222,
+          "wins": 2228,
+          "losses": 1258,
+          "ties": 114,
+          "win_percentage": 0.6391279403327597,
+          "event_rates": {
+            "strikeout": 0.19601091340780183,
+            "walk": 0.09420103719028346,
+            "hit_by_pitch": 0.01496775268496213,
+            "single": 0.17499635525502802,
+            "double": 0.04294550932707594,
+            "triple": 0.003137951861596884,
+            "home_run": 0.02503419117902293,
+            "other_out": 0.4487062890942288
+          },
+          "expected_event_rates": {
+            "strikeout": 0.1959759307145566,
+            "walk": 0.09398540860350224,
+            "hit_by_pitch": 0.014469086400272422,
+            "single": 0.1759503969708648,
+            "double": 0.04308926901536147,
+            "triple": 0.0032949431416248883,
+            "home_run": 0.025103195009204406,
+            "other_out": 0.4481317701448177
+          },
+          "batting_average": 0.27627456787044685,
+          "on_base_percentage": 0.35528279749796937,
+          "double_plays_per_pa": 0.019049867053588163,
+          "runs_on_outs_per_pa": 0.009795686010427442
+        },
+        "real": {
+          "games": 144,
+          "wins": 90,
+          "losses": 49,
+          "ties": 5,
+          "win_percentage": 0.6474820143884892,
+          "runs_per_game": 5.729166666666667,
+          "runs_allowed_per_game": 4.506944444444445
+        }
+      },
+      {
+        "team_id": "sr:competitor:249977",
+        "team_name": "삼성 라이온즈",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 143147,
+          "runs": 17202,
+          "runs_allowed": 13957,
+          "runs_per_game": 4.778333333333333,
+          "wins": 2048,
+          "losses": 1431,
+          "ties": 121,
+          "win_percentage": 0.5886749065823512,
+          "event_rates": {
+            "strikeout": 0.19619691645650975,
+            "walk": 0.09489545711750857,
+            "hit_by_pitch": 0.014104382208498956,
+            "single": 0.16851208897147688,
+            "double": 0.040175483943079494,
+            "triple": 0.0039050765995794533,
+            "home_run": 0.027684827485032867,
+            "other_out": 0.45452576721831406
+          },
+          "expected_event_rates": {
+            "strikeout": 0.19529228888985695,
+            "walk": 0.09461506155264149,
+            "hit_by_pitch": 0.014303346260908633,
+            "single": 0.1681387317978725,
+            "double": 0.04041500191208007,
+            "triple": 0.003901380438256495,
+            "home_run": 0.027016547185696228,
+            "other_out": 0.45631764196274915
+          },
+          "batting_average": 0.2696716427272157,
+          "on_base_percentage": 0.3492773163251762,
+          "double_plays_per_pa": 0.019797830202519087,
+          "runs_on_outs_per_pa": 0.00928416243442056
+        },
+        "real": {
+          "games": 144,
+          "wins": 83,
+          "losses": 58,
+          "ties": 3,
+          "win_percentage": 0.5886524822695035,
+          "runs_per_game": 5.597222222222222,
+          "runs_allowed_per_game": 4.645833333333333
+        }
+      },
+      {
+        "team_id": "sr:competitor:249963",
+        "team_name": "한화 이글스",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 143501,
+          "runs": 17549,
+          "runs_allowed": 20740,
+          "runs_per_game": 4.874722222222222,
+          "wins": 1495,
+          "losses": 2034,
+          "ties": 71,
+          "win_percentage": 0.4236327571550014,
+          "event_rates": {
+            "strikeout": 0.2035038083358304,
+            "walk": 0.08964397460644874,
+            "hit_by_pitch": 0.012829178890739437,
+            "single": 0.17067476881694205,
+            "double": 0.039797632072250365,
+            "triple": 0.0036236681277482387,
+            "home_run": 0.030529403976278912,
+            "other_out": 0.44939756517376184
+          },
+          "expected_event_rates": {
+            "strikeout": 0.20203373821425202,
+            "walk": 0.08992046394321897,
+            "hit_by_pitch": 0.012631694045044667,
+            "single": 0.17129428700202498,
+            "double": 0.03968336229764569,
+            "triple": 0.003342412012541185,
+            "home_run": 0.030010949687378937,
+            "other_out": 0.45108309279794234
+          },
+          "batting_average": 0.27255504829342525,
+          "on_base_percentage": 0.34709862649040774,
+          "double_plays_per_pa": 0.01901728907812489,
+          "runs_on_outs_per_pa": 0.008933735653410081
+        },
+        "real": {
+          "games": 144,
+          "wins": 57,
+          "losses": 83,
+          "ties": 4,
+          "win_percentage": 0.40714285714285714,
+          "runs_per_game": 5.701388888888889,
+          "runs_allowed_per_game": 5.798611111111111
+        }
+      },
+      {
+        "team_id": "sr:competitor:249971",
+        "team_name": "롯데 자이언츠",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 138776,
+          "runs": 14162,
+          "runs_allowed": 16344,
+          "runs_per_game": 3.9338888888888888,
+          "wins": 1532,
+          "losses": 1957,
+          "ties": 111,
+          "win_percentage": 0.43909429635998853,
+          "event_rates": {
+            "strikeout": 0.2017351703464576,
+            "walk": 0.07669193520493457,
+            "hit_by_pitch": 0.010808785380757479,
+            "single": 0.1679397013892892,
+            "double": 0.039178244076785614,
+            "triple": 0.003725428027901078,
+            "home_run": 0.022741684441113737,
+            "other_out": 0.4771790511327607
+          },
+          "expected_event_rates": {
+            "strikeout": 0.2003194332174606,
+            "walk": 0.07628296077315155,
+            "hit_by_pitch": 0.010594605566466372,
+            "single": 0.1696507824402607,
+            "double": 0.03850152402811766,
+            "triple": 0.004054972974236144,
+            "home_run": 0.022374909553907835,
+            "other_out": 0.47822081144641954
+          },
+          "batting_average": 0.25598382728040875,
+          "on_base_percentage": 0.3210857785207817,
+          "double_plays_per_pa": 0.01797861301665994,
+          "runs_on_outs_per_pa": 0.008805557156857094
+        },
+        "real": {
+          "games": 144,
+          "wins": 64,
+          "losses": 77,
+          "ties": 3,
+          "win_percentage": 0.45390070921985815,
+          "runs_per_game": 4.715277777777778,
+          "runs_allowed_per_game": 5.152777777777778
+        }
+      },
+      {
+        "team_id": "sr:competitor:249965",
+        "team_name": "KIA 타이거즈",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 140713,
+          "runs": 16091,
+          "runs_allowed": 14556,
+          "runs_per_game": 4.469722222222222,
+          "wins": 1892,
+          "losses": 1605,
+          "ties": 103,
+          "win_percentage": 0.5410351730054332,
+          "event_rates": {
+            "strikeout": 0.20312266812590166,
+            "walk": 0.08319771449688373,
+            "hit_by_pitch": 0.01298387497956834,
+            "single": 0.16684314882064913,
+            "double": 0.041950637112420315,
+            "triple": 0.003254852074790531,
+            "home_run": 0.026692629678849857,
+            "other_out": 0.4619544747109364
+          },
+          "expected_event_rates": {
+            "strikeout": 0.20185234045388287,
+            "walk": 0.08380470817436068,
+            "hit_by_pitch": 0.012906795258746544,
+            "single": 0.1692068621719481,
+            "double": 0.04148932362010955,
+            "triple": 0.0032844291057525957,
+            "home_run": 0.027173788238773748,
+            "other_out": 0.46028175297668344
+          },
+          "batting_average": 0.26414738282263583,
+          "on_base_percentage": 0.3349228571631619,
+          "double_plays_per_pa": 0.01844889953309218,
+          "runs_on_outs_per_pa": 0.008520890038589185
+        },
+        "real": {
+          "games": 144,
+          "wins": 79,
+          "losses": 63,
+          "ties": 2,
+          "win_percentage": 0.5563380281690141,
+          "runs_per_game": 5.340277777777778,
+          "runs_allowed_per_game": 4.611111111111111
+        }
+      },
+      {
+        "team_id": "sr:competitor:249973",
+        "team_name": "NC 다이노스",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 140119,
+          "runs": 14943,
+          "runs_allowed": 16136,
+          "runs_per_game": 4.150833333333333,
+          "wins": 1612,
+          "losses": 1861,
+          "ties": 127,
+          "win_percentage": 0.46415202994529225,
+          "event_rates": {
+            "strikeout": 0.20027262541125757,
+            "walk": 0.08127377443458775,
+            "hit_by_pitch": 0.013802553543773508,
+            "single": 0.16816420328435117,
+            "double": 0.038774184800062804,
+            "triple": 0.0031544615648127663,
+            "home_run": 0.02469329641233523,
+            "other_out": 0.46986490054881924
+          },
+          "expected_event_rates": {
+            "strikeout": 0.2005249583497605,
+            "walk": 0.08135680207596051,
+            "hit_by_pitch": 0.013941061022391827,
+            "single": 0.16727990087638314,
+            "double": 0.03839254436748694,
+            "triple": 0.0031124149029992704,
+            "home_run": 0.02466063941762664,
+            "other_out": 0.47073167898723534
+          },
+          "batting_average": 0.25945408803047393,
+          "on_base_percentage": 0.3298624740399232,
+          "double_plays_per_pa": 0.019597627730714606,
+          "runs_on_outs_per_pa": 0.008606969789964244
+        },
+        "real": {
+          "games": 144,
+          "wins": 64,
+          "losses": 78,
+          "ties": 2,
+          "win_percentage": 0.4507042253521127,
+          "runs_per_game": 4.993055555555555,
+          "runs_allowed_per_game": 5.361111111111111
+        }
+      },
+      {
+        "team_id": "sr:competitor:249961",
+        "team_name": "두산 베어스",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 138897,
+          "runs": 14416,
+          "runs_allowed": 13505,
+          "runs_per_game": 4.004444444444444,
+          "wins": 1816,
+          "losses": 1650,
+          "ties": 134,
+          "win_percentage": 0.5239469128678592,
+          "event_rates": {
+            "strikeout": 0.1951734018733306,
+            "walk": 0.08129765221711052,
+            "hit_by_pitch": 0.01280805200976263,
+            "single": 0.16507195979754782,
+            "double": 0.038337761074753236,
+            "triple": 0.003722182624534727,
+            "home_run": 0.02345623015615888,
+            "other_out": 0.48013276024680157
+          },
+          "expected_event_rates": {
+            "strikeout": 0.1951365821473552,
+            "walk": 0.08092440382391118,
+            "hit_by_pitch": 0.012983734412676407,
+            "single": 0.16554410301948738,
+            "double": 0.03802917339997817,
+            "triple": 0.004057501214621328,
+            "home_run": 0.023758630477486806,
+            "other_out": 0.4795658715044127
+          },
+          "batting_average": 0.2545419865528587,
+          "on_base_percentage": 0.32469383787986783,
+          "double_plays_per_pa": 0.019381268133940976,
+          "runs_on_outs_per_pa": 0.009085869385227903
+        },
+        "real": {
+          "games": 144,
+          "wins": 73,
+          "losses": 66,
+          "ties": 5,
+          "win_percentage": 0.5251798561151079,
+          "runs_per_game": 4.777777777777778,
+          "runs_allowed_per_game": 4.375
+        }
+      },
+      {
+        "team_id": "sr:competitor:249969",
+        "team_name": "LG 트윈스",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 140104,
+          "runs": 15196,
+          "runs_allowed": 13282,
+          "runs_per_game": 4.221111111111111,
+          "wins": 1926,
+          "losses": 1535,
+          "ties": 139,
+          "win_percentage": 0.556486564576712,
+          "event_rates": {
+            "strikeout": 0.20529035573573917,
+            "walk": 0.0867783931936276,
+            "hit_by_pitch": 0.013618454862102438,
+            "single": 0.16176554559470108,
+            "double": 0.038457146120025126,
+            "triple": 0.0032261748415462798,
+            "home_run": 0.026587392222920118,
+            "other_out": 0.4642765374293382
+          },
+          "expected_event_rates": {
+            "strikeout": 0.20289247442203573,
+            "walk": 0.08765127564277905,
+            "hit_by_pitch": 0.013732945231358413,
+            "single": 0.16356857681253273,
+            "double": 0.037840707435528254,
+            "triple": 0.003483983445223943,
+            "home_run": 0.02593258553392567,
+            "other_out": 0.46489745147636474
+          },
+          "batting_average": 0.25570859582030814,
+          "on_base_percentage": 0.3304331068349226,
+          "double_plays_per_pa": 0.01848626734425855,
+          "runs_on_outs_per_pa": 0.008679266830354594
+        },
+        "real": {
+          "games": 144,
+          "wins": 78,
+          "losses": 65,
+          "ties": 1,
+          "win_percentage": 0.5454545454545454,
+          "runs_per_game": 5.020833333333333,
+          "runs_allowed_per_game": 5.041666666666667
+        }
+      },
+      {
+        "team_id": "sr:competitor:249979",
+        "team_name": "SSG 랜더스",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 139390,
+          "runs": 14946,
+          "runs_allowed": 16119,
+          "runs_per_game": 4.151666666666666,
+          "wins": 1617,
+          "losses": 1862,
+          "ties": 121,
+          "win_percentage": 0.4647887323943662,
+          "event_rates": {
+            "strikeout": 0.20711672286390703,
+            "walk": 0.08428868641939881,
+            "hit_by_pitch": 0.010875959537986942,
+            "single": 0.16359853648037878,
+            "double": 0.03847478298299734,
+            "triple": 0.0039601119162063275,
+            "home_run": 0.025130927613171677,
+            "other_out": 0.4665542721859531
+          },
+          "expected_event_rates": {
+            "strikeout": 0.20744642525059429,
+            "walk": 0.08383762199061347,
+            "hit_by_pitch": 0.01100163731963407,
+            "single": 0.16336458973048945,
+            "double": 0.03880725798458469,
+            "triple": 0.0038354268305487243,
+            "home_run": 0.025634999271990686,
+            "other_out": 0.46607204162133775
+          },
+          "batting_average": 0.2554767096134787,
+          "on_base_percentage": 0.3263290049501399,
+          "double_plays_per_pa": 0.01891096922304326,
+          "runs_on_outs_per_pa": 0.008738073032498744
+        },
+        "real": {
+          "games": 144,
+          "wins": 65,
+          "losses": 74,
+          "ties": 5,
+          "win_percentage": 0.4676258992805755,
+          "runs_per_game": 4.902777777777778,
+          "runs_allowed_per_game": 5.534722222222222
+        }
+      },
+      {
+        "team_id": "sr:competitor:249975",
+        "team_name": "키움 히어로즈",
+        "simulated": {
+          "games": 3600,
+          "plate_appearances": 135098,
+          "runs": 11889,
+          "runs_allowed": 16710,
+          "runs_per_game": 3.3025,
+          "wins": 1262,
+          "losses": 2235,
+          "ties": 103,
+          "win_percentage": 0.36088075493279953,
+          "event_rates": {
+            "strikeout": 0.22495521769382226,
+            "walk": 0.0727101807576722,
+            "hit_by_pitch": 0.01436734814727087,
+            "single": 0.15281499356023034,
+            "double": 0.033694059127448224,
+            "triple": 0.0025462997231639256,
+            "home_run": 0.022835275133606715,
+            "other_out": 0.47607662585678545
+          },
+          "expected_event_rates": {
+            "strikeout": 0.22403968843246236,
+            "walk": 0.07261895094939956,
+            "hit_by_pitch": 0.014313340925255014,
+            "single": 0.15355314275483758,
+            "double": 0.03400307128676832,
+            "triple": 0.0027670454705736847,
+            "home_run": 0.0229099273504575,
+            "other_out": 0.4757948328300142
+          },
+          "batting_average": 0.23210144810028055,
+          "on_base_percentage": 0.2989681564493923,
+          "double_plays_per_pa": 0.017853706198463336,
+          "runs_on_outs_per_pa": 0.007268797465543531
+        },
+        "real": {
+          "games": 144,
+          "wins": 50,
+          "losses": 90,
+          "ties": 4,
+          "win_percentage": 0.35714285714285715,
+          "runs_per_game": 3.923611111111111,
+          "runs_allowed_per_game": 5.673611111111111
+        }
+      }
+    ]
+  },
+  "real_2026_reference": {
+    "team_games": 1440,
+    "runs_per_team_game": 5.070138888888889,
+    "tie_rate": 0.02361111111111111,
+    "plate_appearances": 56732,
+    "plate_appearances_per_team_game": 39.397222222222226,
+    "batting_average": 0.2679623799144264,
+    "sacrifice_flies_per_pa": 0.007702883734047804,
+    "gidp_per_pa": 0.018419939364027357,
+    "event_rates": {
+      "strikeout": 0.19484594232531904,
+      "walk": 0.09375661002608757,
+      "hit_by_pitch": 0.014771204963688923,
+      "single": 0.16657265740675456,
+      "double": 0.039818797151519425,
+      "triple": 0.0035606007191708385,
+      "home_run": 0.024078121694986958,
+      "other_out": 0.4625960657124727
+    },
+    "event_rates_sample_pa": 56732
+  }
+}

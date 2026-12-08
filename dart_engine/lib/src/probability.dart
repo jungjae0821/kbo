@@ -47,6 +47,22 @@ class EventProbabilities {
 
   final List<double> values;
 
+  /// Multiplies the on-base events (everything except strikeouts and other
+  /// outs) by [multiplier] and normalizes again.
+  EventProbabilities scaleOnBase(double multiplier) {
+    if (!multiplier.isFinite || multiplier <= 0) {
+      throw ArgumentError.value(multiplier, 'multiplier');
+    }
+    final scaled = [
+      for (final event in PlateOutcome.values)
+        event == PlateOutcome.strikeout || event == PlateOutcome.otherOut
+            ? values[event.index]
+            : values[event.index] * multiplier,
+    ];
+    final sum = scaled.fold(0.0, (a, b) => a + b);
+    return EventProbabilities._(scaled.map((p) => p / sum).toList());
+  }
+
   PlateOutcome sample(double draw) {
     if (!draw.isFinite || draw < 0 || draw >= 1) {
       throw ArgumentError.value(draw, 'draw', 'Expected 0 <= draw < 1');

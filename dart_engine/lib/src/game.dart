@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'dataset.dart';
 import 'probability.dart';
+import 'team_strength.dart';
 
 enum GameEnd { homeAheadAfterTop, walkOff, regulation, extraInnings, tie }
 
@@ -505,7 +506,9 @@ class GameEngine {
     Map<String, String> startingPitchers = const {},
     Map<String, List<String>> battingOrders = const {},
     this.baserunning = defaultBaserunning,
-  })  : gameId = gameId ??
+    TeamStrengthTable? teamStrength,
+  })  : teamStrength = teamStrength ?? TeamStrengthTable.forDataset(dataset),
+        gameId = gameId ??
             'kbo-${DateTime.now().microsecondsSinceEpoch}-${_sequence++}',
         _random = SeededRandom(seed) {
     if (awayTeamId == homeTeamId ||
@@ -602,13 +605,19 @@ class GameEngine {
   /// 2.0.0: hit by pitch, situational base running (extra bases, double
   /// plays, runs on outs), 11-inning limit and the one-batter minimum for
   /// pitchers. 2.1.0: runners on first and second can advance on outs.
-  /// Games from older versions do not replay under 2.1.0.
-  static const version = '2.1.0';
+  /// 2.2.0: calibrated team strengths ([TeamStrengthTable]) scale on-base
+  /// events so team records follow the real season.
+  /// Games from older versions do not replay under 2.2.0.
+  static const version = '2.2.0';
   static const defaultBaserunning = BaserunningRates();
 
   /// Only calibration tools pass other rates. Checkpoints always restore with
   /// [defaultBaserunning], so app games must keep the default.
   final BaserunningRates baserunning;
+
+  /// Only calibration tools and replays of old examples pass another table.
+  /// Checkpoints always restore with [TeamStrengthTable.forDataset].
+  final TeamStrengthTable teamStrength;
   static int _sequence = 0;
   final SeasonDataset dataset;
   final String awayTeamId;
@@ -767,9 +776,10 @@ class GameEngine {
     final defenseId = state.isTop ? homeTeamId : awayTeamId;
     final batter = dataset.players[nextBatterFor(offenseId)]!;
     final pitcher = dataset.players[_pitchers[defenseId]]!;
-    final probabilities = EventProbabilities.matchup(
-      batter.batting!,
-      pitcher.pitching!,
+    final probabilities = teamStrength.adjust(
+      EventProbabilities.matchup(batter.batting!, pitcher.pitching!),
+      offenseId,
+      defenseId,
     );
     final draw = _random.nextDouble();
     final outcome = probabilities.sample(draw);
@@ -955,6 +965,10 @@ class GameEngine {
         'random_algorithm': SeededRandom.algorithm,
         'max_innings': maxInnings,
         'baserunning_rates': baserunning.toJson(),
+        'team_strength': {
+          awayTeamId: teamStrength.of(awayTeamId).toJson(),
+          homeTeamId: teamStrength.of(homeTeamId).toJson(),
+        },
         'random_state': _random.state,
         'away_team_id': awayTeamId,
         'home_team_id': homeTeamId,
