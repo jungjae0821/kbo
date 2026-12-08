@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 WORD_NS = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 
 files = list(Path(__file__).parent.glob('KBO_*주차_활동보고서.docx'))
-assert {file.name for file in files} == {f'KBO_{week}주차_활동보고서.docx' for week in range(1, 6)}
+assert {file.name for file in files} == {f'KBO_{week}주차_활동보고서.docx' for week in range(1, 7)}
 for file in files:
     with ZipFile(file) as archive:
         assert archive.testzip() is None
