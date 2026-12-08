@@ -16,6 +16,8 @@ class KboColors extends ThemeExtension<KboColors> {
     required this.outRed,
     required this.bandOff,
     required this.baseOff,
+    required this.playOut,
+    required this.playOnBase,
   });
 
   final Color bg;
@@ -30,6 +32,11 @@ class KboColors extends ThemeExtension<KboColors> {
   final Color outRed;
   final Color bandOff;
   final Color baseOff;
+
+  /// 문자중계 타석 결과: 아웃(삼진·범타·병살)은 빨강, 출루(안타·볼넷·사구)는 파랑.
+  /// 점수가 난 타석은 [accent]. 배경 대비 4.5:1 이상.
+  final Color playOut;
+  final Color playOnBase;
 
   /// 띠 위 글자는 두 모드 모두 흰색 (띠 대비 12:1 이상).
   Color get onBand => Colors.white;
@@ -47,6 +54,8 @@ class KboColors extends ThemeExtension<KboColors> {
     outRed: Color(0xFFFF6B5E),
     bandOff: Color(0xFF7378BD),
     baseOff: Color(0xFF8A8EA6),
+    playOut: Color(0xFFC62828),
+    playOnBase: Color(0xFF1565C0),
   );
 
   static const dark = KboColors(
@@ -62,6 +71,8 @@ class KboColors extends ThemeExtension<KboColors> {
     outRed: Color(0xFFFF8A7E),
     bandOff: Color(0xFF8A90D0),
     baseOff: Color(0xFF6E739E),
+    playOut: Color(0xFFFF8A7E),
+    playOnBase: Color(0xFF82B1FF),
   );
 
   @override
@@ -84,6 +95,8 @@ class KboColors extends ThemeExtension<KboColors> {
       outRed: l(outRed, other.outRed),
       bandOff: l(bandOff, other.bandOff),
       baseOff: l(baseOff, other.baseOff),
+      playOut: l(playOut, other.playOut),
+      playOnBase: l(playOnBase, other.playOnBase),
     );
   }
 }

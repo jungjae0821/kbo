@@ -78,12 +78,23 @@ class PlateRow extends StatelessWidget {
       final b = basesLabel(log.transition.basesAfterPlay);
       after = b == '주자 없음' || b == '만루' ? b : '주자 $b';
     }
+    // 결과 글자색: 점수 > 아웃 > 출루 순으로 정한다 (희생플라이는 아웃이지만 점수가 나서 점수 색).
+    final isOut = log.outcome == PlateOutcome.strikeout || log.outcome == PlateOutcome.otherOut;
+    final Color resultColor = runs > 0
+        ? k.accent
+        : isOut
+            ? k.playOut
+            : k.playOnBase;
+    final resultStyle = base.copyWith(
+      color: resultColor,
+      fontWeight: runs > 0 || latest ? FontWeight.w800 : FontWeight.w600,
+    );
     return _Row(
       color: runs > 0 ? k.accentSoft : null,
       child: Text.rich(
         TextSpan(children: [
           TextSpan(text: batterName, style: base.copyWith(fontWeight: FontWeight.w700)),
-          TextSpan(text: ' ${playLabel(log)}', style: latest ? base.copyWith(fontWeight: FontWeight.w700) : base),
+          TextSpan(text: ' ${playLabel(log)}', style: resultStyle),
           TextSpan(
             text: ', $after',
             style: runs > 0
